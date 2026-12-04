@@ -94,7 +94,7 @@ export function Button({
         {...props}
         type={type}
         aria-disabled={disabled || undefined}
-        aria-describedby={disabled ? reasonId : props["aria-describedby"]}
+        aria-describedby={disabled && disabledReason ? reasonId : props["aria-describedby"]}
         onClick={handleClick}
         onMouseMove={handleMouseMove}
         className={[base, variants[variant], sizes[size], edge && "btn-fx--edge", className]
@@ -109,7 +109,7 @@ export function Button({
         {/* Біля краю: стрілка поза міткою, прив'язана до правого краю кнопки. */}
         {withArrow && edge && arrow}
       </button>
-      {disabled && (
+      {disabled && disabledReason && (
         <span id={reasonId} className="font-sans text-caption text-ink-muted">
           {disabledReason}
         </span>

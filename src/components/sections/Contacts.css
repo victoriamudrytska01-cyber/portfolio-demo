@@ -24,6 +24,18 @@
   }
 }
 
+/* Пастка для ботів: поза екраном ліворуч, без розмірів і подій, не створює прокрутки. */
+.contacts__trap {
+  position: absolute;
+  left: -100vw;
+  top: 0;
+  width: var(--spacing-2);
+  height: var(--spacing-2);
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .contacts--motion [data-reveal] {
   opacity: 0;
 }

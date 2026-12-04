@@ -108,6 +108,25 @@ export const Playground: Story = {
   render: (args) => <FormField key={String(args.defaultValue)} {...args} />,
 };
 
+// Поле зі станом помилки: межа danger, текст помилки (aria-live) під полем.
+export const Invalid: Story = {
+  args: { label: "Email", invalid: true, errorMessage: "Enter a valid email", defaultValue: "name@" },
+  render: (args) => <FormField key={String(args.defaultValue)} {...args} />,
+};
+
+// Багаторядкове поле з помилкою: підказка зникає, її замінює текст помилки.
+export const MultilineInvalid: Story = {
+  args: {
+    label: "Message",
+    placeholder: "Tell me about the role or project",
+    multiline: true,
+    hint: "Up to 1000 characters",
+    invalid: true,
+    errorMessage: "Write a message",
+  },
+  render: (args) => <FormField key={String(args.defaultValue)} {...args} />,
+};
+
 // Багаторядкове поле з підказкою: так працює «Message» у формі контактів.
 export const Multiline: Story = {
   args: {

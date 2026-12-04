@@ -91,7 +91,7 @@ export function FormField({
         </p>
       )}
       {showError && (
-        <p id={errorId} className="flex items-start gap-2 font-sans text-caption text-danger">
+        <p id={errorId} aria-live="polite" className="flex items-start gap-2 font-sans text-caption text-danger">
           <svg
             aria-hidden="true"
             viewBox="0 0 16 16"

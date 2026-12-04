@@ -30,7 +30,7 @@ const meta = {
 | \`arrowAtEdge\` | \`true\`, \`false\`: стрілка завжди видима біля правого краю, напис по центру, при наведенні стрілка зсувається вправо (разом із \`withArrow\`, для кнопки на всю ширину) | \`false\` |
 | \`withArrow\` | \`true\`, \`false\` | \`false\` (в історії Storybook вибір \`primary\` вмикає стрілку, а \`secondary\` вимикає) |
 | \`disabled\` | \`true\`, \`false\` | \`false\` |
-| \`disabledReason\` | видимий текст під вимкненою кнопкою: чому вона вимкнена | англійською: недоступна дія |
+| \`disabledReason\` | видимий текст під вимкненою кнопкою: чому вона вимкнена. Порожній рядок ховає пояснення (стан «Sending…» у формі, де причина видна з напису) | англійською: недоступна дія |
 | \`children\` | текст кнопки | немає |
 
 Решта атрибутів \`button\` (\`onClick\`, \`type\`, \`aria-label\`) передаються далі. \`type\` за замовчуванням \`button\`.
@@ -107,4 +107,18 @@ export const Playground: Story = {
     }, [args.variant, updateArgs]);
     return <Button {...args} />;
   },
+};
+
+// Кнопка форми під час надсилання: вимкнена (aria-disabled), напис «Sending…», видимого пояснення немає.
+export const Sending: Story = {
+  args: {
+    children: "Sending…",
+    variant: "primary",
+    withArrow: true,
+    arrowAtEdge: true,
+    fullWidth: true,
+    disabled: true,
+    disabledReason: "",
+  },
+  render: (args) => <Button {...args} />,
 };

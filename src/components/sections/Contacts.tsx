@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { Button } from "@/components/Button/Button";
 import { FormField } from "@/components/FormField/FormField";
 import type { home, Language } from "@/content/home";
@@ -14,13 +14,90 @@ type ContactsProps = {
 
 /**
  * Секція «Контакти» (id `contacts`): підпис, заголовок і рядок ліворуч (пошти тут немає, вона у
- * футері), форма праворуч (нижче lg форма під текстом). Форма поки не працює: без відправлення й перевірки, кнопка без дії.
+ * футері), форма праворуч (нижче lg форма під текстом). Форма: перевірка на кліку «Send» без
+ * браузерних підказок (noValidate), підсумок помилок над формою, пастка для ботів, захист від
+ * подвійного сабміту. Реальної відправки ще немає: заглушка `sendStub` (її замінить Server Action).
  * Поява при прокрутці, як в інших секціях, вимикається при prefers-reduced-motion.
  */
+
+const MESSAGE_MAX = 1000;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+type FieldName = "name" | "email" | "message";
+type Errors = Partial<Record<FieldName, string>>;
+type Status = "idle" | "sending" | "success" | "failed";
+
+/** Заглушка відправки з невеликою затримкою. Замінюється Server Action на наступному кроці. */
+const sendStub = () => new Promise<void>((resolve) => setTimeout(resolve, 800));
+
 export function Contacts({ t }: ContactsProps) {
   const ref = useRef<HTMLElement>(null);
   const c = t.contactSection;
   const f = c.form;
+
+  const [values, setValues] = useState({ name: "", email: "", message: "" });
+  const [errors, setErrors] = useState<Errors>({});
+  const [status, setStatus] = useState<Status>("idle");
+  // Подвійне натискання: другий сабміт блокується також у коді, не лише вимкненою кнопкою.
+  const submitting = useRef(false);
+  const trap = useRef<HTMLInputElement>(null);
+
+  const ids: Record<FieldName, string> = {
+    name: "contact-name",
+    email: "contact-email",
+    message: "contact-message",
+  };
+
+  const validate = (v: typeof values): Errors => {
+    const next: Errors = {};
+    if (!v.name.trim()) next.name = f.errors.name;
+    if (!EMAIL_RE.test(v.email.trim())) next.email = f.errors.email;
+    if (!v.message.trim()) next.message = f.errors.message;
+    else if (v.message.length > MESSAGE_MAX) next.message = f.errors.tooLong;
+    return next;
+  };
+
+  const onChange = (field: FieldName) => (event: FormEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const value = event.currentTarget.value;
+    setValues((prev) => ({ ...prev, [field]: value }));
+    // Помилка поля зникає, коли його змінюють; решта лишається до наступного натискання.
+    setErrors((prev) => {
+      if (!prev[field]) return prev;
+      const { [field]: _removed, ...rest } = prev;
+      void _removed;
+      return rest;
+    });
+    if (status === "success" || status === "failed") setStatus("idle");
+  };
+
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (submitting.current) return;
+
+    const found = validate(values);
+    setErrors(found);
+    const first = (Object.keys(ids) as FieldName[]).find((k) => found[k]);
+    if (first) {
+      setStatus("idle");
+      document.getElementById(ids[first])?.focus();
+      return;
+    }
+
+    submitting.current = true;
+    setStatus("sending");
+    try {
+      // Пастка: якщо приховане поле заповнене, поводимось як при успіху, але нічого не робимо.
+      if (!trap.current?.value) await sendStub();
+      setValues({ name: "", email: "", message: "" });
+      setStatus("success");
+    } catch {
+      setStatus("failed");
+    } finally {
+      submitting.current = false;
+    }
+  };
+
+  const errorCount = Object.keys(errors).length;
 
   useEffect(() => {
     const section = ref.current;
@@ -107,30 +184,82 @@ export function Contacts({ t }: ContactsProps) {
         <form
           data-reveal
           style={delay(2)}
-          // Відправлення поки не підключене: Enter у полі не перезавантажує сторінку.
-          onSubmit={(event) => event.preventDefault()}
-          className="contacts__reveal flex flex-col gap-6"
+          // Перевірка на кліку «Send», без вбудованих підказок браузера.
+          noValidate
+          onSubmit={onSubmit}
+          className="contacts__reveal relative flex flex-col gap-6"
         >
-          <FormField label={f.name.label} name="name" autoComplete="name" placeholder={f.name.placeholder} />
+          {/* Підсумок над формою: з'являється, коли є помилки, і одразу озвучується. */}
+          {errorCount > 0 && (
+            <p role="alert" className="font-sans text-caption text-danger">
+              {f.summary}
+            </p>
+          )}
+
           <FormField
+            id={ids.name}
+            label={f.name.label}
+            name="name"
+            autoComplete="name"
+            placeholder={f.name.placeholder}
+            value={values.name}
+            onChange={onChange("name")}
+            invalid={Boolean(errors.name)}
+            errorMessage={errors.name}
+          />
+          <FormField
+            id={ids.email}
             label={f.email.label}
             name="email"
             type="email"
             autoComplete="email"
             placeholder={f.email.placeholder}
+            value={values.email}
+            onChange={onChange("email")}
+            invalid={Boolean(errors.email)}
+            errorMessage={errors.email}
           />
           <FormField
+            id={ids.message}
             label={f.message.label}
             name="message"
             multiline
-            maxLength={1000}
+            maxLength={MESSAGE_MAX}
             placeholder={f.message.placeholder}
             hint={f.message.hint}
+            value={values.message}
+            onChange={onChange("message")}
+            invalid={Boolean(errors.message)}
+            errorMessage={errors.message}
           />
+
+          {/* Пастка для ботів: приховане поле поза екраном, людина його не бачить і не заповнює. */}
+          <div aria-hidden="true" className="contacts__trap">
+            <input ref={trap} type="text" name="website" tabIndex={-1} autoComplete="off" />
+          </div>
+
           <div className="flex flex-col gap-4">
-            <Button variant="primary" size="lg" withArrow arrowAtEdge fullWidth>
-              {f.send}
+            <Button
+              type="submit"
+              variant="primary"
+              size="lg"
+              withArrow
+              arrowAtEdge
+              fullWidth
+              disabled={status === "sending"}
+              disabledReason=""
+            >
+              {status === "sending" ? f.sending : f.send}
             </Button>
+            {/* Результат відправки: одразу під кнопкою, оголошується скрінрідером. */}
+            <p
+              role="status"
+              aria-live="polite"
+              className={`font-sans text-caption ${status === "failed" ? "text-danger" : "text-ink"}`}
+            >
+              {status === "success" && f.success}
+              {status === "failed" && f.failed.replace("{email}", c.email)}
+            </p>
             <p className="font-sans text-caption text-ink-muted">{f.reply}</p>
           </div>
         </form>

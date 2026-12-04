@@ -72,6 +72,17 @@ export const home = {
         },
         send: "Send",
         reply: "I usually reply within two working days.",
+        errors: {
+          name: "Enter your name",
+          email: "Enter a valid email",
+          message: "Write a message",
+          tooLong: "Up to 1000 characters",
+        },
+        success: "Thank you, I will reply soon.",
+        // Запасні тексти (у розділі 5 docs їх немає).
+        summary: "Please check the fields below:",
+        sending: "Sending…",
+        failed: "Couldn't send. Please write to me directly at {email}.",
       },
     },
     langLabel: "Language",
@@ -146,6 +157,18 @@ export const home = {
         },
         send: "Надіслати",
         reply: "Зазвичай відповідаю протягом двох робочих днів.",
+        // Тексти помилок в UA у розділі 5 docs відсутні: запасні переклади EN-текстів.
+        errors: {
+          name: "Введіть ім'я",
+          email: "Введіть коректну пошту",
+          message: "Напишіть повідомлення",
+          tooLong: "до 1000 символів",
+        },
+        success: "Дякую, відповім найближчим часом.",
+        // Запасні тексти (у розділі 5 docs їх немає).
+        summary: "Перевірте, будь ласка, поля нижче:",
+        sending: "Надсилаю…",
+        failed: "Не вдалося надіслати. Напишіть мені напряму на {email}.",
       },
     },
     langLabel: "Мова",
