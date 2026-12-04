@@ -27,7 +27,7 @@ const inputBase =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent " +
   "aria-disabled:cursor-not-allowed aria-disabled:border-line aria-disabled:bg-canvas aria-disabled:text-ink-muted";
 
-const borderDefault = "border-ink-muted not-aria-disabled:hover:border-ink";
+const borderDefault = "border-line not-aria-disabled:hover:border-ink-muted";
 const borderInvalid = "border-danger";
 
 /**
@@ -64,7 +64,7 @@ export function FormField({
 
   return (
     <div className="flex w-full flex-col gap-2">
-      <label htmlFor={fieldId} className="font-sans text-caption font-medium text-ink">
+      <label htmlFor={fieldId} className="font-sans text-caption uppercase tracking-widest text-ink-muted">
         {label}
       </label>
       <Control

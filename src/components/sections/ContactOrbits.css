@@ -1,22 +1,25 @@
 /*
- * Орбіти секції «Контакти». Центр усіх дуг у нижньому лівому куті секції, секція їх обрізає.
- * Нижче lg радіус не більший за нижній відступ секції (токен section), щоб дуги лишались
- * під формою й нічого не перекривали. Від lg радіус росте від токена lead.
+ * Орбіти секції «Контакти». Блок .orbits займає вільне місце внизу лівої колонки під поштою
+ * (flex: 1, не менше токена section) і обрізає все, що виходить за нього. Радіус зовнішньої дуги
+ * рахується від розмірів блоку (cqh, cqw), тому дуги й точка не можуть зайти на текст.
+ * Центр усіх дуг у нижньому лівому куті блоку.
  * Товщина ліній: 1 px з утиліти border (окремого токена товщини лінії в @theme немає).
  */
 .orbits {
-  --r: calc(var(--spacing-section) * 0.75);
-  position: absolute;
-  inset: 0;
-  z-index: -1;
+  position: relative;
+  flex: 1 0 var(--spacing-section);
+  height: var(--spacing-section);
+  margin-top: var(--spacing-6);
+  overflow: hidden;
+  container-type: size;
   pointer-events: none;
-  transform: translateY(calc(var(--contacts-shift, 0) * var(--spacing-6)));
 }
 
-@media (min-width: 64rem) {
-  .orbits {
-    --r: calc(var(--container-lead) * 0.7);
-  }
+.orbits__inner {
+  --r: min(95cqh, 95cqw);
+  position: absolute;
+  inset: 0;
+  transform: translateY(calc(var(--contacts-shift, 0) * var(--spacing-3)));
 }
 
 .orbits__arc,
@@ -35,11 +38,11 @@
 
 /* М'яке світіння позаду: токен glow, розмитий. */
 .orbits__glow {
-  --k: 0.7;
+  --k: 0.3;
   border-radius: 9999px;
   background-color: var(--color-glow);
-  opacity: 0.18;
-  filter: blur(calc(var(--spacing-8) * 2));
+  opacity: 0.15;
+  filter: blur(calc(var(--spacing-8) * 1.5));
 }
 
 /* Точка на третій дузі: плече з центром у куті повертається, точка стоїть на радіусі дуги. */
@@ -73,7 +76,7 @@
     animation: orbits-walk 140s ease-in-out infinite alternate;
   }
 
-  .orbits {
+  .orbits__inner {
     will-change: transform;
   }
 }

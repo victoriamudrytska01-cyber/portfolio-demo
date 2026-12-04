@@ -74,6 +74,28 @@
   translate: none;
 }
 
+/*
+ * Стрілка біля краю (arrowAtEdge): завжди видима праворуч, відступ крок 6 від краю, напис по
+ * центру не рухається. При hover і focus-visible стрілка зсувається вправо на крок 2.
+ */
+.btn-fx.btn-fx--edge .btn-fx__arrow {
+  left: auto;
+  right: var(--spacing-6);
+  margin-left: 0;
+  opacity: 1;
+  translate: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-fx.btn-fx--edge:not([aria-disabled="true"]):hover .btn-fx__arrow {
+    translate: var(--spacing-2) 0;
+  }
+}
+
+.btn-fx.btn-fx--edge:not([aria-disabled="true"]):focus-visible .btn-fx__arrow {
+  translate: var(--spacing-2) 0;
+}
+
 .btn-fx--primary {
   /* Насичене світло: повна непрозорість. */
   --btn-alpha: 100%;

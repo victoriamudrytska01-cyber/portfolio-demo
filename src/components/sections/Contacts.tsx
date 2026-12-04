@@ -73,9 +73,8 @@ export function Contacts({ t }: ContactsProps) {
     <section
       id="contacts"
       ref={ref}
-      className="contacts relative isolate overflow-hidden scroll-mt-header px-4 py-section md:px-gutter"
+      className="contacts scroll-mt-header px-4 py-section md:px-gutter"
     >
-      <ContactOrbits />
       <p
         data-reveal
         className="contacts__reveal font-sans text-caption uppercase tracking-widest text-ink-muted"
@@ -85,8 +84,8 @@ export function Contacts({ t }: ContactsProps) {
         {c.label}
       </p>
 
-      <div className="contacts__grid mt-8 grid grid-cols-1 gap-8 md:mt-stack lg:gap-x-stack">
-        <div>
+      <div className="contacts__grid mt-8 grid grid-cols-1 gap-8 border-t border-line pt-8 md:mt-stack md:pt-stack lg:grid-cols-2 lg:gap-x-stack">
+        <div className="flex flex-col">
           <h2
             data-reveal
             style={delay(1)}
@@ -107,6 +106,7 @@ export function Contacts({ t }: ContactsProps) {
               {c.email}
             </a>
           </p>
+          <ContactOrbits />
         </div>
 
         <form
@@ -133,7 +133,7 @@ export function Contacts({ t }: ContactsProps) {
             hint={f.message.hint}
           />
           <div className="flex flex-col gap-4">
-            <Button variant="primary" size="lg" withArrow fullWidth>
+            <Button variant="primary" size="lg" withArrow arrowAtEdge fullWidth>
               {f.send}
             </Button>
             <p className="font-sans text-caption text-ink-muted">{f.reply}</p>

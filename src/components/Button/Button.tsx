@@ -14,6 +14,8 @@ export type ButtonProps = Omit<ComponentProps<"button">, "disabled"> & {
   disabledReason?: string;
   /** Кнопка на всю ширину контейнера (форми, вузькі екрани). */
   fullWidth?: boolean;
+  /** Стрілка завжди видима біля правого краю кнопки, напис по центру; при наведенні стрілка зсувається вправо. Разом із `withArrow`. */
+  arrowAtEdge?: boolean;
 };
 
 const base =
@@ -42,6 +44,7 @@ export function Button({
   disabled = false,
   disabledReason = "This action is currently unavailable.",
   fullWidth = false,
+  arrowAtEdge = false,
   className,
   children,
   onClick,
@@ -69,6 +72,22 @@ export function Button({
     onMouseMove?.(event);
   };
 
+  const edge = withArrow && arrowAtEdge;
+  const arrow = (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 22 12"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="btn-fx__arrow"
+    >
+      <path d="M1 6h19M15 1.5 20 6l-5 4.5" />
+    </svg>
+  );
+
   return (
     <div className={fullWidth ? "flex w-full flex-col items-stretch gap-2" : "inline-flex flex-col items-start gap-2"}>
       <button
@@ -78,26 +97,17 @@ export function Button({
         aria-describedby={disabled ? reasonId : props["aria-describedby"]}
         onClick={handleClick}
         onMouseMove={handleMouseMove}
-        className={[base, variants[variant], sizes[size], className].filter(Boolean).join(" ")}
+        className={[base, variants[variant], sizes[size], edge && "btn-fx--edge", className]
+          .filter(Boolean)
+          .join(" ")}
       >
         {/* Стрілка стоїть всередині мітки й не займає місця: у спокої текст по центру. */}
-        <span className={withArrow ? "btn-fx__label btn-fx__label--arrow" : "btn-fx__label"}>
+        <span className={withArrow && !edge ? "btn-fx__label btn-fx__label--arrow" : "btn-fx__label"}>
           {children}
-          {withArrow && (
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 22 12"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="btn-fx__arrow"
-            >
-              <path d="M1 6h19M15 1.5 20 6l-5 4.5" />
-            </svg>
-          )}
+          {withArrow && !edge && arrow}
         </span>
+        {/* Біля краю: стрілка поза міткою, прив'язана до правого краю кнопки. */}
+        {withArrow && edge && arrow}
       </button>
       {disabled && (
         <span id={reasonId} className="font-sans text-caption text-ink-muted">
