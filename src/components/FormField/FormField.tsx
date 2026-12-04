@@ -13,6 +13,12 @@ export type FormFieldProps = Omit<ComponentProps<"input">, "id" | "disabled"> & 
   disabled?: boolean;
   /** Видимий текст-пояснення під вимкненим полем. Зв'язаний з полем через `aria-describedby`. */
   disabledReason?: string;
+  /** Багаторядкове поле (`textarea`) замість однорядкового. Для повідомлень. */
+  multiline?: boolean;
+  /** Кількість видимих рядків багаторядкового поля. */
+  rows?: number;
+  /** Підказка під полем. Видима весь час, поки немає помилки. Зв'язана з полем через `aria-describedby`. */
+  hint?: string;
 };
 
 const inputBase =
@@ -37,16 +43,22 @@ export function FormField({
   className,
   type = "text",
   readOnly,
+  multiline = false,
+  rows = 5,
+  hint,
   ...props
 }: FormFieldProps) {
   const autoId = useId();
   const fieldId = id ?? autoId;
   const errorId = `${fieldId}-error`;
   const reasonId = `${fieldId}-reason`;
+  const hintId = `${fieldId}-hint`;
 
   const showError = invalid && Boolean(errorMessage);
+  const showHint = Boolean(hint) && !showError;
+  const Control = multiline ? "textarea" : "input";
   const describedBy =
-    [showError && errorId, disabled && reasonId, props["aria-describedby"]]
+    [showError && errorId, showHint && hintId, disabled && reasonId, props["aria-describedby"]]
       .filter(Boolean)
       .join(" ") || undefined;
 
@@ -55,19 +67,29 @@ export function FormField({
       <label htmlFor={fieldId} className="font-sans text-caption font-medium text-ink">
         {label}
       </label>
-      <input
-        {...props}
+      <Control
+        {...(props as object)}
         id={fieldId}
-        type={type}
+        {...(multiline ? { rows } : { type })}
         // Вимкнене поле лишається у фокусі (aria-disabled), а readOnly не дає змінити значення.
         readOnly={disabled || readOnly}
         aria-disabled={disabled || undefined}
         aria-invalid={invalid || undefined}
         aria-describedby={describedBy}
-        className={[inputBase, invalid ? borderInvalid : borderDefault, className]
+        className={[
+          inputBase,
+          multiline && "resize-y",
+          invalid ? borderInvalid : borderDefault,
+          className,
+        ]
           .filter(Boolean)
           .join(" ")}
       />
+      {showHint && (
+        <p id={hintId} className="font-sans text-caption text-ink-muted">
+          {hint}
+        </p>
+      )}
       {showError && (
         <p id={errorId} className="flex items-start gap-2 font-sans text-caption text-danger">
           <svg

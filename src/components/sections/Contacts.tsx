@@ -1,4 +1,124 @@
-/** Секція «Contacts» (id `contacts`): порожня обгортка, зміст за docs/homepage.md додамо окремо. */
-export function Contacts() {
-  return <section id="contacts" className="scroll-mt-header px-4 py-section md:px-gutter" />;
+"use client";
+
+import { useEffect, useRef, type CSSProperties } from "react";
+import { Button } from "@/components/Button/Button";
+import { FormField } from "@/components/FormField/FormField";
+import type { home, Language } from "@/content/home";
+import "./Contacts.css";
+
+type ContactsProps = {
+  /** Тексти поточної мови. */
+  t: (typeof home)[Language];
+};
+
+/**
+ * Секція «Контакти» (id `contacts`): підпис, заголовок, рядок і пошта ліворуч, форма праворуч
+ * (нижче lg форма під текстом). Форма поки не працює: без відправлення й перевірки, кнопка без дії.
+ * Поява при прокрутці, як в інших секціях, вимикається при prefers-reduced-motion.
+ */
+export function Contacts({ t }: ContactsProps) {
+  const ref = useRef<HTMLElement>(null);
+  const c = t.contactSection;
+  const f = c.form;
+
+  useEffect(() => {
+    const section = ref.current;
+    if (!section) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    section.classList.add("contacts--motion");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.15 },
+    );
+    section.querySelectorAll("[data-reveal]").forEach((el) => observer.observe(el));
+
+    return () => {
+      section.classList.remove("contacts--motion");
+      observer.disconnect();
+    };
+  }, []);
+
+  const delay = (i: number) => ({ "--i": i }) as CSSProperties;
+
+  return (
+    <section
+      id="contacts"
+      ref={ref}
+      className="contacts scroll-mt-header px-4 py-section md:px-gutter"
+    >
+      <p
+        data-reveal
+        className="contacts__reveal font-sans text-caption uppercase tracking-widest text-ink-muted"
+      >
+        <span className="font-bold text-ink">{c.number}</span>
+        <span className="px-2">/</span>
+        {c.label}
+      </p>
+
+      <div className="mt-8 grid grid-cols-1 gap-8 md:mt-stack lg:grid-cols-12 lg:gap-x-8">
+        <div className="lg:col-span-6">
+          <h2
+            data-reveal
+            style={delay(1)}
+            className="contacts__reveal contacts__title font-serif text-heading font-normal text-ink"
+          >
+            <span className="block">{c.title}</span>
+            <span className="block italic">{c.italic}</span>
+          </h2>
+          <p
+            data-reveal
+            style={delay(2)}
+            className="contacts__reveal mt-6 max-w-lead font-sans text-body text-ink-muted md:text-lead"
+          >
+            {c.text}
+          </p>
+          <p data-reveal style={delay(3)} className="contacts__reveal mt-4 font-sans text-body md:text-lead">
+            <a href={`mailto:${c.email}`} className="contacts__mail text-ink">
+              {c.email}
+            </a>
+          </p>
+        </div>
+
+        <form
+          data-reveal
+          style={delay(2)}
+          // Відправлення поки не підключене: Enter у полі не перезавантажує сторінку.
+          onSubmit={(event) => event.preventDefault()}
+          className="contacts__reveal flex flex-col gap-6 lg:col-span-5 lg:col-start-8"
+        >
+          <FormField label={f.name.label} name="name" autoComplete="name" placeholder={f.name.placeholder} />
+          <FormField
+            label={f.email.label}
+            name="email"
+            type="email"
+            autoComplete="email"
+            placeholder={f.email.placeholder}
+          />
+          <FormField
+            label={f.message.label}
+            name="message"
+            multiline
+            maxLength={1000}
+            placeholder={f.message.placeholder}
+            hint={f.message.hint}
+          />
+          <div className="flex flex-col gap-4">
+            <Button variant="primary" size="lg" withArrow fullWidth>
+              {f.send}
+            </Button>
+            <p className="font-sans text-caption text-ink-muted">{f.reply}</p>
+          </div>
+        </form>
+      </div>
+    </section>
+  );
 }

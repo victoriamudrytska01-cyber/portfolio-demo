@@ -12,6 +12,8 @@ export type ButtonProps = Omit<ComponentProps<"button">, "disabled"> & {
   disabled?: boolean;
   /** Видимий текст-пояснення під вимкненою кнопкою. Пов'язаний з кнопкою через `aria-describedby`, тож його озвучує й скрінрідер. */
   disabledReason?: string;
+  /** Кнопка на всю ширину контейнера (форми, вузькі екрани). */
+  fullWidth?: boolean;
 };
 
 const base =
@@ -39,6 +41,7 @@ export function Button({
   withArrow = false,
   disabled = false,
   disabledReason = "This action is currently unavailable.",
+  fullWidth = false,
   className,
   children,
   onClick,
@@ -67,7 +70,7 @@ export function Button({
   };
 
   return (
-    <div className="inline-flex flex-col items-start gap-2">
+    <div className={fullWidth ? "flex w-full flex-col items-stretch gap-2" : "inline-flex flex-col items-start gap-2"}>
       <button
         {...props}
         type={type}

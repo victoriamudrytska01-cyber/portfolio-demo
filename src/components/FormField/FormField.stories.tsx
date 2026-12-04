@@ -32,6 +32,9 @@ const meta = {
 | \`disabled\` | вимкнене поле | \`false\` |
 | \`disabledReason\` | видимий текст під вимкненим полем | англійською: поле недоступне |
 | \`type\` | тип поля | \`text\` |
+| \`multiline\` | багаторядкове поле (\`textarea\`) для довшого тексту | \`false\` |
+| \`rows\` | кількість видимих рядків багаторядкового поля | \`5\` |
+| \`hint\` | видима підказка під полем, зникає, коли показано помилку | немає |
 
 Решта атрибутів \`input\` (\`name\`, \`required\`, \`autoComplete\`, \`onChange\`) передаються далі.
 
@@ -53,7 +56,9 @@ const meta = {
 - Для короткого тексту в формі: ім'я, пошта, тема.
 - Помилку показуй тільки з текстом: \`invalid\` без \`errorMessage\` лишає лише межу, а колір сам по собі не пояснює, що не так.
 - \`disabled\` ставь із поясненням у \`disabledReason\`.
-- Не використовуй для довгого тексту (потрібне багаторядкове поле) і для вибору зі списку.
+- Для довгого тексту (повідомлення) став \`multiline\`: ті самі стани й токени, висоту можна змінювати за вертикаллю.
+- \`hint\` показуй, коли користувачу потрібна підказка (ліміт символів): вона видима весь час, поки немає помилки, а при помилці її замінює текст помилки.
+- Не використовуй для вибору зі списку.
 
 ### Як взяти в код
 
@@ -81,6 +86,9 @@ import { FormField } from "@/components/FormField/FormField";
     errorMessage: { control: "text" },
     disabled: { control: "boolean" },
     disabledReason: { control: "text" },
+    multiline: { control: "boolean" },
+    rows: { control: "number" },
+    hint: { control: "text" },
   },
   args: {
     label: "Email",
@@ -97,5 +105,17 @@ type Story = StoryObj<typeof meta>;
 
 // key заставляє поле перемальовуватись, коли в Controls змінюють defaultValue.
 export const Playground: Story = {
+  render: (args) => <FormField key={String(args.defaultValue)} {...args} />,
+};
+
+// Багаторядкове поле з підказкою: так працює «Message» у формі контактів.
+export const Multiline: Story = {
+  args: {
+    label: "Message",
+    placeholder: "Tell me about the role or project",
+    multiline: true,
+    hint: "Up to 1000 characters",
+    errorMessage: "Write a message",
+  },
   render: (args) => <FormField key={String(args.defaultValue)} {...args} />,
 };

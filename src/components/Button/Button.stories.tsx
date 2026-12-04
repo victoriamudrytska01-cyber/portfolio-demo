@@ -26,6 +26,7 @@ const meta = {
 | --- | --- | --- |
 | \`variant\` | \`primary\`, \`secondary\` | \`primary\` |
 | \`size\` | \`md\`, \`lg\` | \`md\` (в історії Storybook за замовчуванням \`lg\`) |
+| \`fullWidth\` | \`true\`, \`false\`: кнопка на всю ширину контейнера (форми, телефон) | \`false\` |
 | \`withArrow\` | \`true\`, \`false\` | \`false\` (в історії Storybook вибір \`primary\` вмикає стрілку, а \`secondary\` вимикає) |
 | \`disabled\` | \`true\`, \`false\` | \`false\` |
 | \`disabledReason\` | видимий текст під вимкненою кнопкою: чому вона вимкнена | англійською: недоступна дія |
@@ -77,6 +78,7 @@ import { Button } from "@/components/Button/Button";
     variant: { control: "select", options: ["primary", "secondary"] },
     size: { control: "select", options: ["md", "lg"] },
     withArrow: { control: "boolean" },
+    fullWidth: { control: "boolean" },
     disabled: { control: "boolean" },
     disabledReason: { control: "text" },
   },
