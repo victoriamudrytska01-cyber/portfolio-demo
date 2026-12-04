@@ -6,6 +6,8 @@
 /* Перший екран заповнює висоту вікна під шапкою: 80 px на вузькому екрані, токен header на широкому. */
 .hero {
   min-height: calc(100svh - (var(--spacing-8) * 2 + var(--spacing-4)));
+  /* Стрічка при нахилі виходить за край: обрізаємо межами секції на всіх ширинах. */
+  overflow-x: clip;
 }
 
 @media (min-width: 48rem) {
@@ -65,10 +67,6 @@
  * Стрічка на телефоні: 112% ширини екрана по центру, як на старому сайті (краї обрізає перший екран).
  */
 @media (max-width: 47.9375rem) {
-  .hero {
-    overflow-x: clip;
-  }
-
   .hero__art {
     display: flex;
     justify-content: center;
