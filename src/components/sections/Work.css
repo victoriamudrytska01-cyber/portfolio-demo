@@ -1,0 +1,77 @@
+/*
+ * Секція «Що я роблю». Усі розміри з токенів (var(--spacing-*), var(--text-*)),
+ * кольори з токенів var(--color-*). Поява при прокрутці, як у «Про мене».
+ */
+
+/* Заголовок і назви на телефоні зменшені, як у «Про мене» (heading 2/3). */
+@media (max-width: 47.9375rem) {
+  .work .work__title.text-heading,
+  .work .work__name.text-heading {
+    font-size: calc(var(--text-heading) * 2 / 3);
+    line-height: 1.3;
+  }
+}
+
+/* Назва за замовчуванням приглушена, при наведенні на рядок світлішає. */
+.work__name {
+  color: var(--color-ink-muted);
+  transition: color 0.4s ease-out;
+}
+
+.work__row {
+  transition: border-color 0.4s ease-out;
+}
+
+.work__row-inner {
+  transition: transform 0.4s ease-out;
+}
+
+/* Hover: лінія яскравіша, текст зсувається на 4 px, назва світлішає. Рядок не є посиланням. */
+@media (hover: hover) {
+  .work__row:hover {
+    border-color: var(--color-ink-muted);
+  }
+
+  .work__row:hover .work__row-inner {
+    transform: translateX(calc(var(--spacing-2) / 2));
+  }
+
+  .work__row:hover .work__name {
+    color: var(--color-ink);
+  }
+}
+
+/* Плавна поява при прокрутці: приховуємо лише коли скрипт працює й рух дозволений. */
+.work--motion [data-reveal] {
+  opacity: 0;
+}
+
+.work--motion .work__reveal {
+  transform: translateY(var(--spacing-6));
+}
+
+.work--motion [data-reveal] {
+  transition:
+    opacity 0.8s ease-out calc(var(--i, 0) * 0.1s),
+    transform 0.8s ease-out calc(var(--i, 0) * 0.1s),
+    border-color 0.4s ease-out;
+}
+
+.work--motion [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work--motion [data-reveal],
+  .work__row-inner,
+  .work__name {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .work__row:hover .work__row-inner {
+    transform: none;
+  }
+}

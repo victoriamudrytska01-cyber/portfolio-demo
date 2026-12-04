@@ -55,7 +55,7 @@ export function HomeScreen() {
       <main>
         <Hero t={t} onCta={goTo("#contacts")} />
         <About t={t} />
-        <Work />
+        <Work t={t} />
         <Contacts />
       </main>
 
