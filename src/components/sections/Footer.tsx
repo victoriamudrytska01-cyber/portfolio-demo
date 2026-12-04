@@ -14,8 +14,8 @@ const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-
 const quietLink = `footer__link cursor-pointer font-sans text-ink-muted underline decoration-1 underline-offset-4 ${focusRing}`;
 
 /**
- * Футер (id `footer`): від lg один рядок по центру по вертикалі (знак VM, роль, пошта, копірайт,
- * посилання, кругла кнопка «Back to top»), нижче lg колонка. Зверху тонка лінія. Поява при
+ * Футер (id `footer`): від lg один рядок із двох блоків по краях (ліворуч знак VM, роль, копірайт;
+ * праворуч пошта, посилання, кругла кнопка «Back to top»), блок, що не вміщається, переходить у другий ряд; нижче lg колонка. Зверху тонка лінія. Поява при
  * прокрутці, як в інших секціях, вимикається при prefers-reduced-motion. Обгортка й бічні поля
  * такі самі, як у Work і Contacts.
  */
@@ -53,60 +53,59 @@ export function Footer({ t }: FooterProps) {
     <footer
       id="footer"
       ref={ref}
-      className="footer scroll-mt-header border-t border-line px-4 py-section md:px-gutter"
+      className="footer scroll-mt-header border-t border-line px-4 py-6 md:px-gutter md:py-8"
     >
       <div
         data-reveal
-        className="footer__reveal flex flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-2"
+        className="footer__reveal flex flex-col items-start gap-6 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between"
       >
-        <div className="flex items-center gap-3 lg:shrink-0">
-          <Logo showName={false} tone="footer" href="#top" name={name} label={name} />
-          <span className="font-sans text-caption uppercase tracking-widest text-ink-muted">
-            {t.role}
-          </span>
+        {/* Нижче lg група «розчиняється» (contents), і елементи йдуть однією колонкою за order. */}
+        <div className="contents lg:flex lg:items-center lg:gap-4">
+          <div className="flex items-center gap-4">
+            <Logo showName={false} tone="footer" href="#top" name={name} label={name} />
+            <span className="font-sans text-small uppercase tracking-widest text-ink-muted">
+              {t.role}
+            </span>
+          </div>
+          <p className="order-1 font-sans text-small text-ink-muted lg:order-none">{f.copyright}</p>
         </div>
 
-        <a
-          href={`mailto:${t.contactSection.email}`}
-          className={`${quietLink} text-caption lg:shrink-0`}
-        >
-          {t.contactSection.email}
-        </a>
+        <div className="contents lg:flex lg:items-center lg:gap-6">
+          <a href={`mailto:${t.contactSection.email}`} className={`${quietLink} text-small`}>
+            {t.contactSection.email}
+          </a>
 
-        <nav aria-label={f.navLabel} className="lg:order-1 lg:shrink-0">
-          <ul className="flex flex-wrap gap-x-6 gap-y-2 lg:gap-x-3">
-            {f.links.map((link) => (
-              <li key={link.href}>
-                <a href={link.href} className={`${quietLink} text-caption`}>
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+          <nav aria-label={f.navLabel}>
+            <ul className="flex flex-wrap gap-x-6 gap-y-2">
+              {f.links.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href} className={`${quietLink} text-small`}>
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-        <p className="order-1 font-sans text-caption text-ink-muted lg:order-none lg:shrink-0">
-          {f.copyright}
-        </p>
-
-        <a
-          href="#top"
-          className={`footer__top order-2 inline-flex cursor-pointer items-center gap-2 font-sans text-caption text-ink-muted lg:order-2 lg:shrink-0 ${focusRing}`}
-        >
-          <span className="footer__circle flex size-button-md-h shrink-0 items-center justify-center border border-ink-muted">
-            <svg
-              className="footer__arrow h-4 w-2"
-              viewBox="0 0 12 22"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              aria-hidden="true"
-            >
-              <path d="M6 21V2M1 7l5-5 5 5" />
-            </svg>
-          </span>
-          {f.backToTop}
-        </a>
+          <a
+            href="#top"
+            className={`footer__top order-2 inline-flex cursor-pointer items-center gap-3 font-sans text-small text-ink-muted lg:order-none ${focusRing}`}
+          >
+            <span className="footer__circle flex size-button-md-h shrink-0 items-center justify-center border border-ink-muted">
+              <svg
+                className="footer__arrow h-4 w-2"
+                viewBox="0 0 12 22"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                aria-hidden="true"
+              >
+                <path d="M6 21V2M1 7l5-5 5 5" />
+              </svg>
+            </span>
+            {f.backToTop}
+          </a>
+        </div>
       </div>
     </footer>
   );
