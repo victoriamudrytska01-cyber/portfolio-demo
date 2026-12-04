@@ -83,7 +83,7 @@ export function Work({ t }: WorkProps) {
                 </h3>
                 <p className="font-sans text-caption uppercase tracking-widest text-ink-muted">{row.tags}</p>
               </div>
-              <p className="font-sans text-body text-ink-muted md:text-lead">{row.text}</p>
+              <p className="work__desc font-sans text-body text-ink-muted md:text-lead">{row.text}</p>
             </div>
           </li>
         ))}
