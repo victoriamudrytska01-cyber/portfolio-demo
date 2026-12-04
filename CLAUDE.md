@@ -48,7 +48,7 @@
 - Токени розкладки сторінки: `section` (6rem, між секціями), `gutter` (бічне поле, 32–64 px, `px-gutter`), `header` (`h-header`, `scroll-mt-header`: 88 px на планшеті, 80 px від 1024 px), `nav` (`gap-nav`), `stack` (`mt-stack`), `logo` (`w-logo`), `button-lg`, `button-lg-h`, `button-md`, `button-md-h`.
 - Ширини: `max-w-content` (80rem), `w-ribbon` (48.9vw), `max-w-lead`.
 - Домовленість про ширини екрана: перевіряємо чотири: 375 px (телефон), 768 px (планшет, брейкпоінт `md`), 1024 px (ноутбук, брейкпоінт `lg`), 1440 px (широкий екран). Нижче `md` меню в бургері, шапка за висотою вмісту; від `md` шапка висотою `header` (88 px), від `lg` 80 px; від `lg` перший екран у два стовпці. Інших брейкпоінтів не додаємо, поведінку кожної секції описано в [docs/homepage.md](docs/homepage.md).
-- Секції сторінки лежать у `src/components/sections/` (Hero, About, Skills, Contacts, Footer), кожна з якорем-`id` з опису й `scroll-mt-header`.
+- Секції сторінки лежать у `src/components/sections/` (Hero, About, Work, Contacts, Footer), кожна з якорем-`id` з опису й `scroll-mt-header`.
 - Радіуси: `rounded-control`, `rounded-card` (обидва 0, кути прямі).
 - Пропорції картинок: `aspect-cover` (3/2), `aspect-portrait` (4/5), `aspect-ribbon` (728/465), `aspect-logo` (67/42).
 

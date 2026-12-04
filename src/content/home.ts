@@ -7,7 +7,7 @@ export const home = {
   EN: {
     htmlLang: "en",
     role: "UX/UI Designer",
-    skills: "Skills",
+    work: "My work",
     contacts: "Contacts",
     about: "About me",
     touch: "Get in touch",
@@ -23,7 +23,7 @@ export const home = {
   UA: {
     htmlLang: "uk",
     role: "UX/UI дизайнерка",
-    skills: "Що я вмію",
+    work: "Мої роботи",
     contacts: "Контакти",
     about: "Про мене",
     touch: "Зв'язатися",

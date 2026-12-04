@@ -8,13 +8,13 @@ import { About } from "@/components/sections/About";
 import { Contacts } from "@/components/sections/Contacts";
 import { Footer } from "@/components/sections/Footer";
 import { Hero } from "@/components/sections/Hero";
-import { Skills } from "@/components/sections/Skills";
+import { Work } from "@/components/sections/Work";
 import { home, name } from "@/content/home";
 import { useLanguage } from "@/content/useLanguage";
 
 /**
- * Головна сторінка: шапка (id `top`), секції hero, about, skills, contacts і футер (id `footer`).
- * Меню працює на якорях; секції з роботами поки немає.
+ * Головна сторінка: шапка (id `top`), секції hero, about, work, contacts і футер (id `footer`).
+ * Меню працює на якорях; секції поки порожні.
  */
 export function HomeScreen() {
   const [language, setLanguage] = useLanguage();
@@ -39,9 +39,8 @@ export function HomeScreen() {
         openLabel={t.menuOpen}
         closeLabel={t.menuClose}
         items={[
+          { label: t.work, href: "#work" },
           { label: t.about, href: "#about" },
-          { label: t.skills, href: "#skills" },
-          { label: t.contacts, href: "#contacts" },
         ]}
         actions={
           <>
@@ -56,7 +55,7 @@ export function HomeScreen() {
       <main>
         <Hero t={t} onCta={goTo("#contacts")} />
         <About />
-        <Skills />
+        <Work />
         <Contacts />
       </main>
 
