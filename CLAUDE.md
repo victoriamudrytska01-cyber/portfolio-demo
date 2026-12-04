@@ -78,5 +78,6 @@
 ## Посилання
 
 - План сайту: [plan.md](plan.md)
+- Опис головної сторінки: [docs/homepage.md](docs/homepage.md)
 - Storybook: `npm run storybook`, http://localhost:6006 (Components, Foundations/Tokens)
 - Storybook, публічна адреса: https://portfolio-demo-ten-indol.vercel.app/storybook/
