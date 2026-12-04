@@ -21,10 +21,11 @@ export const home = {
       title: "Clarity in mind.",
       italic: "Character in detail.",
       intro:
-        "I'm Victoria, a junior UX/UI designer. I bring structure, clarity and a considered visual language to digital interfaces.",
+        "I'm Victoria, a junior UX/UI designer focused on clear structure and thoughtful visual design.",
       projects:
-        "My three projects show how I think. NORDA guides a traveller from choosing a destination to a plan for every day. RentFlow puts a property manager's objects, payments and overdue rents on one screen. My real estate redesign turns a hard-to-search catalogue into one you can filter and browse with ease.",
-      path: "I design flows, wireframes and screens in Figma. I've completed a UX/UI course, and I'm looking for my first junior position or internship, remotely, in a team where I can grow.",
+        "My projects span travel planning, property management and real estate. I focus on organising complex information and making the next step clear.",
+      path:
+        "I create user flows, wireframes and responsive interfaces in Figma. I'm looking for my first remote role or internship.",
       facts: [
         { label: "Focus", value: "Mobile & web" },
         { label: "Tool", value: "Figma" },
@@ -52,10 +53,11 @@ export const home = {
       title: "Ясність у думках.",
       italic: "Характер у деталях.",
       intro:
-        "Я Вікторія, junior UX/UI дизайнерка. Приношу структуру, ясність і продуману візуальну мову в цифрові інтерфейси.",
+        "Я Вікторія, junior UX/UI дизайнерка. Зосереджуюсь на ясній структурі й продуманому візуальному дизайні.",
       projects:
-        "Мої три проєкти показують, як я мислю. NORDA веде мандрівника від вибору напрямку до плану на кожен день. RentFlow збирає об'єкти, оплати й прострочення менеджера на одному екрані. У моєму редизайні сайту нерухомості каталог, у якому важко щось знайти, стає таким, який легко фільтрувати й переглядати.",
-      path: "Проєктую флоу, вайрфрейми й екрани у Figma. Закінчила курс UX/UI і шукаю першу junior-позицію або стажування, віддалено, у команді, де зможу рости.",
+        "Мої проєкти охоплюють планування подорожей, управління нерухомістю та ринок нерухомості. Я працюю над тим, щоб упорядкувати складну інформацію і зробити наступний крок зрозумілим.",
+      path:
+        "Створюю користувацькі флоу, вайрфрейми й адаптивні інтерфейси у Figma. Шукаю першу віддалену роботу або стажування.",
       facts: [
         { label: "Фокус", value: "Мобільні й веб" },
         { label: "Інструмент", value: "Figma" },
