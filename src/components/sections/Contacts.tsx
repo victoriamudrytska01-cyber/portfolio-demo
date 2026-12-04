@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
+import { sendContact } from "@/app/actions/contact";
 import { Button } from "@/components/Button/Button";
 import { FormField } from "@/components/FormField/FormField";
 import type { home, Language } from "@/content/home";
@@ -10,13 +11,15 @@ import "./Contacts.css";
 type ContactsProps = {
   /** Тексти поточної мови. */
   t: (typeof home)[Language];
+  /** Поточна мова: сервер бере з неї тексти помилок. */
+  language: Language;
 };
 
 /**
  * Секція «Контакти» (id `contacts`): підпис, заголовок і рядок ліворуч (пошти тут немає, вона у
  * футері), форма праворуч (нижче lg форма під текстом). Форма: перевірка на кліку «Send» без
  * браузерних підказок (noValidate), підсумок помилок над формою, пастка для ботів, захист від
- * подвійного сабміту. Реальної відправки ще немає: заглушка `sendStub` (її замінить Server Action).
+ * подвійного сабміту. Відправка: Server Action `sendContact` (src/app/actions/contact.ts, Resend).
  * Поява при прокрутці, як в інших секціях, вимикається при prefers-reduced-motion.
  */
 
@@ -27,10 +30,7 @@ type FieldName = "name" | "email" | "message";
 type Errors = Partial<Record<FieldName, string>>;
 type Status = "idle" | "sending" | "success" | "failed";
 
-/** Заглушка відправки з невеликою затримкою. Замінюється Server Action на наступному кроці. */
-const sendStub = () => new Promise<void>((resolve) => setTimeout(resolve, 800));
-
-export function Contacts({ t }: ContactsProps) {
+export function Contacts({ t, language }: ContactsProps) {
   const ref = useRef<HTMLElement>(null);
   const c = t.contactSection;
   const f = c.form;
@@ -86,10 +86,26 @@ export function Contacts({ t }: ContactsProps) {
     submitting.current = true;
     setStatus("sending");
     try {
-      // Пастка: якщо приховане поле заповнене, поводимось як при успіху, але нічого не робимо.
-      if (!trap.current?.value) await sendStub();
-      setValues({ name: "", email: "", message: "" });
-      setStatus("success");
+      // Один ключ на одне натискання: сервер не відправить другий лист з тим самим ключем.
+      const result = await sendContact({
+        ...values,
+        website: trap.current?.value ?? "",
+        token: crypto.randomUUID(),
+        language,
+      });
+      if (result.status === "success") {
+        setValues({ name: "", email: "", message: "" });
+        setStatus("success");
+      } else if (result.status === "invalid") {
+        // Сервер не погодився з даними: показуємо його помилки, введене лишається.
+        setErrors(result.errors);
+        setStatus("idle");
+        const firstServer = (Object.keys(ids) as FieldName[]).find((k) => result.errors[k]);
+        if (firstServer) document.getElementById(ids[firstServer])?.focus();
+      } else {
+        // Збій відправки: введене лишається, показується повідомлення про збій із запасною поштою.
+        setStatus("failed");
+      }
     } catch {
       setStatus("failed");
     } finally {
