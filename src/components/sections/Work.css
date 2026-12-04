@@ -13,18 +13,14 @@
 }
 
 /*
- * Від lg колонки спільні для обох рядків (subgrid): номер, назва (за шириною найдовшої назви, без
- * переносу), опис займає решту ширини. Назва не переноситься, тож опис отримує максимум місця.
- * Рядки однієї висоти (auto-rows-fr).
+ * Від lg три колонки, спільні для обох рядків (subgrid): номер (фіксована), назва з підписом
+ * (решта ширини), опис фіксованої ширини з токена container-lead, притиснутий до правого краю
+ * вмісту; текст в ньому вирівняний по лівому краю колонки. Рядки однієї висоти (auto-rows-fr).
  */
 @media (min-width: 64rem) {
   .work__list {
-    grid-template-columns: calc(var(--spacing-8) * 2) max-content minmax(0, 1fr);
+    grid-template-columns: calc(var(--spacing-8) * 2) minmax(0, 1fr) var(--container-lead);
     column-gap: var(--spacing-8);
-  }
-
-  .work__name {
-    white-space: nowrap;
   }
 }
 
