@@ -1,0 +1,101 @@
+/*
+ * Секція «Про мене». Усі розміри з токенів (var(--spacing-*), var(--text-*), var(--container-*)).
+ * Стрічка прив'язана до секції (вона relative і overflow-hidden), а не до вікна.
+ */
+
+/* Від lg текст займає ліву частину, стрічка праворуч не накладається на нього. */
+@media (min-width: 64rem) {
+  .about__copy {
+    width: 50%;
+  }
+}
+
+/* Заголовок на телефоні зменшений, як у першому екрані (heading 2/3 = 32 px). */
+@media (max-width: 47.9375rem) {
+  .about .about__title.text-heading {
+    font-size: calc(var(--text-heading) * 2 / 3);
+    line-height: 1.3;
+  }
+}
+
+/* Нижче lg стрічка йде після тексту, до правого краю секції; кадр обрізає зайве. */
+.about__art {
+  position: relative;
+  overflow: hidden;
+  margin-top: var(--spacing-8);
+  margin-right: calc(var(--spacing-4) * -1);
+}
+
+@media (min-width: 48rem) {
+  .about__art {
+    margin-right: calc(var(--spacing-gutter) * -1);
+  }
+}
+
+.about__art-box {
+  position: relative;
+  width: 118%;
+  aspect-ratio: var(--aspect-ribbon);
+}
+
+.about__art-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+/* Від lg стрічка стоїть праворуч на всю висоту секції й на третину виходить за правий край. */
+@media (min-width: 64rem) {
+  .about__art {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: calc(var(--container-ribbon) * 0.92);
+    margin: 0;
+    display: flex;
+    align-items: center;
+  }
+
+  .about__art-box {
+    flex: none;
+    width: 135%;
+  }
+}
+
+/* Легкий паралакс: --about-shift від -1 до 1 ставить скрипт, поки рух дозволений. */
+.about--motion .about__art-box {
+  transform: translateY(calc(var(--about-shift, 0) * var(--spacing-8) * -1));
+  will-change: transform;
+}
+
+/* Плавна поява при прокрутці: приховуємо лише коли скрипт працює й рух дозволений. */
+.about--motion [data-reveal] {
+  opacity: 0;
+}
+
+.about--motion .about__reveal {
+  transform: translateY(var(--spacing-6));
+}
+
+.about--motion [data-reveal] {
+  transition:
+    opacity 0.8s ease-out calc(var(--i, 0) * 0.1s),
+    transform 0.8s ease-out calc(var(--i, 0) * 0.1s);
+}
+
+.about--motion [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about--motion [data-reveal],
+  .about--motion .about__art-box {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
