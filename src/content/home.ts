@@ -27,7 +27,7 @@ export const home = {
       path:
         "I create user flows, wireframes and responsive interfaces in Figma. I'm looking for my first remote role or internship.",
       facts: [
-        { label: "Focus", value: "Mobile & web" },
+        { label: "Focus", value: "Mobile and web" },
         { label: "Tool", value: "Figma" },
         { label: "Next", value: "Junior role or internship" },
       ],
