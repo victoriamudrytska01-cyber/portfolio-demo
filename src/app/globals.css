@@ -79,8 +79,14 @@
   --spacing-section: 6rem;
   /* Бічне поле сторінки (px-gutter): значення --pad-x зі старого сайту, від 32 до 64 px залежно від ширини екрана */
   --spacing-gutter: clamp(2rem, 4.4vw, 4rem);
-  /* Висота шапки на широкому екрані (h-header): 88 px на екрані будь-якої висоти */
-  --spacing-header: 5.5rem;
+  /*
+   * Висота шапки від md (h-header, scroll-mt-header): 88 px на планшеті, 80 px від lg (1024 px).
+   * Токен посилається на змінну --header-size, яку від lg перемикає правило нижче, тож усі класи й
+   * відступи під шапкою (scroll-mt-header, висота першого екрана) оновлюються разом із нею.
+   */
+  --spacing-header: var(--header-size);
+  --header-size: 5.5rem;
+  --header-size-lg: 5rem;
   /* Проміжок між пунктами меню, перемикачем мови й кнопкою в шапці (gap-nav): 58 px на екрані завширшки 1920 px, від 28 до 56 px залежно від ширини екрана */
   --spacing-nav: clamp(1.75rem, 3.02vw, 3.5rem);
   /* Вертикальні проміжки першого екрана між підзаголовком, кнопкою й статусом (mt-stack): від 24 до 72 px залежно від ширини екрана */
@@ -106,6 +112,13 @@
   --aspect-portrait: 4 / 5;
   --aspect-ribbon: 728 / 465;
   --aspect-logo: 67 / 42;
+}
+
+/* Шапка нижча на ноутбуці: від lg токен header бере значення --header-size-lg. */
+@media (min-width: 64rem) {
+  :root {
+    --header-size: var(--header-size-lg);
+  }
 }
 
 body {
