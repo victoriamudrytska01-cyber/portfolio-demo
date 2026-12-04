@@ -13,8 +13,8 @@ type ContactsProps = {
 };
 
 /**
- * Секція «Контакти» (id `contacts`): підпис, заголовок, рядок і пошта ліворуч, форма праворуч
- * (нижче lg форма під текстом). Форма поки не працює: без відправлення й перевірки, кнопка без дії.
+ * Секція «Контакти» (id `contacts`): підпис, заголовок і рядок ліворуч (пошти тут немає, вона у
+ * футері), форма праворуч (нижче lg форма під текстом). Форма поки не працює: без відправлення й перевірки, кнопка без дії.
  * Поява при прокрутці, як в інших секціях, вимикається при prefers-reduced-motion.
  */
 export function Contacts({ t }: ContactsProps) {
@@ -97,14 +97,9 @@ export function Contacts({ t }: ContactsProps) {
           <p
             data-reveal
             style={delay(2)}
-            className="contacts__reveal mt-6 max-w-lead font-sans text-body text-ink-muted md:text-lead"
+            className="contacts__reveal mt-8 max-w-lead font-sans lg:mt-stack text-body text-ink-muted md:text-lead"
           >
             {c.text}
-          </p>
-          <p data-reveal style={delay(3)} className="contacts__reveal mt-4 font-sans text-body md:text-lead">
-            <a href={`mailto:${c.email}`} className="contacts__mail text-ink">
-              {c.email}
-            </a>
           </p>
           <ContactOrbits />
         </div>

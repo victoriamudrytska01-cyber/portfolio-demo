@@ -1,25 +1,37 @@
 /*
- * Орбіти секції «Контакти». Блок .orbits займає вільне місце внизу лівої колонки під поштою
- * (flex: 1, не менше токена section) і обрізає все, що виходить за нього. Радіус зовнішньої дуги
- * рахується від розмірів блоку (cqh, cqw), тому дуги й точка не можуть зайти на текст.
- * Центр усіх дуг у нижньому лівому куті блоку.
- * Товщина ліній: 1 px з утиліти border (окремого токена товщини лінії в @theme немає).
+ * Орбіти секції «Контакти». Блок .orbits від lg стоїть унизу лівої колонки під текстом і
+ * розтягнутий до лівого й нижнього країв секції (від'ємні відступи дорівнюють бічному полю й
+ * нижньому відступу секції), тому центр усіх дуг лежить у нижньому лівому куті секції.
+ * Радіус рахується від розмірів блоку (cqh, cqw), а на краях блоку лінії плавно згасають
+ * (маска), тож рамки й різких країв немає, а текст дуги не перетинають.
+ * Нижче lg блок прихований. Товщина ліній: 1 px з утиліти border (токена товщини немає).
  */
 .orbits {
-  position: relative;
-  flex: 1 0 var(--spacing-section);
-  height: var(--spacing-section);
-  margin-top: var(--spacing-6);
-  overflow: hidden;
-  container-type: size;
+  display: none;
   pointer-events: none;
 }
 
+@media (min-width: 64rem) {
+  .orbits {
+    display: block;
+    position: relative;
+    flex: 1 0 var(--spacing-section);
+    height: var(--spacing-section);
+    margin-top: var(--spacing-6);
+    margin-left: calc(var(--spacing-gutter) * -1);
+    margin-bottom: calc(var(--spacing-section) * -1);
+    overflow: hidden;
+    container-type: size;
+  }
+}
+
 .orbits__inner {
-  --r: min(95cqh, 95cqw);
+  --r: min(98cqh, 98cqw);
   position: absolute;
   inset: 0;
   transform: translateY(calc(var(--contacts-shift, 0) * var(--spacing-3)));
+  /* М'яке згасання до країв: повна яскравість у куті, нуль на радіусі найбільшої дуги. */
+  mask-image: radial-gradient(circle var(--r) at 0 100%, black 70%, transparent 100%);
 }
 
 .orbits__arc,
@@ -31,18 +43,18 @@
   bottom: calc(var(--r) * var(--k) * -1);
 }
 
-.orbits__arc--1 { --k: 0.4; }
-.orbits__arc--2 { --k: 0.6; }
-.orbits__arc--3 { --k: 0.8; }
-.orbits__arc--4 { --k: 1; }
+.orbits__arc--1 { --k: 0.35; }
+.orbits__arc--2 { --k: 0.55; }
+.orbits__arc--3 { --k: 0.75; }
+.orbits__arc--4 { --k: 0.95; }
 
 /* М'яке світіння позаду: токен glow, розмитий. */
 .orbits__glow {
-  --k: 0.3;
+  --k: 0.45;
   border-radius: 9999px;
   background-color: var(--color-glow);
-  opacity: 0.15;
-  filter: blur(calc(var(--spacing-8) * 1.5));
+  opacity: 0.2;
+  filter: blur(calc(var(--spacing-8) * 2));
 }
 
 /* Точка на третій дузі: плече з центром у куті повертається, точка стоїть на радіусі дуги. */
@@ -57,7 +69,7 @@
 
 .orbits__dot {
   position: absolute;
-  left: calc(var(--r) * 0.8);
+  left: calc(var(--r) * 0.75);
   top: 0;
   width: var(--spacing-2);
   height: var(--spacing-2);
