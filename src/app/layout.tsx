@@ -7,9 +7,16 @@ export const metadata: Metadata = {
   description: "I design mobile apps and websites where the path is easy to follow.",
 };
 
+/**
+ * Сервер завжди малює lang="en" (мова з localStorage серверу невідома, а HomeScreen після
+ * гідратації виставляє document.documentElement.lang із вибраної мови). Тому атрибути самого
+ * `<html>` (lang, className зі шрифтами) свідомо можуть відрізнятися від серверних під час
+ * повторної гідратації (HMR, відновлення після помилки): suppressHydrationWarning діє лише на цей
+ * елемент, на дочірні вузли не поширюється, тож справжні розбіжності в розмітці лишаються видимими.
+ */
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={fontVariables}>
+    <html lang="en" className={fontVariables} suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );
