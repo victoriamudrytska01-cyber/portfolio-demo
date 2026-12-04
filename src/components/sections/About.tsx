@@ -1,9 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, type CSSProperties } from "react";
-import ribbon from "@/assets/ribbon-vm.png";
 import type { home, Language } from "@/content/home";
+import { FlowMap } from "./FlowMap";
 import "./About.css";
 
 type AboutProps = {
@@ -12,10 +11,10 @@ type AboutProps = {
 };
 
 /**
- * Секція «Про мене» (id `about`): підпис, заголовок, три абзаци, три факти і стрічка VM.
+ * Секція «Про мене» (id `about`): підпис, заголовок, три абзаци, три факти і «карта флоу».
  * Стрічка прив'язана до секції: від lg стоїть праворуч і частково йде за її правий край (обрізає
  * сама секція), нижче lg лежить під текстом і не виходить за секцію.
- * Поява при прокрутці й легкий паралакс стрічки вимикаються при prefers-reduced-motion.
+ * Поява при прокрутці й легкий паралакс візуалу вимикаються при prefers-reduced-motion.
  */
 export function About({ t }: AboutProps) {
   const ref = useRef<HTMLElement>(null);
@@ -119,12 +118,7 @@ export function About({ t }: AboutProps) {
       </div>
       <div className="about__art" data-reveal style={delay(2)}>
         <div className="about__art-box">
-          <Image
-            src={ribbon}
-            alt={t.art}
-            sizes="(min-width: 64rem) 64vw, 100vw"
-            className="about__art-img"
-          />
+          <FlowMap />
         </div>
       </div>
     </section>

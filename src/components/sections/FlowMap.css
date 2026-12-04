@@ -1,0 +1,139 @@
+/*
+ * «Карта флоу»: усе в частках ширини композиції, відступи й розміри з токенів.
+ * Товщина ліній: 1 px з утиліти border (для орбіт) і stroke-width 1 в одиницях SVG, які дорівнюють пікселям
+ * (для шляху): окремого токена товщини лінії в @theme немає.
+ */
+.flow {
+  --d1: 40%;
+  --d2: 64%;
+  --d3: 88%;
+  --d4: 100%;
+}
+
+@media (min-width: 64rem) {
+  .flow {
+    --d4: 116%;
+  }
+}
+
+.flow__orbit {
+  position: absolute;
+  left: calc(50% - var(--d) / 2);
+  top: calc(50% - var(--d) / 2);
+  width: var(--d);
+  aspect-ratio: 1;
+}
+
+.flow__orbit--1 { --d: var(--d1); }
+.flow__orbit--2 { --d: var(--d2); }
+.flow__orbit--3 { --d: var(--d3); }
+.flow__orbit--4 { --d: var(--d4); }
+
+/* М'яке світіння в центрі: токен glow, розмитий. */
+.flow__glow {
+  position: absolute;
+  left: 38%;
+  top: 38%;
+  width: 24%;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background-color: var(--color-glow);
+  opacity: 0.35;
+  filter: blur(var(--spacing-8));
+}
+
+.flow__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.flow__path {
+  stroke: var(--color-ink-muted);
+  stroke-width: 1;
+}
+
+.flow__point {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* Зона наведення навколо точки (точка сама дуже мала). */
+.flow__point::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--spacing-4) * -1);
+  top: calc(var(--spacing-4) * -1);
+  width: var(--spacing-8);
+  height: var(--spacing-8);
+  border-radius: 9999px;
+}
+
+.flow__dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--spacing-2);
+  height: var(--spacing-2);
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+  transition: transform 0.3s ease-out;
+}
+
+.flow__label {
+  position: absolute;
+  left: var(--spacing-3);
+  top: 0;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  color: var(--color-ink-muted);
+  transition: color 0.3s ease-out;
+}
+
+.flow__point--left .flow__label {
+  left: auto;
+  right: var(--spacing-3);
+}
+
+.flow__point--below .flow__label {
+  left: 0;
+  top: var(--spacing-4);
+  transform: translateX(-50%);
+}
+
+.flow__point:hover .flow__dot {
+  transform: translate(-50%, -50%) scale(2);
+}
+
+.flow__point:hover .flow__label {
+  color: var(--color-ink);
+}
+
+/* Рух: пунктирні орбіти обертаються з різною швидкістю, шлях малюється при першій появі. */
+.flow--motion .flow__orbit--2 {
+  animation: flow-spin 140s linear infinite;
+}
+
+.flow--motion .flow__orbit--4 {
+  animation: flow-spin 220s linear infinite reverse;
+}
+
+@keyframes flow-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.flow--motion .flow__path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 2.4s ease-out 0.4s;
+}
+
+.flow--motion.is-drawn .flow__path {
+  stroke-dashoffset: 0;
+}

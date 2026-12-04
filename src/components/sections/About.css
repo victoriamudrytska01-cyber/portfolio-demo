@@ -1,6 +1,6 @@
 /*
  * Секція «Про мене». Усі розміри з токенів (var(--spacing-*), var(--text-*), var(--container-*)).
- * Стрічка прив'язана до секції (вона relative і overflow-hidden), а не до вікна.
+ * Візуал прив'язаний до секції (вона relative і overflow-hidden), а не до вікна.
  */
 
 /* Від lg текст займає ліву частину, стрічка праворуч не накладається на нього. */
@@ -18,35 +18,19 @@
   }
 }
 
-/* Нижче lg стрічка йде після тексту, до правого краю секції; кадр обрізає зайве. */
+/* Нижче lg візуал йде після тексту по центру, меншого розміру (ширина з токена lead). */
 .about__art {
   position: relative;
-  overflow: hidden;
   margin-top: var(--spacing-8);
-  margin-right: calc(var(--spacing-4) * -1);
-}
-
-@media (min-width: 48rem) {
-  .about__art {
-    margin-right: calc(var(--spacing-gutter) * -1);
-  }
 }
 
 .about__art-box {
-  position: relative;
-  width: 118%;
-  aspect-ratio: var(--aspect-ribbon);
-}
-
-.about__art-img {
-  position: absolute;
-  inset: 0;
   width: 100%;
-  height: 100%;
-  max-width: none;
+  max-width: calc(var(--container-lead) * 1.2);
+  margin-inline: auto;
 }
 
-/* Від lg стрічка стоїть праворуч на всю висоту секції й на третину виходить за правий край. */
+/* Від lg візуал стоїть у правій колонці на всю висоту секції; найбільша орбіта йде за правий край. */
 @media (min-width: 64rem) {
   .about__art {
     position: absolute;
@@ -61,7 +45,8 @@
 
   .about__art-box {
     flex: none;
-    width: 135%;
+    max-width: none;
+    margin: 0;
   }
 }
 
