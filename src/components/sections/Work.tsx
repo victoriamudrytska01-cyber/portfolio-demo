@@ -75,15 +75,15 @@ export function Work({ t }: WorkProps) {
             className="work__reveal work__row border-t border-line lg:col-span-full lg:grid lg:grid-cols-subgrid"
           >
             <div className="work__row-inner grid grid-cols-1 gap-4 py-8 md:py-stack lg:col-span-full lg:grid-cols-subgrid lg:items-baseline lg:gap-x-8">
-              <span className="font-serif text-lead italic text-ink-muted">{row.number}</span>
-              <div className="flex flex-col gap-3">
+              <span className="font-serif text-lead italic text-ink-muted lg:col-span-1">{row.number}</span>
+              <div className="flex flex-col gap-3 lg:col-span-6">
                 <h3 className="work__name font-serif text-heading font-normal">
                   {row.title}
                   {row.italic && <span className="italic">{row.italic}</span>}
                 </h3>
                 <p className="font-sans text-caption uppercase tracking-widest text-ink-muted">{row.tags}</p>
               </div>
-              <p className="work__desc font-sans text-body text-ink-muted md:text-lead">{row.text}</p>
+              <p className="font-sans text-body text-ink-muted md:text-lead lg:col-span-5">{row.text}</p>
             </div>
           </li>
         ))}
