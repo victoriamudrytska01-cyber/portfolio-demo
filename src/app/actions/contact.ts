@@ -27,9 +27,10 @@ const TOKEN_TTL_MS = 10 * 60 * 1000;
 // Запас на випадок зловмисних даних: у тему листа йде не більше ніж ця кількість символів імені.
 const SUBJECT_NAME_MAX = 100;
 
-// Відправник дозволений Resend без власного домену; одержувач береться з home.ts.
+// Відправник дозволений Resend без власного домену. Одержувач: змінна RESEND_TO_EMAIL, запасний
+// варіант: пошта з home.ts. Значення змінної не логуються й не потрапляють у браузер.
 const FROM = "onboarding@resend.dev";
-const TO = home.EN.contactSection.email;
+const FALLBACK_TO = home.EN.contactSection.email;
 
 // Ключі вже оброблених натискань (пам'ять процесу): один сабміт дає один лист.
 const seenTokens = new Map<string, number>();
@@ -100,7 +101,7 @@ export async function sendContact(input: ContactInput): Promise<ContactResult> {
     const { error } = await resend.emails.send(
       {
         from: FROM,
-        to: TO,
+        to: process.env.RESEND_TO_EMAIL?.trim() || FALLBACK_TO,
         subject: `Заявка з сайту від ${safeName}`,
         replyTo: safeEmail,
         text: [
