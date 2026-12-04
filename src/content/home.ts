@@ -76,7 +76,7 @@ export const home = {
           name: "Enter your name",
           email: "Enter a valid email",
           message: "Write a message",
-          tooLong: "Up to 1000 characters",
+          tooLong: "The message is too long: up to 1000 characters.",
         },
         success: "Thank you, I will reply soon.",
         // Запасні тексти (у розділі 5 docs їх немає).
@@ -157,12 +157,12 @@ export const home = {
         },
         send: "Надіслати",
         reply: "Зазвичай відповідаю протягом двох робочих днів.",
-        // Тексти помилок в UA у розділі 5 docs відсутні: запасні переклади EN-текстів.
+        // UA-тексти помилок полів підтверджені власницею сайту.
         errors: {
           name: "Введіть ім'я",
           email: "Введіть коректну пошту",
           message: "Напишіть повідомлення",
-          tooLong: "до 1000 символів",
+          tooLong: "Повідомлення задовге: до 1000 символів.",
         },
         success: "Дякую, відповім найближчим часом.",
         // Запасні тексти (у розділі 5 docs їх немає).
