@@ -12,6 +12,38 @@
   }
 }
 
+/*
+ * Варіант для футера (tone="footer"): знак темний, тому на фоні canvas він інвертується в світлий
+ * і приглушується; трохи менший за шапковий, контур фокусу accent. Шапка не змінюється.
+ */
+.logo--footer {
+  color: var(--color-ink-muted);
+}
+
+.logo--footer:focus-visible {
+  outline-color: var(--color-accent);
+}
+
+.logo--footer .logo__mark {
+  width: calc(var(--spacing-8) * 3 / 2);
+}
+
+.logo--footer .logo__mark img {
+  filter: invert(1);
+  opacity: 0.6;
+  transition: opacity 0.3s ease-out;
+}
+
+@media (hover: hover) {
+  .logo--footer:hover .logo__mark img {
+    opacity: 0.9;
+  }
+}
+
+.logo--footer:focus-visible .logo__mark img {
+  opacity: 0.9;
+}
+
 /* Відступ між іменем і роллю: півкроку відступу 2 (4 px). Менше за найменший крок набору, тому через calc. */
 .logo__text {
   row-gap: calc(var(--spacing-2) / 2);

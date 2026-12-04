@@ -59,7 +59,7 @@ export function HomeScreen() {
         <Contacts t={t} language={language} />
       </main>
 
-      <Footer />
+      <Footer t={t} />
     </>
   );
 }

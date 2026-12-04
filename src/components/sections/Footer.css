@@ -1,0 +1,86 @@
+/*
+ * Футер. Кольори й розміри з токенів (var(--color-*), var(--spacing-*)).
+ * Поява при прокрутці, як в інших секціях.
+ */
+
+/* Тихі посилання: підкреслення невидиме, на hover і фокусі світлішають і з'являється підкреслення. */
+.footer__link {
+  text-decoration-color: transparent;
+  white-space: nowrap;
+  transition:
+    color 0.3s ease-out,
+    text-decoration-color 0.3s ease-out;
+}
+
+.footer__top {
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .footer__link:hover {
+    color: var(--color-ink);
+    text-decoration-color: var(--color-accent);
+  }
+}
+
+.footer__link:focus-visible {
+  color: var(--color-ink);
+  text-decoration-color: var(--color-accent);
+}
+
+/* Кругла кнопка «Back to top». */
+.footer__circle {
+  border-radius: 50%;
+  transition: border-color 0.3s ease-out;
+}
+
+.footer__arrow {
+  transition: translate 0.3s ease-out;
+}
+
+@media (hover: hover) {
+  .footer__top:hover .footer__circle {
+    border-color: var(--color-accent);
+  }
+
+  .footer__top:hover .footer__arrow {
+    translate: 0 calc(var(--spacing-2) / -2);
+  }
+}
+
+.footer__top:focus-visible .footer__circle {
+  border-color: var(--color-accent);
+}
+
+.footer__top:focus-visible .footer__arrow {
+  translate: 0 calc(var(--spacing-2) / -2);
+}
+
+/* Плавна поява при прокрутці: приховуємо лише коли скрипт працює й рух дозволений. */
+.footer--motion [data-reveal] {
+  opacity: 0;
+  transform: translateY(var(--spacing-6));
+  transition:
+    opacity 0.8s ease-out calc(var(--i, 0) * 0.1s),
+    transform 0.8s ease-out calc(var(--i, 0) * 0.1s);
+}
+
+.footer--motion [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer--motion [data-reveal],
+  .footer__arrow,
+  .footer__circle {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .footer__top:hover .footer__arrow,
+  .footer__top:focus-visible .footer__arrow {
+    translate: none;
+  }
+}

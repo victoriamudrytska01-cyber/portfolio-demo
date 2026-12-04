@@ -85,6 +85,16 @@ export const home = {
         failed: "Couldn't send. Please write to me directly at {email}.",
       },
     },
+    footerSection: {
+      backToTop: "Back to top",
+      copyright: "© 2026 Victoria Mudrytska",
+      navLabel: "Footer",
+      links: [
+        { label: "About", href: "#about" },
+        { label: "My work", href: "#work" },
+        { label: "Contact", href: "#contacts" },
+      ],
+    },
     langLabel: "Language",
     menuOpen: "Open menu",
     menuClose: "Close menu",
@@ -170,6 +180,16 @@ export const home = {
         sending: "Надсилаю…",
         failed: "Не вдалося надіслати. Напишіть мені напряму на {email}.",
       },
+    },
+    footerSection: {
+      backToTop: "Нагору",
+      copyright: "© 2026 Victoria Mudrytska",
+      navLabel: "Підвал сайту",
+      links: [
+        { label: "Про мене", href: "#about" },
+        { label: "Мої роботи", href: "#work" },
+        { label: "Контакти", href: "#contacts" },
+      ],
     },
     langLabel: "Мова",
     menuOpen: "Відкрити меню",

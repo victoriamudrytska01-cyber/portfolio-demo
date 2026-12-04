@@ -15,6 +15,8 @@ export type LogoProps = Omit<ComponentProps<typeof Link>, "href" | "children"> &
   href?: string;
   /** Доступна назва посилання, коли показано лише знак. За замовчуванням: ім'я. */
   label?: string;
+  /** `header` (за замовчуванням): знак на світлій шапці. `footer`: стриманий знак на фоні canvas. */
+  tone?: "header" | "footer";
 };
 
 const link =
@@ -31,6 +33,7 @@ export function Logo({
   role = "UX/UI Designer",
   href = "/",
   label,
+  tone = "header",
   className,
   ...props
 }: LogoProps) {
@@ -40,7 +43,7 @@ export function Logo({
       href={href}
       // З видимим іменем посилання отримує назву з тексту, а зі знаком без імені потрібен aria-label.
       aria-label={showName ? props["aria-label"] : (label ?? name)}
-      className={[link, className].filter(Boolean).join(" ")}
+      className={[link, tone === "footer" && "logo--footer", className].filter(Boolean).join(" ")}
     >
       <span className="logo__mark relative aspect-logo shrink-0">
         <Image src={mark} alt="" fill sizes="100vw" className="object-contain" />
