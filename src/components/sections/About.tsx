@@ -74,7 +74,7 @@ export function About({ t }: AboutProps) {
       ref={ref}
       className="about relative scroll-mt-header overflow-hidden px-4 py-section md:px-gutter"
     >
-      <div className="relative mx-auto max-w-content">
+      <div className="relative">
         <div className="about__copy flex flex-col items-stretch">
           <p
             data-reveal
