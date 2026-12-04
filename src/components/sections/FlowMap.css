@@ -1,7 +1,6 @@
 /*
  * «Карта флоу»: усе в частках ширини композиції, відступи й розміри з токенів.
- * Товщина ліній: 1 px з утиліти border (для орбіт) і stroke-width 1 в одиницях SVG, які дорівнюють пікселям
- * (для шляху): окремого токена товщини лінії в @theme немає.
+ * Товщина ліній орбіт: 1 px з утиліти border (окремого токена товщини лінії в @theme немає).
  */
 .flow {
   --d1: 40%;
@@ -40,20 +39,6 @@
   background-color: var(--color-glow);
   opacity: 0.35;
   filter: blur(var(--spacing-8));
-}
-
-.flow__lines {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
-
-.flow__path {
-  stroke: var(--color-ink-muted);
-  stroke-width: 1;
 }
 
 .flow__point {
@@ -113,7 +98,7 @@
   color: var(--color-ink);
 }
 
-/* Рух: пунктирні орбіти обертаються з різною швидкістю, шлях малюється при першій появі. */
+/* Рух: пунктирні орбіти обертаються з різною швидкістю,  */
 .flow--motion .flow__orbit--2 {
   animation: flow-spin 140s linear infinite;
 }
@@ -128,12 +113,3 @@
   }
 }
 
-.flow--motion .flow__path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset 2.4s ease-out 0.4s;
-}
-
-.flow--motion.is-drawn .flow__path {
-  stroke-dashoffset: 0;
-}
