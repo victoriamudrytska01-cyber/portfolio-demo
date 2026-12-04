@@ -34,7 +34,7 @@ export const home = {
     },
     workSection: {
       number: "02",
-      label: "What I do",
+      label: "Expertise",
       title: "Thoughtful flows.",
       italic: "Distinctive interfaces.",
       rows: [
@@ -108,7 +108,7 @@ export const home = {
     },
     workSection: {
       number: "02",
-      label: "Що я роблю",
+      label: "Спеціалізація",
       title: "Продумані флоу.",
       italic: "Виразні інтерфейси.",
       rows: [
