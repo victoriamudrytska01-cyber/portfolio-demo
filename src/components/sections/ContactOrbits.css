@@ -15,7 +15,7 @@
 
 @media (min-width: 64rem) {
   .orbits {
-    --r: calc(var(--container-lead) * 0.85);
+    --r: calc(var(--container-lead) * 0.7);
   }
 }
 

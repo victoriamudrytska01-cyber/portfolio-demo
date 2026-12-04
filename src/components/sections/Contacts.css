@@ -10,6 +10,21 @@
   }
 }
 
+/*
+ * Від lg дві колонки однакової ширини (1,25 від токена lead), між ними проміжок stack. Форма
+ * обмежена шириною колонки, ліва межа сітки лишається на бічному полі, як в інших секціях.
+ */
+@media (min-width: 64rem) {
+  .contacts__grid {
+    grid-template-columns: repeat(2, minmax(0, calc(var(--container-lead) * 1.25)));
+  }
+
+  /* Заголовок збільшений до display, але лишається зі засічками й звичайної жирності. */
+  .contacts .contacts__title.text-display {
+    font-weight: 400;
+  }
+}
+
 /* Пошта: підкреслення тонке, при наведенні й фокусі яскравішає. */
 .contacts__mail {
   text-decoration: underline;

@@ -85,12 +85,12 @@ export function Contacts({ t }: ContactsProps) {
         {c.label}
       </p>
 
-      <div className="mt-8 grid grid-cols-1 gap-8 md:mt-stack lg:grid-cols-12 lg:gap-x-8">
-        <div className="lg:col-span-6">
+      <div className="contacts__grid mt-8 grid grid-cols-1 gap-8 md:mt-stack lg:gap-x-stack">
+        <div>
           <h2
             data-reveal
             style={delay(1)}
-            className="contacts__reveal contacts__title font-serif text-heading font-normal text-ink"
+            className="contacts__reveal contacts__title font-serif text-heading font-normal text-ink lg:text-display"
           >
             <span className="block">{c.title}</span>
             <span className="block italic">{c.italic}</span>
@@ -114,7 +114,7 @@ export function Contacts({ t }: ContactsProps) {
           style={delay(2)}
           // Відправлення поки не підключене: Enter у полі не перезавантажує сторінку.
           onSubmit={(event) => event.preventDefault()}
-          className="contacts__reveal flex flex-col gap-6 lg:col-span-5 lg:col-start-8"
+          className="contacts__reveal flex flex-col gap-6"
         >
           <FormField label={f.name.label} name="name" autoComplete="name" placeholder={f.name.placeholder} />
           <FormField
