@@ -4,6 +4,7 @@ import { useEffect, useRef, type CSSProperties } from "react";
 import { Button } from "@/components/Button/Button";
 import { FormField } from "@/components/FormField/FormField";
 import type { home, Language } from "@/content/home";
+import { ContactOrbits } from "./ContactOrbits";
 import "./Contacts.css";
 
 type ContactsProps = {
@@ -41,9 +42,28 @@ export function Contacts({ t }: ContactsProps) {
     );
     section.querySelectorAll("[data-reveal]").forEach((el) => observer.observe(el));
 
+    // Паралакс орбіт: зсув від -1 до 1 за положенням секції у вікні, CSS переводить його в зсув.
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const rect = section.getBoundingClientRect();
+      const half = window.innerHeight / 2;
+      const shift = (half - (rect.top + rect.height / 2)) / (half + rect.height / 2);
+      section.style.setProperty("--contacts-shift", String(Math.max(-1, Math.min(1, shift))));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+
     return () => {
       section.classList.remove("contacts--motion");
       observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) cancelAnimationFrame(frame);
     };
   }, []);
 
@@ -53,8 +73,9 @@ export function Contacts({ t }: ContactsProps) {
     <section
       id="contacts"
       ref={ref}
-      className="contacts scroll-mt-header px-4 py-section md:px-gutter"
+      className="contacts relative isolate overflow-hidden scroll-mt-header px-4 py-section md:px-gutter"
     >
+      <ContactOrbits />
       <p
         data-reveal
         className="contacts__reveal font-sans text-caption uppercase tracking-widest text-ink-muted"

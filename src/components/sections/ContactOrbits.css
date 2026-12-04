@@ -1,0 +1,94 @@
+/*
+ * Орбіти секції «Контакти». Центр усіх дуг у нижньому лівому куті секції, секція їх обрізає.
+ * Нижче lg радіус не більший за нижній відступ секції (токен section), щоб дуги лишались
+ * під формою й нічого не перекривали. Від lg радіус росте від токена lead.
+ * Товщина ліній: 1 px з утиліти border (окремого токена товщини лінії в @theme немає).
+ */
+.orbits {
+  --r: calc(var(--spacing-section) * 0.75);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  transform: translateY(calc(var(--contacts-shift, 0) * var(--spacing-6)));
+}
+
+@media (min-width: 64rem) {
+  .orbits {
+    --r: calc(var(--container-lead) * 0.85);
+  }
+}
+
+.orbits__arc,
+.orbits__glow {
+  position: absolute;
+  width: calc(var(--r) * var(--k) * 2);
+  aspect-ratio: 1;
+  left: calc(var(--r) * var(--k) * -1);
+  bottom: calc(var(--r) * var(--k) * -1);
+}
+
+.orbits__arc--1 { --k: 0.4; }
+.orbits__arc--2 { --k: 0.6; }
+.orbits__arc--3 { --k: 0.8; }
+.orbits__arc--4 { --k: 1; }
+
+/* М'яке світіння позаду: токен glow, розмитий. */
+.orbits__glow {
+  --k: 0.7;
+  border-radius: 9999px;
+  background-color: var(--color-glow);
+  opacity: 0.18;
+  filter: blur(calc(var(--spacing-8) * 2));
+}
+
+/* Точка на третій дузі: плече з центром у куті повертається, точка стоїть на радіусі дуги. */
+.orbits__arm {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  transform: rotate(-45deg);
+}
+
+.orbits__dot {
+  position: absolute;
+  left: calc(var(--r) * 0.8);
+  top: 0;
+  width: var(--spacing-2);
+  height: var(--spacing-2);
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+}
+
+/* Рух лише коли він дозволений: без prefers-reduced-motion усе нерухоме. */
+@media (prefers-reduced-motion: no-preference) {
+  .orbits__arc--2 { animation: orbits-spin 120s linear infinite; }
+  .orbits__arc--3 { animation: orbits-spin 180s linear infinite reverse; }
+  /* Найповільніша: зовнішня дуга. */
+  .orbits__arc--4 { animation: orbits-spin 360s linear infinite; }
+
+  .orbits__arm {
+    animation: orbits-walk 140s ease-in-out infinite alternate;
+  }
+
+  .orbits {
+    will-change: transform;
+  }
+}
+
+@keyframes orbits-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbits-walk {
+  from {
+    transform: rotate(-80deg);
+  }
+  to {
+    transform: rotate(-10deg);
+  }
+}
