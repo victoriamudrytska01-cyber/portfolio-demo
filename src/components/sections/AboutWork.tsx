@@ -1,8 +1,9 @@
 import type { AboutContent } from "@/content/about";
+import { SectionLabel } from "./SectionLabel";
 import "./AboutPage.css";
 
 /**
- * Секція `about-work`: підпис розділу («02», заголовок, тонка лінія на решту ширини) і три картки
+ * Секція `about-work`: підпис розділу («02 / WHAT I'VE WORKED ON», як на головній) і три картки
  * проєктів у ряд (від lg три рівні колонки з відступом `gutter`, на 768 дві з третьою на всю
  * ширину, на 375 одна). Картка: рамка `border-line`, фон `surface`, однакова висота, зверху вниз
  * номер, назва, тип, опис, унизу лінія й теги. Позаду тексту графіка (коло, пунктирне коло, крапка
@@ -12,11 +13,7 @@ export function AboutWork({ t }: { t: AboutContent }) {
   const w = t.work;
   return (
     <section id="about-work" className="scroll-mt-header px-4 py-section md:px-gutter">
-      <div data-reveal className="ab-reveal flex items-center gap-4">
-        <span className="font-serif text-lead italic text-accent">{w.number}</span>
-        <h2 className="font-serif text-lead font-normal text-ink">{w.title}</h2>
-        <span aria-hidden="true" className="flex-1 border-t border-line" />
-      </div>
+      <SectionLabel number={w.number} label={w.title} />
 
       <ul className="mt-8 grid grid-cols-1 gap-gutter md:mt-stack md:grid-cols-2 lg:grid-cols-3">
         {w.projects.map((project, index) => {

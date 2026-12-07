@@ -1,9 +1,11 @@
 import type { AboutContent } from "@/content/about";
 import { AboutApproachOrbits } from "./AboutApproachOrbits";
+import { SectionLabel } from "./SectionLabel";
 import "./AboutPage.css";
 
 /**
- * Секція `about-approach` («03», об'єднані «Що мене рухає» і «Що можу робити»): підпис розділу,
+ * Секція `about-approach` («03», об'єднані «Що мене рухає» і «Що можу робити»): підпис розділу
+ * («03 / MY APPROACH», як на головній),
  * великий заголовок (колонки 1–8, виділене слово курсивом) і лінія під ним; нижче від lg дві
  * колонки з верхом на одній лінії: ліворуч (колонки 1–5) «What drives me» з абзацом і реченням
  * шрифтом із засічками під ним, праворуч (колонки 7–12) «What I can do» з трьома рядками між
@@ -19,11 +21,7 @@ export function AboutApproach({ t }: { t: AboutContent }) {
     >
       <AboutApproachOrbits />
       <div className="relative z-10">
-        <div data-reveal className="ab-reveal flex items-center gap-4">
-          <span className="font-serif text-lead italic text-accent">{a.number}</span>
-          <h2 className="font-serif text-lead font-normal text-ink">{a.title}</h2>
-          <span aria-hidden="true" className="flex-1 border-t border-line" />
-        </div>
+        <SectionLabel number={a.number} label={a.title} />
 
         <div className="mt-8 md:mt-stack lg:grid lg:grid-cols-12 lg:gap-x-8">
           <h3
