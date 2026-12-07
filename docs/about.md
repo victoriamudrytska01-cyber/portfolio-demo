@@ -104,6 +104,7 @@
 
 - **id:** `about-cta`.
 - **Зміст** (`cta`): EN «If your team is looking for a junior designer, get in touch.», UA «Якщо у вашій команді шукають junior-дизайнера, напишіть мені.» Кнопка `Button` (`primary`, `lg`, `withArrow`) з `href="/contact"`: напис як на головній, EN «Get in touch», UA «Зв'язатися» (`home.ts`, `touch`).
+- **Заклик:** `font-serif text-heading` × 0,67 від lg (близько 33 px на 1440 і 32 px на 1024; проміжного токена між `heading` і `lead` немає), нижче lg 2/3 токена heading (32 px).
 - **Поведінка:** текст і кнопка в колонці, кнопка за змістом; від `lg` у сітці так само, як секції 2 і 4.
 - **Залежність:** сторінка `/contact` робиться одразу після `/about`. Нічого не пушимо, поки `/contact` не існує.
 
