@@ -11,7 +11,7 @@
 
 ## 1. Форма зв'язку (єдина секція сторінки)
 
-- **id:** окремого `id` у секції немає (сторінка складається з однієї секції в `<main>`, ведуть на неї лише посилання на саму `/contact`, якорів не потрібно). Секція має `scroll-mt-header`.
+- **id:** `contact` (на `<section>`, єдиній секції сторінки: заголовок, форма й блок пошти; у сам компонент `ContactForm` `id` не додаємо). Секція має `scroll-mt-header`.
 - **Заголовок** (`contact.ts`, ключ `title`): єдиний `h1` сторінки, `font-serif text-heading font-normal text-ink`: EN «Get in touch», UA «Звʼязатися». Нижче `md` зменшений до 2/3 токена, від `lg` `text-display` (вага 400), міжряддя як у `text-lead`.
 - **Рядок** під заголовком (ключ `text`): EN «Write to me about a role, an internship or a project.», UA «Напишіть мені про позицію, стажування або проєкт.» `font-sans text-body text-ink-muted`, від `md` `text-lead`, шириною `max-w-lead`.
 - **Форма:** компонент `ContactForm` (`src/components/sections/ContactForm.tsx`), той самий, що в секції «Контакти» на головній. Поля, правила перевірки, помилки, пастка `website`, захист від подвійного сабміту, успіх і збій описані в [homepage.md](homepage.md), розділ 5, і в CLAUDE.md, розділ «Форма заявки»; тут не дублюються. Відправка: Server Action `sendContact`. Під кнопкою рядок про час відповіді «I usually reply within two working days.» (UA: «Зазвичай відповідаю протягом двох робочих днів.»), `text-caption text-ink-muted`; він частина форми, тут не змінюється.

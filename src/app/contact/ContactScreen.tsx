@@ -29,7 +29,7 @@ export function ContactScreen() {
   return (
     <main ref={ref}>
       {/* ab-cta-sec: контейнер розмірів (cqw) для орбіт, як у секції about-cta. */}
-      <section className="ab-cta-sec relative scroll-mt-header overflow-hidden px-4 py-section md:px-gutter">
+      <section id="contact" className="ab-cta-sec relative scroll-mt-header overflow-hidden px-4 py-section md:px-gutter">
         <AboutCtaOrbits />
         <div className="relative z-10 grid grid-cols-1 gap-8 border-t border-line pt-8 md:pt-stack lg:grid-cols-12 lg:gap-x-8">
           <div className="lg:col-span-5">
