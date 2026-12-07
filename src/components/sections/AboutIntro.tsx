@@ -13,7 +13,7 @@ type AboutIntroProps = {
 /**
  * Секція `about-intro`: роль, ім'я, єдиний h1 сторінки й вступний абзац; поруч фото в тонкій
  * рамці (`border-line`, без тіней) з орбітами позаду. Від lg текст і фото (4/11 ширини) стоять
- * поруч, текст по центру висоти фото, проміжок між блоком тексту й фото дорівнює бічному полю
+ * поруч, верх тексту (рядок ролі) на одному рівні з верхом фото, проміжок між блоком тексту й фото дорівнює бічному полю
  * `gutter` (видимий проміжок до найдовшого рядка залежить від переносу слів і трохи більший); нижче lg
  * одна колонка, фото над текстом.
  */
@@ -25,7 +25,7 @@ export function AboutIntro({ t }: AboutIntroProps) {
       id="about-intro"
       className="ab-intro relative scroll-mt-header overflow-hidden px-4 py-section md:px-gutter"
     >
-      <div className="grid grid-cols-1 gap-8 lg:flex lg:items-center lg:gap-x-gutter">
+      <div className="grid grid-cols-1 gap-8 lg:flex lg:items-start lg:gap-x-gutter">
         <div className="ab-art order-first md:w-ribbon lg:order-last lg:w-4/11 lg:flex-none">
           <AboutOrbits />
           <div className="ab-photo relative z-10 aspect-portrait overflow-hidden border border-line">
@@ -43,7 +43,7 @@ export function AboutIntro({ t }: AboutIntroProps) {
         <div className="ab-copy lg:min-w-0 lg:flex-1">
           <p
             data-reveal
-            className="ab-reveal font-sans text-caption uppercase tracking-widest text-ink-muted"
+            className="ab-reveal ab-role font-sans text-caption uppercase tracking-widest text-ink-muted"
           >
             {i.role}
           </p>
@@ -64,7 +64,7 @@ export function AboutIntro({ t }: AboutIntroProps) {
           <p
             data-reveal
             style={delay(3)}
-            className="ab-reveal mt-6 max-w-lead font-sans text-body text-ink md:text-lead"
+            className="ab-reveal ab-lead mt-6 max-w-lead font-sans text-body text-ink md:text-lead"
           >
             {i.text}
           </p>
