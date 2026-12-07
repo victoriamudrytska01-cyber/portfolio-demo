@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { AboutCtaOrbits } from "@/components/sections/AboutCtaOrbits";
 import { ContactForm } from "@/components/sections/ContactForm";
+import { EmailBlock } from "@/components/sections/EmailBlock";
 import { useReveal } from "@/components/sections/useReveal";
 import { contact } from "@/content/contact";
 import { home } from "@/content/home";
@@ -10,7 +11,8 @@ import { useLanguage } from "@/content/useLanguage";
 
 /**
  * Сторінка «Контакти»: заголовок (єдиний h1) і рядок ліворуч, форма заявки праворуч (нижче lg під
- * текстом), під формою друге посилання для зв'язку `mailto`. Форма імпортується з
+ * текстом), пошта з кнопкою «Copy email» (`EmailBlock`): від lg під рядком у лівій колонці, нижче lg
+ * під формою на всю ширину. Форма імпортується з
  * `ContactForm` (та сама, що в секції «Контакти» на головній, Server Action `sendContact`).
  * Позаду тихі орбітні дуги з крапкою `accent` у правому нижньому куті (від lg), як на `/about`.
  * Шапка й футер спільні (layout.tsx). Поява при прокрутці через `data-reveal`.
@@ -44,6 +46,18 @@ export function ContactScreen() {
             >
               {c.text}
             </p>
+            <div
+              data-reveal
+              style={{ "--i": 2 } as React.CSSProperties}
+              className="ab-reveal mt-stack hidden lg:block"
+            >
+              <EmailBlock
+                email={email}
+                label={c.emailLabel}
+                copyLabel={c.copyEmail}
+                copiedLabel={c.copiedEmail}
+              />
+            </div>
           </div>
 
           <div className="lg:col-span-6 lg:col-start-7">
@@ -53,17 +67,18 @@ export function ContactScreen() {
               revealIndex={2}
               className="ab-reveal relative flex flex-col gap-6"
             />
+            {/* Нижче lg пошта стоїть під формою на всю ширину; від lg вона в лівій колонці. */}
             <div
               data-reveal
               style={{ "--i": 3 } as React.CSSProperties}
-              className="ab-reveal mt-8 border-t border-line pt-6"
+              className="ab-reveal mt-8 border-t border-line pt-6 lg:hidden"
             >
-              <a
-                href={`mailto:${email}`}
-                className="font-sans text-body text-ink underline decoration-accent underline-offset-4 transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-              >
-                {email}
-              </a>
+              <EmailBlock
+                email={email}
+                label={c.emailLabel}
+                copyLabel={c.copyEmail}
+                copiedLabel={c.copiedEmail}
+              />
             </div>
           </div>
         </div>
