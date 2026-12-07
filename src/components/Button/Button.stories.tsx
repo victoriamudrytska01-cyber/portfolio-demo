@@ -31,9 +31,10 @@ const meta = {
 | \`withArrow\` | \`true\`, \`false\` | \`false\` (в історії Storybook вибір \`primary\` вмикає стрілку, а \`secondary\` вимикає) |
 | \`disabled\` | \`true\`, \`false\` | \`false\` |
 | \`disabledReason\` | видимий текст під вимкненою кнопкою: чому вона вимкнена. Порожній рядок ховає пояснення (стан «Sending…» у формі, де причина видна з напису) | англійською: недоступна дія |
+| \`href\` | адреса переходу: кнопка стає посиланням (\`next/link\`), а не \`<button>\` | немає (рендериться \`<button>\`) |
 | \`children\` | текст кнопки | немає |
 
-Решта атрибутів \`button\` (\`onClick\`, \`type\`, \`aria-label\`) передаються далі. \`type\` за замовчуванням \`button\`.
+Решта атрибутів \`button\` (\`onClick\`, \`type\`, \`aria-label\`) передаються далі. \`type\` за замовчуванням \`button\`. З \`href\` до посилання передаються \`id\`, \`aria-label\` і \`onClick\`, \`type\` не використовується.
 
 ### Варіанти і стани
 
@@ -59,7 +60,8 @@ const meta = {
 - \`primary\` для єдиної головної дії на екрані («View my work»).
 - \`secondary\` для додаткової дії поруч («Get in touch»).
 - \`withArrow\` для дій, що ведуть далі, на інший екран чи розділ.
-- Не використовуйте кнопку як посилання на іншу сторінку без дії в самому інтерфейсі: для переходів потрібен окремий компонент посилання.
+- Для переходу на іншу сторінку (наприклад «Get in touch» на \`/contact\`) задай \`href\`: кнопка стане справжнім посиланням (\`<a>\`) з тим самим виглядом, станами й ефектами. Для дії в самому інтерфейсі (надіслати форму, відкрити меню) \`href\` не потрібен.
+- Вимкнена кнопка з \`href\` лишається \`<button>\` з \`aria-disabled\` і нікуди не веде.
 - Не став \`disabled\` без пояснення: заповни \`disabledReason\`, воно видиме під кнопкою.
 
 ### Як взяти в код
@@ -69,6 +71,11 @@ import { Button } from "@/components/Button/Button";
 
 <Button variant="primary" size="md" withArrow onClick={openWork}>
   View my work
+</Button>
+
+// Перехід на іншу сторінку: посилання з виглядом кнопки.
+<Button variant="primary" size="lg" withArrow href="/contact">
+  Get in touch
 </Button>
 \`\`\`
 `,
@@ -83,6 +90,7 @@ import { Button } from "@/components/Button/Button";
     arrowAtEdge: { control: "boolean" },
     disabled: { control: "boolean" },
     disabledReason: { control: "text" },
+    href: { control: "text" },
   },
   args: {
     children: "View my work",
@@ -107,6 +115,17 @@ export const Playground: Story = {
     }, [args.variant, updateArgs]);
     return <Button {...args} />;
   },
+};
+
+// Кнопка-посилання: з href рендериться як <a> (next/link), вигляд і стани ті самі.
+export const AsLink: Story = {
+  args: {
+    children: "Get in touch",
+    variant: "primary",
+    withArrow: true,
+    href: "/contact",
+  },
+  render: (args) => <Button {...args} />,
 };
 
 // Кнопка форми під час надсилання: вимкнена (aria-disabled), напис «Sending…», видимого пояснення немає.

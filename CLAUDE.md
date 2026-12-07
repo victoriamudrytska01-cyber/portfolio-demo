@@ -56,7 +56,7 @@
 
 Кожен у своїй теці `src/components/<Назва>/` з історією `<Назва>.stories.tsx` (Controls, Docs). Storybook: розділ Components.
 
-- **Button**: `variant` (`primary`, `secondary`), `size` (`md`, `lg`), `withArrow`, `disabled`, `disabledReason`. Стани: default, hover (світло за курсором, підйом), focus-visible, active, disabled. Ефекти в `Button.css`.
+- **Button**: `variant` (`primary`, `secondary`), `size` (`md`, `lg`), `withArrow`, `disabled`, `disabledReason`, `href` (з ним це посилання `next/link` з тим самим виглядом). Стани: default, hover (світло за курсором, підйом), focus-visible, active, disabled. Ефекти в `Button.css`.
 - **FormField**: `label`, `id`, `invalid`, `errorMessage`, `disabled`, `disabledReason`, решта атрибутів `input`. Стани: default, hover, focus, error (`aria-invalid`, `aria-describedby`), disabled.
 - **Header**: `items`, `activeHref`, `actions`, `name`, `role`, `logoHref`. Фон `accent`, висота 88 px (від 1024 px 80 px), Logo ліворуч, Navigation праворуч.
 - **Logo**: `showName`, `name`, `role`, `href`, `label`. Знак з `src/assets/logo-vm.png`.
@@ -76,7 +76,7 @@
 - Вимкнена кнопка через `aria-disabled` з видимим поясненням (`disabledReason`), не через атрибут `disabled`.
 - Картинки лежать у `src/assets` і імпортуються в код. Зовнішніх немає.
 - Після змін у компонентах оновлювати його історію й документацію в Storybook; після змін токенів перевіряти сторінку Foundations/Tokens.
-- Шапка і футер — лише в [src/app/layout.tsx](src/app/layout.tsx) (через `SiteShell`), сторінки їх не повторюють. Якорі в них пишемо з `/` (`/#about`), щоб працювали з будь-якої сторінки.
+- Шапка і футер — лише в [src/app/layout.tsx](src/app/layout.tsx) (через `SiteShell`), сторінки їх не повторюють. Якорі в них пишемо з `/` (`/#work`), щоб працювали з будь-якої сторінки.
 
 ## Форма заявки
 
@@ -97,5 +97,6 @@
 - План сайту: [plan.md](plan.md)
 - Опис головної сторінки: [docs/homepage.md](docs/homepage.md)
 - Спільне для всіх сторінок (навігація й футер): [docs/layout.md](docs/layout.md)
+- Опис сторінки «Про мене» (`/about`): [docs/about.md](docs/about.md)
 - Storybook: `npm run storybook`, http://localhost:6006 (Components, Foundations/Tokens)
 - Storybook, публічна адреса: https://portfolio-demo-ten-indol.vercel.app/storybook/

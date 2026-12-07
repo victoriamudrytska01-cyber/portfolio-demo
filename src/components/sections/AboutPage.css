@@ -1,0 +1,229 @@
+/*
+ * Сторінка «Про мене» (/about). Усі розміри з токенів (var(--spacing-*), var(--text-*), var(--color-*)).
+ * Товщина ліній: 1 px з утиліти border (токена товщини немає).
+ */
+
+/* h1 нижче lg зменшений до 2/3 токена heading, як заголовки головної. */
+@media (max-width: 63.9375rem) {
+  .ab-copy .ab-h1.text-heading {
+    font-size: calc(var(--text-heading) * 2 / 3);
+    line-height: 1.3;
+  }
+}
+
+/*
+ * Фото з графікою. Блок .ab-art лежить у колонці, розмір орбіт рахується від його ширини (cqw).
+ * Орбіти й стрічка прив'язані до фото, а не до вікна; секція (overflow hidden) обрізає зайве.
+ */
+.ab-art {
+  position: relative;
+  container-type: inline-size;
+}
+
+/* Орбіти: квадратний блок завбільшки з три ширини фото, центр у правому нижньому куті фото. */
+.ab-orbits {
+  position: absolute;
+  z-index: 0;
+  right: -150cqw;
+  bottom: -150cqw;
+  width: 300cqw;
+  aspect-ratio: 1;
+  pointer-events: none;
+  /* М'яке згасання до країв: дуги не мають різкого обрізу на межі секції. */
+  mask-image: radial-gradient(circle closest-side, black 60%, transparent 100%);
+}
+
+.ab-orbits__arc {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: calc(100cqw * var(--k) * 2);
+  aspect-ratio: 1;
+}
+
+.ab-orbits__arc--1 { --k: 0.6; }
+.ab-orbits__arc--2 { --k: 0.85; }
+.ab-orbits__arc--3 { --k: 1.05; }
+.ab-orbits__arc--4 { --k: 1.22; }
+
+/* Крапка на четвертій дузі: плече з центром блока повертається, крапка стоїть на радіусі дуги. */
+.ab-orbits__arm {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform: rotate(172deg);
+}
+
+.ab-orbits__dot {
+  position: absolute;
+  left: calc(100cqw * 1.22);
+  top: 0;
+  width: var(--spacing-2);
+  height: var(--spacing-2);
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+}
+
+/*
+ * Нижче lg текст стоїть під фото, тож орбіти обрізаємо по горизонтальній лінії через центр (нижній
+ * край фото): дуги лишаються над цією лінією й не заходять під текст.
+ */
+@media (max-width: 63.9375rem) {
+  .ab-orbits {
+    clip-path: inset(0 0 50% 0);
+  }
+
+  /* Стрічка виступає нижче фото лише трохи, а текст починається з запасом, тож вони не зачіпаються. */
+  .ab-ribbon {
+    bottom: calc(var(--spacing-4) * -1);
+  }
+
+  .ab-copy {
+    padding-top: var(--spacing-4);
+  }
+}
+
+/* Стрічка VM у правому нижньому куті фото, вище за фото, нижче підборіддя. */
+.ab-ribbon {
+  position: absolute;
+  z-index: 20;
+  right: calc(var(--spacing-8) * -1);
+  bottom: calc(var(--spacing-8) * -1);
+  width: 62%;
+  pointer-events: none;
+}
+
+/* Нижче md графіка менша й тонша: стрічка вдвічі менша, лишаються дві найбільші дуги, приглушені. */
+@media (max-width: 47.9375rem) {
+  .ab-ribbon {
+    right: calc(var(--spacing-4) * -1);
+    bottom: calc(var(--spacing-4) * -1);
+    width: 34%;
+  }
+
+  .ab-orbits__arc--1,
+  .ab-orbits__arc--3 {
+    display: none;
+  }
+
+  .ab-orbits__arc--2,
+  .ab-orbits__arc--4 {
+    opacity: 0.6;
+  }
+}
+
+/* Рух лише коли він дозволений: орбіти обертаються, крапка йде по дузі, стрічка плаває. */
+@media (prefers-reduced-motion: no-preference) {
+  .ab-orbits__arc--2 { animation: ab-spin 120s linear infinite; }
+  .ab-orbits__arc--4 { animation: ab-spin 240s linear infinite reverse; }
+  .ab-orbits__arm { animation: ab-walk 140s ease-in-out infinite alternate; }
+  .ab-ribbon { animation: ab-float 8s ease-in-out infinite; }
+}
+
+@keyframes ab-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ab-walk {
+  from {
+    transform: rotate(172deg);
+  }
+  to {
+    transform: rotate(208deg);
+  }
+}
+
+@keyframes ab-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(calc(var(--spacing-3) * -1)) rotate(1.5deg);
+  }
+}
+
+/* Рядки проєктів: від lg сітка 12 колонок, спільна для рядків (subgrid). */
+@media (min-width: 64rem) {
+  .ab-list {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--spacing-8);
+  }
+}
+
+/* Назва за замовчуванням приглушена, при наведенні на рядок світлішає. Рядок не є посиланням. */
+.ab-row__name {
+  color: var(--color-ink-muted);
+  transition: color 0.4s ease-out;
+}
+
+.ab-row {
+  transition: border-color 0.4s ease-out;
+}
+
+.ab-row__inner {
+  transition: transform 0.4s ease-out;
+}
+
+@media (hover: hover) {
+  .ab-row:hover {
+    border-color: var(--color-ink-muted);
+  }
+
+  .ab-row:hover .ab-row__inner {
+    transform: translateX(calc(var(--spacing-2) / 2));
+  }
+
+  .ab-row:hover .ab-row__name {
+    color: var(--color-ink);
+  }
+}
+
+/* Кнопка секції about-cta: на 375 px на всю ширину (обгортка Button теж розтягується). */
+@media (max-width: 47.9375rem) {
+  .ab-cta,
+  .ab-cta > div,
+  .ab-cta a {
+    width: 100%;
+  }
+}
+
+/* Плавна поява при прокрутці: приховуємо лише коли скрипт працює й рух дозволений. */
+.ab--motion [data-reveal] {
+  opacity: 0;
+}
+
+.ab--motion .ab-reveal {
+  transform: translateY(var(--spacing-6));
+}
+
+.ab--motion [data-reveal] {
+  transition:
+    opacity 0.8s ease-out calc(var(--i, 0) * 0.1s),
+    transform 0.8s ease-out calc(var(--i, 0) * 0.1s),
+    border-color 0.4s ease-out;
+}
+
+.ab--motion [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab--motion [data-reveal],
+  .ab-row__inner,
+  .ab-row__name {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .ab-row:hover .ab-row__inner {
+    transform: none;
+  }
+}

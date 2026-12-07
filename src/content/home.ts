@@ -90,7 +90,7 @@ export const home = {
       copyright: "© 2026 Victoria Mudrytska",
       navLabel: "Footer",
       links: [
-        { label: "About", href: "/#about" },
+        { label: "About", href: "/about" },
         { label: "My work", href: "/#work" },
         { label: "Contact", href: "/#contacts" },
       ],
@@ -186,7 +186,7 @@ export const home = {
       copyright: "© 2026 Victoria Mudrytska",
       navLabel: "Підвал сайту",
       links: [
-        { label: "Про мене", href: "/#about" },
+        { label: "Про мене", href: "/about" },
         { label: "Мої роботи", href: "/#work" },
         { label: "Контакти", href: "/#contacts" },
       ],

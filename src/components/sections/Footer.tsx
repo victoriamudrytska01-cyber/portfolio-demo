@@ -89,7 +89,7 @@ export function Footer({ t }: FooterProps) {
           </nav>
 
           <Link
-            href="/#top"
+            href="#top"
             className={`footer__top order-2 inline-flex cursor-pointer items-center gap-3 font-sans text-small text-ink-muted lg:order-none ${focusRing}`}
           >
             <span className="footer__circle flex size-button-md-h shrink-0 items-center justify-center border border-ink-muted">

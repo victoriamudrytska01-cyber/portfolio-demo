@@ -1,4 +1,5 @@
-import { useId, type ComponentProps, type MouseEvent } from "react";
+import Link from "next/link";
+import { useId, type ComponentProps, type MouseEvent, type MouseEventHandler } from "react";
 import "./Button.css";
 
 export type ButtonProps = Omit<ComponentProps<"button">, "disabled"> & {
@@ -16,6 +17,8 @@ export type ButtonProps = Omit<ComponentProps<"button">, "disabled"> & {
   fullWidth?: boolean;
   /** Стрілка завжди видима біля правого краю кнопки, напис по центру; при наведенні стрілка зсувається вправо. Разом із `withArrow`. */
   arrowAtEdge?: boolean;
+  /** Адреса переходу: кнопка стає посиланням (`next/link`), а не `<button>`. Для внутрішніх переходів між сторінками. Вимкнена кнопка завжди лишається `<button>` і не веде нікуди. */
+  href?: string;
 };
 
 const base =
@@ -45,6 +48,7 @@ export function Button({
   disabledReason = "This action is currently unavailable.",
   fullWidth = false,
   arrowAtEdge = false,
+  href,
   className,
   children,
   onClick,
@@ -63,12 +67,13 @@ export function Button({
   };
 
   // Світло за курсором: кладемо позицію миші в --mx і --my (їх читає Button.css).
+  const moveLight = (event: MouseEvent<HTMLElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+    event.currentTarget.style.setProperty("--my", `${event.clientY - rect.top}px`);
+  };
   const handleMouseMove = (event: MouseEvent<HTMLButtonElement>) => {
-    if (!disabled) {
-      const rect = event.currentTarget.getBoundingClientRect();
-      event.currentTarget.style.setProperty("--mx", `${event.clientX - rect.left}px`);
-      event.currentTarget.style.setProperty("--my", `${event.clientY - rect.top}px`);
-    }
+    if (!disabled) moveLight(event);
     onMouseMove?.(event);
   };
 
@@ -88,8 +93,44 @@ export function Button({
     </svg>
   );
 
+  const classes = [base, variants[variant], sizes[size], edge && "btn-fx--edge", className]
+    .filter(Boolean)
+    .join(" ");
+  const content = (
+    <>
+      {/* Стрілка стоїть всередині мітки й не займає місця: у спокої текст по центру. */}
+      <span className={withArrow && !edge ? "btn-fx__label btn-fx__label--arrow" : "btn-fx__label"}>
+        {children}
+        {withArrow && !edge && arrow}
+      </span>
+      {/* Біля краю: стрілка поза міткою, прив'язана до правого краю кнопки. */}
+      {withArrow && edge && arrow}
+    </>
+  );
+  const wrapperClass = fullWidth
+    ? "flex w-full flex-col items-stretch gap-2"
+    : "inline-flex flex-col items-start gap-2";
+
+  // З href кнопка стає справжнім посиланням (Link), без <a> усередині <button>.
+  if (href && !disabled) {
+    return (
+      <div className={wrapperClass}>
+        <Link
+          href={href}
+          id={props.id}
+          aria-label={props["aria-label"]}
+          onClick={onClick as unknown as MouseEventHandler<HTMLAnchorElement> | undefined}
+          onMouseMove={moveLight}
+          className={`${classes} no-underline`}
+        >
+          {content}
+        </Link>
+      </div>
+    );
+  }
+
   return (
-    <div className={fullWidth ? "flex w-full flex-col items-stretch gap-2" : "inline-flex flex-col items-start gap-2"}>
+    <div className={wrapperClass}>
       <button
         {...props}
         type={type}
@@ -97,17 +138,9 @@ export function Button({
         aria-describedby={disabled && disabledReason ? reasonId : props["aria-describedby"]}
         onClick={handleClick}
         onMouseMove={handleMouseMove}
-        className={[base, variants[variant], sizes[size], edge && "btn-fx--edge", className]
-          .filter(Boolean)
-          .join(" ")}
+        className={classes}
       >
-        {/* Стрілка стоїть всередині мітки й не займає місця: у спокої текст по центру. */}
-        <span className={withArrow && !edge ? "btn-fx__label btn-fx__label--arrow" : "btn-fx__label"}>
-          {children}
-          {withArrow && !edge && arrow}
-        </span>
-        {/* Біля краю: стрілка поза міткою, прив'язана до правого краю кнопки. */}
-        {withArrow && edge && arrow}
+        {content}
       </button>
       {disabled && disabledReason && (
         <span id={reasonId} className="font-sans text-caption text-ink-muted">

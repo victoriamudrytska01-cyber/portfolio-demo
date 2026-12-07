@@ -39,7 +39,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         closeLabel={t.menuClose}
         items={[
           { label: t.work, href: "/#work" },
-          { label: t.about, href: "/#about" },
+          { label: t.about, href: "/about" },
         ]}
         actions={
           <>
