@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 import { Button } from "@/components/Button/Button";
 import { Header } from "@/components/Header/Header";
@@ -18,6 +18,11 @@ export function SiteShell({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useLanguage();
   const t = home[language];
   const router = useRouter();
+  // Поточна сторінка (адреса може мати слеш у кінці через trailingSlash): «About me» активний на
+  // /about, кнопка «Get in touch» на /contact; «My work» веде до секції головної й не підсвічується.
+  const path = usePathname().replace(/\/+$/, "") || "/";
+  const activeHref = path === "/about" ? "/about" : undefined;
+  const contactActive = path === "/contact";
 
   useEffect(() => {
     document.documentElement.lang = t.htmlLang;
@@ -31,6 +36,8 @@ export function SiteShell({ children }: { children: ReactNode }) {
     <>
       <Header
         id="top"
+        // Шапка над вмістом сторінок (у них z-10 і z-20): інакше відкрите мобільне меню лежить під фото.
+        className="z-30"
         name={name}
         role={t.role}
         logoHref="/#top"
@@ -41,10 +48,18 @@ export function SiteShell({ children }: { children: ReactNode }) {
           { label: t.work, href: "/#work" },
           { label: t.about, href: "/about" },
         ]}
+        activeHref={activeHref}
         actions={
           <>
             <LanguageSwitch value={language} onChange={setLanguage} label={t.langLabel} />
-            <Button variant="secondary" onClick={goTo("#contacts")}>
+            <Button
+              variant="secondary"
+              onClick={goTo("#contacts")}
+              aria-current={contactActive ? "page" : undefined}
+              className={
+                contactActive ? "underline decoration-accent decoration-1 underline-offset-4" : undefined
+              }
+            >
               {t.touch}
             </Button>
           </>
