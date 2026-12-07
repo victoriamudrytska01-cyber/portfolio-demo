@@ -8,7 +8,7 @@ export const contact = {
     text: "Write to me about a role, an internship or a project.",
   },
   UA: {
-    title: "Зв'язатися",
+    title: "Звʼязатися",
     text: "Напишіть мені про позицію, стажування або проєкт.",
   },
 } as const;
