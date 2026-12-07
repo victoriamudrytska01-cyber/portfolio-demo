@@ -7,44 +7,73 @@ export const about = {
     intro: {
       role: "UX/UI Designer · Junior",
       title: "I design interfaces that make it easy to get from choice to result",
-      text: "I'm looking for my first position in a product team building mobile apps, web services or SaaS products.",
+      text: "I completed a UX/UI course at GoIT and work in Figma. I'm looking for my first position in a product team that builds mobile apps, web services or SaaS products.",
       photoAlt: "Portrait of Victoria Mudrytska",
     },
-    drive: {
-      title: "What drives me",
-      text: "I'm interested in where product logic meets strong visual presentation. I like it when a user moves easily from choice to result and immediately finds the function they need. I want to influence the product as a whole: the link between idea, logic, visual character and implementation.",
-    },
     work: {
+      number: "02",
       title: "What I've worked on",
       projects: [
         {
           name: "NORDA",
+          kind: "Mobile app",
+          tags: ["Competitor research", "Persona", "Journey map", "Screens"],
           text: "A mobile app for planning trips around your own budget, interests and preferred pace, with personalised recommendations. I researched competitors, built a persona and journey map, and designed the screens.",
         },
         {
           name: "RentFlow",
+          kind: "B2B SaaS · Learning project",
+          tags: ["Persona", "Screens"],
           text: "A learning project: B2B SaaS for managing rentals. I worked through the property manager persona and created the screens for their work.",
         },
         {
-          name: "Redesign of an Italian premium real estate website",
+          name: "Redesign",
+          kind: "Italian premium real estate website",
+          tags: ["Catalogue", "Filters", "Property page"],
           text: "I redesigned the catalogue, filters and the property page.",
         },
       ],
     },
-    can: {
-      title: "What I can do",
-      text: "I design interfaces in Figma: from information structure and navigation to finished screens and their responsive versions. I'm drawn to tasks where a complex process has to be made clear, like trip planning or rental management.",
+    approach: {
+      number: "03",
+      title: "My approach",
+      heading: { before: "Where logic meets ", accent: "visual character", after: "." },
+      driveLabel: "What drives me",
+      driveText:
+        "I like it when a user moves easily from choice to result and immediately finds the function they need. I want to influence the product as a whole: the link between idea, logic, visual character and implementation.",
+      driveNote:
+        "I'm drawn to tasks where a complex process has to be made clear, like trip planning or rental management.",
+      canLabel: "What I can do",
+      items: [
+        { number: "01", title: "Structure", text: "Information structure and navigation." },
+        { number: "02", title: "Interface", text: "Finished screens in Figma." },
+        { number: "03", title: "Adaptation", text: "Responsive layouts for desktop, tablet and mobile." },
+      ],
     },
     facts: {
+      number: "04",
       title: "A few facts about me",
       items: [
-        { number: "01", text: "Demanding of my work: I notice weak spots and improve them through iterations." },
-        { number: "02", text: "I'm drawn to an expressive, restrained aesthetic: typography, proportions, space." },
+        {
+          number: "01",
+          word: "Refinement",
+          text: "Demanding of my work: I notice weak spots and improve them through iterations.",
+        },
+        {
+          number: "02",
+          word: "Restraint",
+          text: "I'm drawn to an expressive, restrained aesthetic: typography, proportions, space.",
+        },
         {
           number: "03",
-          text: "I work with AI agents: I involve them in visual materials and code. I built the portfolio site from design system to finished page, working with them.",
+          word: "AI workflow",
+          text: "I work with AI agents on visuals and code. I put this portfolio together, from design system to finished page, working with them.",
         },
-        { number: "04", text: "I'm learning English and French to broaden my professional options." },
+        {
+          number: "04",
+          word: "Languages",
+          text: "I'm learning English and French to broaden my professional options.",
+        },
       ],
     },
     cta: {
@@ -55,44 +84,73 @@ export const about = {
     intro: {
       role: "UX/UI-дизайнерка · Junior",
       title: "Проєктую інтерфейси, у яких легко дійти від вибору до результату",
-      text: "Шукаю першу позицію в продуктовій команді, яка створює мобільні застосунки, веб-сервіси або SaaS-продукти.",
+      text: "Закінчила курс UX/UI у GoIT, працюю у Figma. Шукаю першу позицію в продуктовій команді, яка створює мобільні застосунки, веб-сервіси або SaaS-продукти.",
       photoAlt: "Портрет Victoria Mudrytska",
     },
-    drive: {
-      title: "Що мене рухає",
-      text: "Мене цікавить поєднання логіки продукту й сильної візуальної подачі. Мені подобається, коли користувач легко проходить шлях від вибору до результату й одразу знаходить потрібну функцію. Хочу впливати на продукт у цілому: на зв'язок між ідеєю, логікою, візуальним характером і реалізацією.",
-    },
     work: {
+      number: "02",
       title: "З чим я працювала",
       projects: [
         {
           name: "NORDA",
+          kind: "Мобільний застосунок",
+          tags: ["Дослідження конкурентів", "Персона", "Journey map", "Екрани"],
           text: "Мобільний застосунок для планування подорожей під власний бюджет, інтереси й бажаний темп, з персоналізованими рекомендаціями. Провела дослідження конкурентів, зібрала персону та journey map, спроєктувала екрани.",
         },
         {
           name: "RentFlow",
+          kind: "B2B SaaS · Навчальний проєкт",
+          tags: ["Персона", "Екрани"],
           text: "Навчальний проєкт: B2B SaaS для керування орендою. Пропрацювала персону менеджера й створила екрани для його роботи.",
         },
         {
-          name: "Редизайн італійського сайту преміальної нерухомості",
+          name: "Редизайн",
+          kind: "Італійський сайт преміальної нерухомості",
+          tags: ["Каталог", "Фільтри", "Сторінка об'єкта"],
           text: "Перепроєктувала каталог, фільтри й сторінку об'єкта.",
         },
       ],
     },
-    can: {
-      title: "Що можу робити",
-      text: "Проєктую інтерфейси у Figma: від структури інформації та навігації до готових екранів і їхніх адаптивних версій. Мене тягне до задач, де складний процес треба зробити зрозумілим, як планування подорожі чи керування орендою.",
+    approach: {
+      number: "03",
+      title: "Мій підхід",
+      heading: { before: "Де логіка зустрічається з ", accent: "візуальним характером", after: "." },
+      driveLabel: "Що мене рухає",
+      driveText:
+        "Мені подобається, коли користувач легко проходить шлях від вибору до результату й одразу знаходить потрібну функцію. Хочу впливати на продукт у цілому: на зв'язок між ідеєю, логікою, візуальним характером і реалізацією.",
+      driveNote:
+        "Мене тягне до задач, де складний процес треба зробити зрозумілим, як планування подорожі чи керування орендою.",
+      canLabel: "Що можу робити",
+      items: [
+        { number: "01", title: "Структура", text: "Структура інформації та навігація." },
+        { number: "02", title: "Інтерфейс", text: "Готові екрани у Figma." },
+        { number: "03", title: "Адаптація", text: "Адаптивні макети для десктопу, планшета й мобільного." },
+      ],
     },
     facts: {
+      number: "04",
       title: "Кілька фактів про мене",
       items: [
-        { number: "01", text: "Вимоглива до своєї роботи: помічаю слабкі місця й покращую їх ітераціями." },
-        { number: "02", text: "Мені близька виразна, стримана естетика: типографіка, пропорції, простір." },
+        {
+          number: "01",
+          word: "Вимогливість",
+          text: "Вимоглива до своєї роботи: помічаю слабкі місця й покращую їх ітераціями.",
+        },
+        {
+          number: "02",
+          word: "Стриманість",
+          text: "Мені близька виразна, стримана естетика: типографіка, пропорції, простір.",
+        },
         {
           number: "03",
+          word: "Робота з AI",
           text: "Працюю з AI-агентами: залучаю їх до візуальних матеріалів і коду. Сайт-портфоліо зібрала від дизайн-системи до готової сторінки, працюючи з ними.",
         },
-        { number: "04", text: "Вивчаю англійську та французьку, щоб розширити професійні можливості." },
+        {
+          number: "04",
+          word: "Мови",
+          text: "Вивчаю англійську та французьку, щоб розширити професійні можливості.",
+        },
       ],
     },
     cta: {

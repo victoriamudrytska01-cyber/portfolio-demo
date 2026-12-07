@@ -17,16 +17,17 @@
  * мінус відстань від верху рядка до верху великих літер (0,28 em). Ліві краї: курсивне «V» і «I»
  * мають власний лівий зазор гліфа (виміряно через canvas: -0,08 em і -0,02 em), його прибираємо
  * від'ємним відступом. Вертикальні кроки між рядками з токенів відступів: 24, 32 і 48 px.
- * Заголовок із рівним переносом (balance), вступний абзац вужчий (близько 28–32 символів у
- * рядку, 24ch; перша літера «I» має зазор 0,06 em) із переносом pretty.
+ * Заголовок із рівним переносом (balance); перша літера абзацу «I» має зазор 0,06 em.
  */
 @media (min-width: 64rem) {
+  /* Великі літери ролі починаються приблизно на 8 px нижче верху фото: 8 px мінус зазор над літерами (0,28 em). */
   .ab-copy .ab-role {
-    margin-top: -0.28em;
+    margin-top: calc(var(--spacing-2) - 0.28em);
   }
 
+  /* Кроки між рядками: роль → ім'я 32 px, ім'я → h1 32 px, h1 → абзац 64 px. */
   .ab-copy .ab-name {
-    margin-top: var(--spacing-6);
+    margin-top: var(--spacing-8);
     margin-left: -0.08em;
   }
 
@@ -37,11 +38,20 @@
   }
 
   .ab-copy .ab-lead {
-    margin-top: calc(var(--spacing-8) * 1.5);
-    max-width: 24ch;
+    margin-top: calc(var(--spacing-8) * 2);
+    line-height: 1.7;
     margin-left: -0.06em;
-    text-wrap: pretty;
+    /* Колонка абзацу: близько 600 px (53ch), щоб на 1440 було 5–6 рядків; на 1024 вона й так вужча. */
+    max-width: 53ch;
   }
+}
+
+/* Вступний абзац: без рваних рядків (pretty), ширина колонки тексту (5–6 рядків). */
+.ab-copy .ab-lead {
+  text-wrap: pretty;
+  /* Один «крок» більше за text-lead (на 1440 він дорівнює text-body, 17 px); токена між lead і heading немає. */
+  font-size: calc(var(--text-lead) * 1.2);
+  line-height: 1.7;
 }
 
 /*
@@ -74,10 +84,10 @@
   aspect-ratio: 1;
 }
 
-.ab-orbits__arc--1 { --k: 0.6; }
-.ab-orbits__arc--2 { --k: 0.85; }
-.ab-orbits__arc--3 { --k: 1.05; }
-.ab-orbits__arc--4 { --k: 1.22; }
+.ab-orbits__arc--1 { --k: 0.55; }
+.ab-orbits__arc--2 { --k: 0.75; }
+.ab-orbits__arc--3 { --k: 0.9; }
+.ab-orbits__arc--4 { --k: 1.03; }
 
 /* Крапка на четвертій дузі: плече з центром блока повертається, крапка стоїть на радіусі дуги. */
 .ab-orbits__arm {
@@ -91,7 +101,7 @@
 
 .ab-orbits__dot {
   position: absolute;
-  left: calc(100cqw * 1.22);
+  left: calc(100cqw * 1.03);
   top: 0;
   width: var(--spacing-2);
   height: var(--spacing-2);
@@ -177,6 +187,510 @@
 
   .ab-row:hover .ab-row__name {
     color: var(--color-ink);
+  }
+}
+
+/*
+ * Картки проєктів about-work. Висота однакова (мін. висота від md: 14 кроків по 32 px, від lg
+ * 16,25 кроку, тобто 520 px). Графіка позаду тексту: .ab-card__art задає контейнер розмірів
+ * (cqw/cqh від картки), положення кіл і крапки задають змінні модифікаторів --card--1/2/3.
+ * Нижче md графіка менша (--s).
+ */
+.ab-card {
+  --s: 1;
+  transition:
+    transform 0.25s ease-out,
+    border-color 0.25s ease-out;
+}
+
+@media (max-width: 47.9375rem) {
+  .ab-card {
+    --s: 0.7;
+  }
+}
+
+.ab-card .ab-card__num {
+  font-weight: 400;
+}
+
+@media (min-width: 48rem) {
+  .ab-card {
+    min-height: calc(var(--spacing-8) * 14);
+  }
+}
+
+@media (min-width: 64rem) {
+  .ab-card {
+    min-height: calc(var(--spacing-8) * 14.375);
+  }
+}
+
+/*
+ * Від lg однакові «рядки» у всіх картках: блок назви однакової висоти (один рядок великої назви,
+ * назва притиснута до низу), блок типу й блок тегів фіксованої висоти (на ширинах нижче 80rem
+ * типу 3 рядки й тегам 3, від 80rem типу 2 і тегам 2), тож тип, опис і лінія над тегами стоять на
+ * одній висоті в усіх трьох картках.
+ */
+@media (min-width: 64rem) {
+  .ab-card .ab-card__name {
+    display: flex;
+    align-items: flex-end;
+    height: calc(var(--text-heading) * var(--text-heading--line-height));
+  }
+
+  .ab-card .ab-card__kind {
+    height: calc(var(--text-caption) * var(--text-caption--line-height) * 3);
+  }
+
+  .ab-card .ab-card__tags {
+    height: calc(var(--text-caption) * var(--text-caption--line-height) * 3);
+  }
+}
+
+@media (min-width: 80rem) {
+  .ab-card .ab-card__kind {
+    height: calc(var(--text-caption) * var(--text-caption--line-height) * 2);
+  }
+
+  .ab-card .ab-card__tags {
+    height: calc(var(--text-caption) * var(--text-caption--line-height) * 2);
+  }
+}
+
+/* Наведення й фокус: легке збільшення і світліша рамка, без тіней, сусідні картки не зсуваються. */
+@media (hover: hover) {
+  .ab-card:hover {
+    transform: scale(1.02);
+    border-color: var(--color-ink-muted);
+  }
+}
+
+.ab-card:focus-visible,
+.ab-card:focus-within {
+  transform: scale(1.02);
+  border-color: var(--color-ink-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-card {
+    transition: border-color 0.25s ease-out;
+  }
+
+  .ab-card:hover,
+  .ab-card:focus-visible,
+  .ab-card:focus-within {
+    transform: none;
+  }
+}
+
+.ab-card__art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  container-type: size;
+  pointer-events: none;
+}
+
+.ab-card__circle {
+  position: absolute;
+  width: calc(var(--r) * var(--s) * 2);
+  aspect-ratio: 1;
+  left: calc(var(--cx) - var(--r) * var(--s));
+  top: calc(var(--cy) - var(--r) * var(--s));
+  opacity: 0.8;
+}
+
+.ab-card__circle--2 {
+  width: calc(var(--r2) * var(--s) * 2);
+  left: calc(var(--cx2) - var(--r2) * var(--s));
+  top: calc(var(--cy2) - var(--r2) * var(--s));
+}
+
+.ab-card__dot,
+.ab-card__glow {
+  position: absolute;
+  left: var(--px);
+  top: var(--py);
+  transform: translate(-50%, -50%);
+}
+
+.ab-card__dot {
+  width: var(--spacing-2);
+  height: var(--spacing-2);
+  border-radius: 9999px;
+}
+
+.ab-card__glow {
+  width: calc(var(--spacing-8) * 3);
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle closest-side,
+    color-mix(in srgb, var(--color-glow) 28%, transparent),
+    transparent
+  );
+}
+
+/* NORDA: кола праворуч зверху, крапка на великому колі. */
+.ab-card--1 {
+  --cx: 100cqw;
+  --cy: 0px;
+  --r: 70cqw;
+  --cx2: 100cqw;
+  --cy2: 0px;
+  --r2: 45cqw;
+  /* Крапка на пунктирному колі у вільній смузі праворуч від номера. */
+  --px: calc(100cqw + 45cqw * var(--s) * cos(130deg));
+  --py: calc(45cqw * var(--s) * sin(130deg));
+}
+
+/* RentFlow: велике коло ліворуч зверху, пунктирне праворуч знизу, крапка на великому колі. */
+.ab-card--2 {
+  --cx: 0px;
+  --cy: 0px;
+  --r: 65cqw;
+  --cx2: 100cqw;
+  --cy2: 100cqh;
+  --r2: 50cqw;
+  --px: calc(65cqw * var(--s) * cos(15deg));
+  --py: calc(65cqw * var(--s) * sin(15deg));
+}
+
+/* Третя картка: кола праворуч посередині, крапка на пунктирному колі. */
+.ab-card--3 {
+  --cx: 100cqw;
+  --cy: 50cqh;
+  --r: 60cqw;
+  --cx2: 100cqw;
+  --cy2: 50cqh;
+  --r2: 38cqw;
+  --px: calc(100cqw + 60cqw * var(--s) * cos(262deg));
+  --py: calc(50cqh + 60cqw * var(--s) * sin(262deg));
+}
+
+/* На 768 третя картка на всю ширину: крапка на пунктирному колі збоку, не над текстом. */
+@media (min-width: 48rem) and (max-width: 63.9375rem) {
+  .ab-card--3 {
+    --px: calc(100cqw + 38cqw * var(--s) * cos(200deg));
+    --py: calc(50cqh + 38cqw * var(--s) * sin(200deg));
+  }
+}
+
+/*
+ * Рядки фактів about-facts (розміри від lg нижче). Нижче md слово 2/3 токена heading. Наведення й фокус: легкий градієнт фону
+ * (токен surface) і лінія accent довжиною 64 px під словом.
+ */
+.ab-fact {
+  position: relative;
+}
+
+.ab-fact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(90deg, var(--color-surface), transparent);
+  transition: opacity 0.3s ease-out;
+}
+
+.ab-fact .ab-fact__row {
+  position: relative;
+  z-index: 1;
+}
+
+.ab-fact .ab-fact__word {
+  position: relative;
+}
+
+.ab-fact .ab-fact__word::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--spacing-3) * -1);
+  width: calc(var(--spacing-8) * 2);
+  height: 1px;
+  background: var(--color-accent);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition:
+    opacity 0.3s ease-out,
+    transform 0.3s ease-out;
+}
+
+@media (hover: hover) {
+  .ab-fact:hover::before {
+    opacity: 1;
+  }
+
+  .ab-fact:hover .ab-fact__word::after {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+.ab-fact:focus-within::before {
+  opacity: 1;
+}
+
+.ab-fact:focus-within .ab-fact__word::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-fact::before,
+  .ab-fact .ab-fact__word::after {
+    transition: none;
+  }
+
+  .ab-fact .ab-fact__word::after {
+    transform: none;
+  }
+}
+
+.ab-fact .ab-fact__text {
+  color: var(--color-ink-muted);
+}
+
+/*
+ * Від lg: слово 0,76 токена heading (близько 38 px на 1440, менше за заголовок секції 03), опис
+ * `text-body` з міжряддям 1,7, відступ рядка зверху й знизу 32 px (висота рядка близько 120–150 px).
+ */
+@media (min-width: 64rem) {
+  .ab-fact .ab-fact__row {
+    padding-block: var(--spacing-8);
+  }
+
+  .ab-fact .ab-fact__word {
+    font-size: calc(var(--text-heading) * 0.76);
+    line-height: 1.2;
+  }
+
+  .ab-fact .ab-fact__text {
+    font-size: var(--text-body);
+    line-height: 1.7;
+  }
+}
+
+@media (max-width: 47.9375rem) {
+  .ab-fact .ab-fact__word.text-heading {
+    font-size: calc(var(--text-heading) * 2 / 3);
+    line-height: 1.3;
+  }
+}
+
+@media (max-width: 63.9375rem) {
+  .ab-approach-title.text-heading,
+  .ab-cta-title.text-heading {
+    font-size: calc(var(--text-heading) * 2 / 3);
+    line-height: 1.3;
+  }
+}
+
+/*
+ * Тиха графіка за блоком фактів (від lg): дві дуги з центром за верхнім правим кутом секції
+ * (контейнер секції задає cqw), низька прозорість, згасання маскою; лежить позаду тексту.
+ */
+.ab-facts,
+.ab-approach,
+.ab-cta-sec {
+  container-type: inline-size;
+}
+
+/* Назви в списку «What I can do» від lg на 20 % більші (проміжного токена між lead і heading немає). */
+@media (min-width: 64rem) {
+  .ab-approach .ab-ap-title {
+    font-size: calc(var(--text-lead) * 1.2);
+  }
+}
+
+/*
+ * Тиха графіка секції «Мій підхід» (від lg): дві дуги з крапкою праворуч угорі (центр за верхнім
+ * правим кутом секції) і дві ліворуч унизу (центр за нижнім лівим кутом). Радіуси в частках ширини
+ * секції, приглушено, позаду тексту.
+ */
+.ab-aorb {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+@media (min-width: 64rem) {
+  .ab-aorb {
+    display: block;
+  }
+}
+
+.ab-aorb__arc {
+  position: absolute;
+  width: calc(100cqw * var(--k) * 2);
+  aspect-ratio: 1;
+}
+
+.ab-aorb__arc--tr {
+  right: calc(100cqw * (var(--k) + 0.03) * -1);
+  top: calc(100cqw * (var(--k) + 0.04) * -1);
+}
+
+.ab-aorb__arc--bl {
+  left: calc(100cqw * (var(--k) + 0.03) * -1);
+  bottom: calc(100cqw * (var(--k) + 0.04) * -1);
+}
+
+.ab-aorb__arc--tr1 { --k: 0.12; }
+.ab-aorb__arc--tr2 { --k: 0.2; }
+.ab-aorb__arc--bl1 { --k: 0.1; }
+.ab-aorb__arc--bl2 { --k: 0.16; }
+
+.ab-aorb__dot {
+  position: absolute;
+  width: var(--spacing-2);
+  height: var(--spacing-2);
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+}
+
+/* Крапка на зовнішній дузі праворуч угорі (кут 120° від центру) і ліворуч унизу (330°). */
+.ab-aorb__dot--tr {
+  left: calc(100% + 100cqw * 0.03 + 100cqw * 0.2 * cos(120deg));
+  top: calc(100cqw * -0.04 + 100cqw * 0.2 * sin(120deg));
+}
+
+.ab-aorb__dot--bl {
+  left: calc(100cqw * -0.03 + 100cqw * 0.16 * cos(330deg));
+  top: calc(100% + 100cqw * 0.04 + 100cqw * 0.16 * sin(330deg));
+}
+
+.ab-forbits {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+@media (min-width: 64rem) {
+  .ab-forbits {
+    display: block;
+  }
+}
+
+.ab-forbits__arc {
+  position: absolute;
+  width: calc(100cqw * var(--k) * 2);
+  aspect-ratio: 1;
+  right: calc(100cqw * (var(--k) + 0.06) * -1);
+  bottom: calc(100cqw * (var(--k) + 0.08) * -1);
+}
+
+/* Центр дуг за нижнім правим кутом секції; радіуси менші за відстань до найближчого тексту. */
+.ab-forbits__arc--1 { --k: 0.1; }
+.ab-forbits__arc--2 { --k: 0.16; }
+
+/* Крапка на пунктирній дузі (кут 238°) у порожній смузі бічного поля праворуч від тексту. */
+.ab-forbits__dot {
+  position: absolute;
+  width: var(--spacing-2);
+  height: var(--spacing-2);
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+  left: calc(100% + 100cqw * 0.06 + 100cqw * 0.16 * cos(238deg));
+  top: calc(100% + 100cqw * 0.08 + 100cqw * 0.16 * sin(238deg));
+}
+
+/*
+ * Графіка за заклином (від lg): центр у правому нижньому куті секції. Блок .ab-corbits__box
+ * завбільшки з два радіуса (R = 0,105 ширини секції), центр у куті секції, краї згасають маскою.
+ * Світіння окремо, повністю всередині секції (відступ від країв більший за його радіус).
+ */
+.ab-corbits {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+@media (min-width: 64rem) {
+  .ab-corbits {
+    display: block;
+  }
+}
+
+.ab-corbits__box {
+  position: absolute;
+  --r: calc(100cqw * 0.105);
+  right: calc(var(--r) * -1);
+  bottom: calc(var(--r) * -1);
+  width: calc(var(--r) * 2);
+  aspect-ratio: 1;
+  mask-image: radial-gradient(circle closest-side, black 55%, transparent 100%);
+}
+
+.ab-corbits__arc {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: calc(var(--r) * var(--k) * 2);
+  aspect-ratio: 1;
+}
+
+.ab-corbits__arc--1 { --k: 0.35; }
+.ab-corbits__arc--2 { --k: 0.55; }
+.ab-corbits__arc--3 { --k: 0.75; }
+.ab-corbits__arc--4 { --k: 0.95; }
+
+.ab-corbits__glow {
+  position: absolute;
+  right: calc(100cqw * 0.045);
+  bottom: calc(100cqw * 0.045);
+  width: calc(100cqw * 0.13);
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle closest-side,
+    color-mix(in srgb, var(--color-glow) 30%, transparent),
+    transparent
+  );
+}
+
+.ab-corbits__arm {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform: rotate(205deg);
+}
+
+.ab-corbits__dot {
+  position: absolute;
+  left: calc(var(--r) * 0.75);
+  top: 0;
+  width: var(--spacing-2);
+  height: var(--spacing-2);
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ab-corbits__arc--2 { animation: ab-spin 150s linear infinite; }
+  .ab-corbits__arc--4 { animation: ab-spin 260s linear infinite reverse; }
+  .ab-corbits__arm { animation: ab-walk-corner 120s ease-in-out infinite alternate; }
+}
+
+@keyframes ab-walk-corner {
+  from {
+    transform: rotate(195deg);
+  }
+  to {
+    transform: rotate(255deg);
   }
 }
 
