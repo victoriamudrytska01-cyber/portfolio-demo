@@ -76,6 +76,7 @@
 - Вимкнена кнопка через `aria-disabled` з видимим поясненням (`disabledReason`), не через атрибут `disabled`.
 - Картинки лежать у `src/assets` і імпортуються в код. Зовнішніх немає.
 - Після змін у компонентах оновлювати його історію й документацію в Storybook; після змін токенів перевіряти сторінку Foundations/Tokens.
+- Шапка і футер — лише в [src/app/layout.tsx](src/app/layout.tsx) (через `SiteShell`), сторінки їх не повторюють. Якорі в них пишемо з `/` (`/#about`), щоб працювали з будь-якої сторінки.
 
 ## Форма заявки
 
@@ -95,5 +96,6 @@
 
 - План сайту: [plan.md](plan.md)
 - Опис головної сторінки: [docs/homepage.md](docs/homepage.md)
+- Спільне для всіх сторінок (навігація й футер): [docs/layout.md](docs/layout.md)
 - Storybook: `npm run storybook`, http://localhost:6006 (Components, Foundations/Tokens)
 - Storybook, публічна адреса: https://portfolio-demo-ten-indol.vercel.app/storybook/

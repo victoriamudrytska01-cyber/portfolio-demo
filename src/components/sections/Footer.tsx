@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { Logo } from "@/components/Logo/Logo";
 import { name, type home, type Language } from "@/content/home";
@@ -62,7 +63,7 @@ export function Footer({ t }: FooterProps) {
         {/* Нижче lg група «розчиняється» (contents), і елементи йдуть однією колонкою за order. */}
         <div className="contents lg:flex lg:items-center lg:gap-4">
           <div className="flex items-center gap-4">
-            <Logo showName={false} tone="footer" href="#top" name={name} label={name} />
+            <Logo showName={false} tone="footer" href="/#top" name={name} label={name} />
             <span className="font-sans text-small uppercase tracking-widest text-ink-muted">
               {t.role}
             </span>
@@ -87,8 +88,8 @@ export function Footer({ t }: FooterProps) {
             </ul>
           </nav>
 
-          <a
-            href="#top"
+          <Link
+            href="/#top"
             className={`footer__top order-2 inline-flex cursor-pointer items-center gap-3 font-sans text-small text-ink-muted lg:order-none ${focusRing}`}
           >
             <span className="footer__circle flex size-button-md-h shrink-0 items-center justify-center border border-ink-muted">
@@ -104,7 +105,7 @@ export function Footer({ t }: FooterProps) {
               </svg>
             </span>
             {f.backToTop}
-          </a>
+          </Link>
         </div>
       </div>
     </footer>
