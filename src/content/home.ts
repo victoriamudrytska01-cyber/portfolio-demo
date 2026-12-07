@@ -61,6 +61,8 @@ export const home = {
       title: "The next",
       italic: "chapter.",
       text: "Have a junior role or internship in mind? Let's start a conversation.",
+      // Посилання під формою на сторінку /contact.
+      allLink: "All ways to get in touch",
       email: "victoriamudrytska01@gmail.com",
       form: {
         name: { label: "Name", placeholder: "Your name" },
@@ -156,6 +158,7 @@ export const home = {
       title: "Наступна",
       italic: "глава.",
       text: "Є junior-роль або стажування? Давайте поговоримо.",
+      allLink: "Усі способи звʼязку",
       email: "victoriamudrytska01@gmail.com",
       form: {
         name: { label: "Ім'я", placeholder: "Ваше ім'я" },

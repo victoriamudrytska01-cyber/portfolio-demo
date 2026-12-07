@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, type CSSProperties } from "react";
 import type { home, Language } from "@/content/home";
 import { ContactForm } from "./ContactForm";
@@ -105,12 +106,35 @@ export function Contacts({ t, language }: ContactsProps) {
           <ContactOrbits />
         </div>
 
-        <ContactForm
-          t={t}
-          language={language}
-          revealIndex={2}
-          className="contacts__reveal relative flex flex-col gap-6"
-        />
+        <div className="flex flex-col">
+          <ContactForm
+            t={t}
+            language={language}
+            revealIndex={2}
+            className="contacts__reveal relative flex flex-col gap-6"
+          />
+          {/* Посилання на сторінку /contact: під формою й рядком про час відповіді, по лівому краю форми. */}
+          <p data-reveal style={delay(3)} className="contacts__reveal mt-6">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 font-sans text-body text-ink underline decoration-line decoration-1 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+            >
+              {c.allLink}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 22 12"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-3 w-auto"
+              >
+                <path d="M1 6h19M15 1.5 20 6l-5 4.5" />
+              </svg>
+            </Link>
+          </p>
+        </div>
       </div>
     </section>
   );
