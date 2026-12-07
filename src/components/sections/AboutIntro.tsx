@@ -12,9 +12,10 @@ type AboutIntroProps = {
 
 /**
  * Секція `about-intro`: роль, ім'я, єдиний h1 сторінки й вступний абзац; поруч фото в тонкій
- * рамці (`border-line`, без тіней) з орбітами позаду. Від lg текст (колонки 1–8) і фото (колонки
- * 9–12) стоять поруч, верх тексту на одному рівні з верхом фото; нижче lg одна колонка, фото над
- * текстом.
+ * рамці (`border-line`, без тіней) з орбітами позаду. Від lg текст і фото (4/11 ширини) стоять
+ * поруч, текст по центру висоти фото, проміжок між блоком тексту й фото дорівнює бічному полю
+ * `gutter` (видимий проміжок до найдовшого рядка залежить від переносу слів і трохи більший); нижче lg
+ * одна колонка, фото над текстом.
  */
 export function AboutIntro({ t }: AboutIntroProps) {
   const i = t.intro;
@@ -24,8 +25,8 @@ export function AboutIntro({ t }: AboutIntroProps) {
       id="about-intro"
       className="ab-intro relative scroll-mt-header overflow-hidden px-4 py-section md:px-gutter"
     >
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-x-8">
-        <div className="ab-art order-first md:w-ribbon lg:order-last lg:col-span-4 lg:col-start-9 lg:w-full">
+      <div className="grid grid-cols-1 gap-8 lg:flex lg:items-center lg:gap-x-gutter">
+        <div className="ab-art order-first md:w-ribbon lg:order-last lg:w-4/11 lg:flex-none">
           <AboutOrbits />
           <div className="ab-photo relative z-10 aspect-portrait overflow-hidden border border-line">
             <Image
@@ -39,7 +40,7 @@ export function AboutIntro({ t }: AboutIntroProps) {
           </div>
         </div>
 
-        <div className="ab-copy lg:col-span-8 lg:col-start-1">
+        <div className="ab-copy lg:min-w-0 lg:flex-1">
           <p
             data-reveal
             className="ab-reveal font-sans text-caption uppercase tracking-widest text-ink-muted"
