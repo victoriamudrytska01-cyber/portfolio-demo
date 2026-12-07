@@ -5,7 +5,6 @@ import type { Language } from "./home";
 export const about = {
   EN: {
     intro: {
-      eyebrow: "About me",
       role: "UX/UI Designer · Junior",
       title: "I design interfaces that make it easy to get from choice to result",
       text: "I'm looking for my first position in a product team building mobile apps, web services or SaaS products.",
@@ -54,7 +53,6 @@ export const about = {
   },
   UA: {
     intro: {
-      eyebrow: "Про мене",
       role: "UX/UI-дизайнерка · Junior",
       title: "Проєктую інтерфейси, у яких легко дійти від вибору до результату",
       text: "Шукаю першу позицію в продуктовій команді, яка створює мобільні застосунки, веб-сервіси або SaaS-продукти.",

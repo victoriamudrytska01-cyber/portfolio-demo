@@ -3,8 +3,9 @@
  * Товщина ліній: 1 px з утиліти border (токена товщини немає).
  */
 
-/* h1 нижче lg зменшений до 2/3 токена heading, як заголовки головної. */
+/* Ім'я й h1 нижче lg зменшені до 2/3 токена heading, як заголовки головної. */
 @media (max-width: 63.9375rem) {
+  .ab-copy .ab-name.text-heading,
   .ab-copy .ab-h1.text-heading {
     font-size: calc(var(--text-heading) * 2 / 3);
     line-height: 1.3;
@@ -13,7 +14,7 @@
 
 /*
  * Фото з графікою. Блок .ab-art лежить у колонці, розмір орбіт рахується від його ширини (cqw).
- * Орбіти й стрічка прив'язані до фото, а не до вікна; секція (overflow hidden) обрізає зайве.
+ * Орбіти прив'язані до фото, а не до вікна; секція (overflow hidden) обрізає зайве.
  */
 .ab-art {
   position: relative;
@@ -74,35 +75,10 @@
   .ab-orbits {
     clip-path: inset(0 0 50% 0);
   }
-
-  /* Стрічка виступає нижче фото лише трохи, а текст починається з запасом, тож вони не зачіпаються. */
-  .ab-ribbon {
-    bottom: calc(var(--spacing-4) * -1);
-  }
-
-  .ab-copy {
-    padding-top: var(--spacing-4);
-  }
 }
 
-/* Стрічка VM у правому нижньому куті фото, вище за фото, нижче підборіддя. */
-.ab-ribbon {
-  position: absolute;
-  z-index: 20;
-  right: calc(var(--spacing-8) * -1);
-  bottom: calc(var(--spacing-8) * -1);
-  width: 62%;
-  pointer-events: none;
-}
-
-/* Нижче md графіка менша й тонша: стрічка вдвічі менша, лишаються дві найбільші дуги, приглушені. */
+/* Нижче md графіка менша й тонша: лишаються дві найбільші дуги, приглушені. */
 @media (max-width: 47.9375rem) {
-  .ab-ribbon {
-    right: calc(var(--spacing-4) * -1);
-    bottom: calc(var(--spacing-4) * -1);
-    width: 34%;
-  }
-
   .ab-orbits__arc--1,
   .ab-orbits__arc--3 {
     display: none;
@@ -114,12 +90,11 @@
   }
 }
 
-/* Рух лише коли він дозволений: орбіти обертаються, крапка йде по дузі, стрічка плаває. */
+/* Рух лише коли він дозволений: орбіти обертаються, крапка йде по дузі. */
 @media (prefers-reduced-motion: no-preference) {
   .ab-orbits__arc--2 { animation: ab-spin 120s linear infinite; }
   .ab-orbits__arc--4 { animation: ab-spin 240s linear infinite reverse; }
   .ab-orbits__arm { animation: ab-walk 140s ease-in-out infinite alternate; }
-  .ab-ribbon { animation: ab-float 8s ease-in-out infinite; }
 }
 
 @keyframes ab-spin {
@@ -134,17 +109,6 @@
   }
   to {
     transform: rotate(208deg);
-  }
-}
-
-@keyframes ab-float {
-  0%,
-  100% {
-    transform: translateY(0) rotate(0deg);
-  }
-
-  50% {
-    transform: translateY(calc(var(--spacing-3) * -1)) rotate(1.5deg);
   }
 }
 
