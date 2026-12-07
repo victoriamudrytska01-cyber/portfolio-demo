@@ -40,7 +40,7 @@ export function AboutIntro({ t }: AboutIntroProps) {
           </div>
         </div>
 
-        <div className="ab-copy lg:col-span-7 lg:col-start-1">
+        <div className="ab-copy lg:col-span-7 lg:col-start-1 lg:pt-3">
           <p
             data-reveal
             className="ab-reveal ab-role font-sans text-caption uppercase tracking-widest text-ink-muted"
