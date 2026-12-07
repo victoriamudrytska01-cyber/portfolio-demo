@@ -103,11 +103,12 @@
 ## 6. about-cta
 
 - **id:** `about-cta`.
-- **Зміст** (`cta`): EN «If your team is looking for a junior designer, get in touch.», UA «Якщо у вашій команді шукають junior-дизайнера, напишіть мені.» Кнопка `Button` (`primary`, `lg`, `withArrow`) з `href="/contact"`: напис як на головній, EN «Get in touch», UA «Зв'язатися» (`home.ts`, `touch`).
-- **Заклик:** `font-serif text-heading` × 0,67 від lg (близько 33 px на 1440 і 32 px на 1024; проміжного токена між `heading` і `lead` немає), нижче lg 2/3 токена heading (32 px).
-- **Поведінка:** текст і кнопка в колонці, кнопка за змістом; від `lg` у сітці так само, як секції 2 і 4.
-- **Залежність:** сторінка `/contact` робиться одразу після `/about`. Нічого не пушимо, поки `/contact` не існує.
-
+- **Панель:** весь блок (заклик і кнопка) у виділеній панелі: фон `surface`, тонка рамка `border-line`, без тіней, внутрішні відступи по периметру `gutter`. Панель на всю ширину контейнера.
+- **Зміст** (`cta`: `before`, `accent`, `after`): EN «If your team is looking for a junior designer, get in touch.», UA «Якщо у вашій команді шукають junior-дизайнера, напишіть мені.» Фраза в кінці («get in touch» / «напишіть мені») курсивом Playfair Display кольором `accent`, решта `ink`. Кнопка `Button` (`primary`, `lg`, `withArrow`) з `href="/contact"`: напис як на головній, EN «Get in touch», UA «Зв'язатися» (`home.ts`, `touch`).
+- **Заклик:** `font-serif text-heading` × 0,67 від lg (близько 33 px на 1440 і 32 px на 1024; токен `text-lead` на 1440 дорівнює 17 px і для заголовка замалий, `text-heading` більший за поточний), нижче lg 2/3 токена heading (32 px), `text-balance`.
+- **Поведінка:** від `lg` заклик ліворуч (колонки 1–7 всередині панелі), кнопка праворуч по центру висоти; нижче lg заклик над кнопкою, на 375 кнопка на всю ширину.
+- **Графіка:** орбіти й світіння в правому нижньому куті секції поверх панелі, але під текстом і кнопкою.
+- **Залежність:** сторінка `/contact` існує (форма заявки).
 ## Метадані сторінки
 
 `export const metadata` у `src/app/about/page.tsx` за зразком головної (статичні, англійською): title «Victoria Mudrytska — About me», description «I design interfaces that make it easy to get from choice to result.» Мови `<html lang>` виставляє `SiteShell`.

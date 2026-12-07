@@ -76,8 +76,11 @@ export const about = {
         },
       ],
     },
+    // Заклик: текст цілий, фраза в кінці виділяється курсивом кольору accent.
     cta: {
-      text: "If your team is looking for a junior designer, get in touch.",
+      before: "If your team is looking for a junior designer, ",
+      accent: "get in touch",
+      after: ".",
     },
   },
   UA: {
@@ -154,7 +157,9 @@ export const about = {
       ],
     },
     cta: {
-      text: "Якщо у вашій команді шукають junior-дизайнера, напишіть мені.",
+      before: "Якщо у вашій команді шукають junior-дизайнера, ",
+      accent: "напишіть мені",
+      after: ".",
     },
   },
 } as const;
