@@ -18,6 +18,8 @@ export const home = {
     art: "Paper ribbon shaped like the letters VM",
     aboutSection: {
       number: "01",
+      // Посилання під фактами на сторінку /about.
+      moreLink: "More about me",
       title: "Clarity in mind.",
       italic: "Character in detail.",
       intro:
@@ -115,6 +117,7 @@ export const home = {
     art: "Паперова стрічка у формі літер VM",
     aboutSection: {
       number: "01",
+      moreLink: "Більше про мене",
       title: "Ясність у думках.",
       italic: "Характер у деталях.",
       intro:

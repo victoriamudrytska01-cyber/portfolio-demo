@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, type CSSProperties } from "react";
 import type { home, Language } from "@/content/home";
 import { FlowMap } from "./FlowMap";
@@ -114,6 +115,28 @@ export function About({ t }: AboutProps) {
               </div>
             ))}
           </dl>
+
+          {/* Посилання на сторінку /about: під рядком фактів, по лівому краю тексту секції. */}
+          <p data-reveal style={delay(6)} className="about__reveal mt-8 md:mt-stack">
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-2 font-sans text-body text-ink underline decoration-line decoration-1 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+            >
+              {a.moreLink}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 22 12"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-3 w-auto"
+              >
+                <path d="M1 6h19M15 1.5 20 6l-5 4.5" />
+              </svg>
+            </Link>
+          </p>
         </div>
       </div>
       <div className="about__art" data-reveal style={delay(2)}>
