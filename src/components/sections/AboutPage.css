@@ -694,6 +694,23 @@
   }
 }
 
+/* Заголовок сторінки /contact: щільний інтервал, нижче md 2/3 токена heading, від lg display звичайної жирності. */
+.ab-contact-title {
+  line-height: var(--text-lead--line-height);
+}
+
+@media (max-width: 47.9375rem) {
+  .ab-contact-title.text-heading {
+    font-size: calc(var(--text-heading) * 2 / 3);
+  }
+}
+
+@media (min-width: 64rem) {
+  .ab-contact-title.text-display {
+    font-weight: 400;
+  }
+}
+
 /* Кнопка секції about-cta: на 375 px на всю ширину (обгортка Button теж розтягується). */
 @media (max-width: 47.9375rem) {
   .ab-cta,
