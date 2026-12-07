@@ -517,13 +517,13 @@
 }
 
 /*
- * Заклик about-cta від lg приблизно на третину менший за токен heading (проміжного токена між
- * heading і lead немає): 0,67 токена, близько 33 px на 1440 і 32 px на 1024, як на мобільному.
+ * Заклик about-cta від lg: токен lead × 1,5 (на 1440 і 1024 `text-lead` дорівнює 17 px, для
+ * заголовка це замало, ціль 24–28 px), близько 25,5 px, міжряддя 1,35. Нижче lg 2/3 токена heading.
  */
 @media (min-width: 64rem) {
   .ab-cta-title.text-heading {
-    font-size: calc(var(--text-heading) * 0.67);
-    line-height: 1.3;
+    font-size: calc(var(--text-lead) * 1.5);
+    line-height: 1.35;
   }
 }
 
