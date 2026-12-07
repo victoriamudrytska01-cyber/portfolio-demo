@@ -98,5 +98,6 @@
 - Опис головної сторінки: [docs/homepage.md](docs/homepage.md)
 - Спільне для всіх сторінок (навігація й футер): [docs/layout.md](docs/layout.md)
 - Опис сторінки «Про мене» (`/about`): [docs/about.md](docs/about.md)
+- Опис сторінки «Контакти» (`/contact`): [docs/contact.md](docs/contact.md)
 - Storybook: `npm run storybook`, http://localhost:6006 (Components, Foundations/Tokens)
 - Storybook, публічна адреса: https://portfolio-demo-ten-indol.vercel.app/storybook/
