@@ -98,7 +98,7 @@
 
 - Адмінка: http://localhost:3000/keystatic (з `npm run dev`). Відкривати через Dashboard; пряме оновлення сторінки на глибокій адресі дає «Not found» через `trailingSlash`.
 - Конфіг: [keystatic.config.ts](keystatic.config.ts) у корені. Колекція `work`, поля й підказки англійською. Slug окремим полем, лише `a-z`, цифри й дефіс (регулярний вираз у конфігу).
-- Кейси: `src/content/work/<slug>/` (`index.yaml` з полями й `content.mdoc` з текстом). Чернетка (`draft: true`) на сайті ховається.
+- Кейси: `src/content/work/<slug>/index.mdoc` (поля у frontmatter, текст кейсу під ними). Чернетка (`draft: true`) на сайті ховається.
 - Картинки кейсів: `public/images/work/<slug>/`. Теку зі slug додає сам Keystatic, `{slug}` у шляху не пишемо.
 - Два кореневі layout через route groups: `src/app/(site)/layout.tsx` (сайт, шрифти, `globals.css`, `SiteShell`) і `src/app/(keystatic)/layout.tsx` (адмінка на весь екран без шапки, футера й фону). Сторінки сайту лежать у `src/app/(site)/`, їхні адреси не змінилися. Маршрути адмінки: `src/app/(keystatic)/keystatic/` і `src/app/(keystatic)/api/keystatic/`.
 

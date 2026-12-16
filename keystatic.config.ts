@@ -13,7 +13,7 @@ export default config({
   collections: {
     work: collection({
       label: "Work",
-      path: "src/content/work/*",
+      path: "src/content/work/*/",
       // Назва файлу й теки з картинками береться з поля slug, яке заповнює сама власниця.
       slugField: "slug",
       format: { contentField: "content" },
