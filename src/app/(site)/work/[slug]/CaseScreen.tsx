@@ -19,6 +19,8 @@ export type CaseData = {
   coverAlt: string;
   /** Розміри файлу обкладинки: з них беруться пропорції, щоб нічого не обрізати. */
   coverSize: { width: number; height: number } | null;
+  /** Картинка для соцмереж (JPG або PNG); якщо її немає, у метаданих іде обкладинка. */
+  shareImage: string | null;
 };
 
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";

@@ -3,7 +3,11 @@ import { fontVariables } from "../fonts";
 import "../globals.css";
 import { SiteShell } from "../SiteShell";
 
+// Адреса сайту: від неї Next робить абсолютні URL для og:image та інших відносних адрес у metadata.
+const siteUrl = "https://portfolio-demo-ten-indol.vercel.app";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Victoria Mudrytska — UX/UI Designer",
   description: "I design mobile apps and websites where the path is easy to follow.",
 };

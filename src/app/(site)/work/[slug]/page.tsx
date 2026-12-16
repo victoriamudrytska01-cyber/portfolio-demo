@@ -1,4 +1,5 @@
 import { createReader } from "@keystatic/core/reader";
+import type { Metadata } from "next";
 import { cacheLife } from "next/cache";
 import { notFound } from "next/navigation";
 import keystaticConfig from "../../../../../keystatic.config";
@@ -6,6 +7,8 @@ import { CaseBody } from "./CaseBody";
 import { CaseScreen, type CaseData } from "./CaseScreen";
 import { getCases } from "../getCases";
 import { publicImageSize } from "./imageSize";
+
+const siteName = "Victoria Mudrytska";
 
 /** Кейс за slug. Немає такого або чернетка (draft = true): null. */
 async function getCase(slug: string): Promise<CaseData | null> {
@@ -23,6 +26,7 @@ async function getCase(slug: string): Promise<CaseData | null> {
     cover: entry.cover,
     coverAlt: entry.coverAlt,
     coverSize: publicImageSize(entry.cover),
+    shareImage: entry.shareImage,
   };
 }
 
@@ -31,6 +35,37 @@ export async function generateStaticParams() {
   const reader = createReader(process.cwd(), keystaticConfig);
   const all = await reader.collections.work.all();
   return all.filter(({ entry }) => !entry.draft).map(({ slug }) => ({ slug }));
+}
+
+/**
+ * Метадані кейсу: title «<name> — Victoria Mudrytska», description з shortDescription, Open Graph і
+ * Twitter (summary_large_image) із shareImage (абсолютний URL від metadataBase в layout).
+ * Для чернетки або неіснуючого кейсу метаданих немає: сторінка віддає notFound.
+ */
+export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const data = await getCase(slug);
+  if (!data) return {};
+  const title = `${data.name} — ${siteName}`;
+  const imagePath = data.shareImage ?? data.cover;
+  const size = publicImageSize(imagePath);
+  const image = { url: imagePath, alt: data.coverAlt, ...size };
+  return {
+    title,
+    description: data.shortDescription,
+    openGraph: {
+      type: "article",
+      title: data.name,
+      description: data.shortDescription,
+      images: [image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: data.name,
+      description: data.shortDescription,
+      images: [{ url: imagePath, alt: data.coverAlt }],
+    },
+  };
 }
 
 export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
