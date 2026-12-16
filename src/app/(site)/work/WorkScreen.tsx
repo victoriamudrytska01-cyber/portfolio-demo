@@ -45,9 +45,9 @@ export function WorkScreen({ cases }: { cases: WorkCase[] }) {
     <main ref={ref} className="overflow-x-clip">
       <section className="px-4 pt-stack pb-8 md:px-gutter md:pb-stack">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-20 lg:gap-x-8">
-          {/* Ліва колонка: один компактний блок з однаковими відступами (24), від lg по центру орбіти
-              по вертикалі й трохи нижче центру (lg:pt-stack). */}
-          <div className="flex flex-col gap-6 lg:col-span-9 lg:self-center lg:pt-stack">
+          {/* Ліва колонка: один компактний блок з однаковими відступами (24), від lg вирівняний по верху
+              (верх заголовка на рівні верху орбіти), без розтягування й притискання донизу. */}
+          <div className="flex flex-col gap-6 lg:col-span-9 lg:self-start">
             <h1 className="font-serif text-heading font-normal text-ink">
               <span className="block">{t.title}</span>
               <span className="block italic">{t.italic}</span>
