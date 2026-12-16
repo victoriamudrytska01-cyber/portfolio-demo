@@ -106,6 +106,8 @@
   --container-ribbon: 48.9vw;
   /* Найбільша ширина підзаголовка першого екрана (max-w-lead): 471 px на 1710 px, 531 px на 1920 px, як на старому сайті */
   --container-lead: clamp(17.5rem, 27.6vw, 33rem);
+  /* Читабельна колонка тексту кейсу (max-w-prose): 720 px */
+  --container-prose: 45rem;
 
   /* Пропорції картинок */
   --aspect-cover: 3 / 2;

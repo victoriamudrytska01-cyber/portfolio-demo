@@ -18,3 +18,9 @@ export const workPage = {
     empty: "Нові кейси зʼявляться незабаром.",
   },
 } satisfies Record<Language, Record<string, string>>;
+
+// Тексти сторінки окремого кейсу (/work/[slug]).
+export const workCase = {
+  EN: { back: "Back to work", tagsLabel: "Tags" },
+  UA: { back: "Назад до робіт", tagsLabel: "Теги" },
+} satisfies Record<Language, Record<string, string>>;
