@@ -43,16 +43,22 @@ export function WorkScreen({ cases }: { cases: WorkCase[] }) {
 
   return (
     <main ref={ref} className="overflow-x-clip">
-      <section className="px-4 pt-section pb-8 md:px-gutter md:pb-stack">
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-20 lg:gap-x-8">
-          <div className="lg:col-span-9">
-            <h1 className="font-serif text-heading font-normal text-ink">
-              <span className="block">{t.title}</span>
-              <span className="block italic">{t.italic}</span>
-            </h1>
-            <p className="mt-8 text-balance font-sans text-body text-ink md:mt-stack md:text-lead">{t.lead}</p>
-            <p className="mt-4 text-pretty font-sans text-body text-ink-muted">{t.text}</p>
-            <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-line pt-6 md:mt-stack">
+      <section className="px-4 pt-stack pb-8 md:px-gutter md:pb-stack">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-20 lg:gap-x-8">
+          {/* Ліва колонка притиснута до верху hero; від lg показники стоять унизу, на рівні низу орбіти.
+              Відступи: 24 між заголовком і абзацами, 16 між абзацами, 24 до лінії. */}
+          <div className="flex flex-col gap-6 lg:col-span-9 lg:justify-between lg:pb-8">
+            <div className="flex flex-col gap-6">
+              <h1 className="font-serif text-heading font-normal text-ink">
+                <span className="block">{t.title}</span>
+                <span className="block italic">{t.italic}</span>
+              </h1>
+              <div className="flex flex-col gap-4">
+                <p className="text-balance font-sans text-body text-ink md:text-lead">{t.lead}</p>
+                <p className="text-pretty font-sans text-body text-ink-muted">{t.text}</p>
+              </div>
+            </div>
+            <dl className="grid grid-cols-3 gap-4 border-t border-line pt-6">
               <div className="flex flex-col gap-2">
                 <dt className={caps}>{t.casesLabel}</dt>
                 <dd className="font-sans text-body text-ink">{cases.length}</dd>
