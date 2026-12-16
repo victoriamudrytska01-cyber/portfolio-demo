@@ -7,8 +7,7 @@ export const home = {
   EN: {
     htmlLang: "en",
     role: "UX/UI Designer",
-    work: "My work",
-    workPage: "Work",
+    work: "Work",
     contacts: "Contacts",
     about: "About me",
     touch: "Get in touch",
@@ -96,7 +95,6 @@ export const home = {
       navLabel: "Footer",
       links: [
         { label: "About", href: "/about" },
-        { label: "My work", href: "/#work" },
         { label: "Work", href: "/work" },
         { label: "Contact", href: "/#contacts" },
       ],
@@ -108,8 +106,7 @@ export const home = {
   UA: {
     htmlLang: "uk",
     role: "UX/UI дизайнерка",
-    work: "Мої роботи",
-    workPage: "Роботи",
+    work: "Роботи",
     contacts: "Контакти",
     about: "Про мене",
     touch: "Зв'язатися",
@@ -196,7 +193,6 @@ export const home = {
       navLabel: "Підвал сайту",
       links: [
         { label: "Про мене", href: "/about" },
-        { label: "Мої роботи", href: "/#work" },
         { label: "Роботи", href: "/work" },
         { label: "Контакти", href: "/#contacts" },
       ],

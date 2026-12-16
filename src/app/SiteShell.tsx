@@ -19,7 +19,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
   const t = home[language];
   const router = useRouter();
   // Поточна сторінка (адреса може мати слеш у кінці через trailingSlash): «About me» активний на
-  // /about, кнопка «Get in touch» на /contact; «My work» веде до секції головної й не підсвічується.
+  // /about, кнопка «Get in touch» на /contact.
   const path = usePathname().replace(/\/+$/, "") || "/";
   const activeHref =
     path === "/about" ? "/about" : path === "/work" || path.startsWith("/work/") ? "/work" : undefined;
@@ -46,8 +46,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         openLabel={t.menuOpen}
         closeLabel={t.menuClose}
         items={[
-          { label: t.work, href: "/#work" },
-          { label: t.workPage, href: "/work" },
+          { label: t.work, href: "/work" },
           { label: t.about, href: "/about" },
         ]}
         activeHref={activeHref}
