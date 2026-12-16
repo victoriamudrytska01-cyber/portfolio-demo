@@ -48,6 +48,20 @@ export const orbitShortNames: Record<string, Record<Language, string>> = {
 
 // Тексти сторінки окремого кейсу (/work/[slug]).
 export const workCase = {
-  EN: { back: "Back to work", tagsLabel: "Tags", otherWork: "Other work" },
-  UA: { back: "Назад до робіт", tagsLabel: "Теги", otherWork: "Інші роботи" },
+  EN: {
+    caseStudy: "Case study",
+    allWork: "All work",
+    roleLabel: "Role",
+    yearLabel: "Year",
+    topicsLabel: "Topics",
+    otherWork: "Other work",
+  },
+  UA: {
+    caseStudy: "Кейс",
+    allWork: "Усі роботи",
+    roleLabel: "Роль",
+    yearLabel: "Рік",
+    topicsLabel: "Теми",
+    otherWork: "Інші роботи",
+  },
 } satisfies Record<Language, Record<string, string>>;

@@ -19,6 +19,7 @@ async function getCase(slug: string): Promise<CaseData | null> {
   if (!entry || entry.draft || !entry.cover) return null;
   return {
     name: entry.name,
+    subtitle: entry.subtitle,
     role: entry.role,
     year: entry.year,
     tags: [...entry.tags],
@@ -27,6 +28,7 @@ async function getCase(slug: string): Promise<CaseData | null> {
     coverAlt: entry.coverAlt,
     coverSize: publicImageSize(entry.cover),
     shareImage: entry.shareImage,
+    shareSize: publicImageSize(entry.shareImage ?? entry.cover),
   };
 }
 
@@ -48,8 +50,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   if (!data) return {};
   const title = `${data.name} — ${siteName}`;
   const imagePath = data.shareImage ?? data.cover;
-  const size = publicImageSize(imagePath);
-  const image = { url: imagePath, alt: data.coverAlt, ...size };
+  const image = { url: imagePath, alt: data.coverAlt, ...data.shareSize };
   return {
     title,
     description: data.shortDescription,
@@ -73,9 +74,11 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
   const data = await getCase(slug);
   if (!data) notFound();
   // Інші опубліковані кейси (без поточного), за зростанням order.
-  const others = (await getCases()).filter((c) => c.slug !== slug);
+  const all = await getCases();
+  const others = all.filter((c) => c.slug !== slug);
+  const index = all.findIndex((c) => c.slug === slug) + 1;
   return (
-    <CaseScreen data={data} others={others}>
+    <CaseScreen data={data} index={index} others={others}>
       <CaseBody slug={slug} />
     </CaseScreen>
   );

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { OrbitRings } from "./OrbitRings";
 import type { WorkCase } from "./WorkScreen";
 import "./WorkPage.css";
 
@@ -16,15 +17,6 @@ type WorkOrbitProps = {
 };
 
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
-
-// Кола з рівними відстанями: тонке суцільне, пунктирне, товстіше суцільне, зовнішнє пунктирне.
-// Пунктирні (2 і 4) повільно обертаються.
-const rings = [
-  "border border-line",
-  "border border-dashed border-line",
-  "border-2 border-line",
-  "border border-dashed border-line",
-];
 
 // Декоративні точки без підписів: [коло, початковий кут].
 const decor: [number, number][] = [
@@ -93,14 +85,7 @@ export function WorkOrbit({ cases, shortNames, label, openCase, clickHint }: Wor
   return (
     <figure ref={ref} className="wo mx-auto w-full max-w-orbit px-6 md:px-8 lg:w-21/20 lg:translate-x-1/40 lg:px-0">
       <div role="group" aria-label={label} className="relative aspect-square w-full">
-        <span aria-hidden="true" className="wo-glow" />
-        {rings.map((style, i) => (
-          <span
-            key={i}
-            aria-hidden="true"
-            className={`wo-ring wo-ring--${i + 1} rounded-full ${style}`}
-          />
-        ))}
+        <OrbitRings />
         {pulse > 0 ? (
           <span
             key={pulse}

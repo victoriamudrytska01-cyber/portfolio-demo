@@ -78,6 +78,44 @@
   --text-case-number--line-height: 1;
   --text-case-number--letter-spacing: 0;
   --text-case-number--font-weight: 400;
+  /* Сторінка кейсу /work/[slug]: назва (text-case-name) до 52 px, заголовок розділу (text-case-section) до 28 px, текст і опис (text-case-text) 17 px з інтервалом 1.7, значення Role / Year / Topics (text-case-value) 17,6 px, дрібні мітки (text-case-label) 11,2 px (великі літери з розрідженим трекінгом ставимо класами) */
+  --text-case-name: clamp(2.5rem, 5.55vw, 5rem);
+  --text-case-name--line-height: 1.05;
+  --text-case-name--letter-spacing: 0;
+  --text-case-name--font-weight: 400;
+  --text-case-section: clamp(1.5rem, 1.95vw, 1.75rem);
+  --text-case-section--line-height: 1.25;
+  --text-case-section--letter-spacing: 0;
+  --text-case-section--font-weight: 400;
+  --text-case-text: 1.0625rem;
+  --text-case-text--line-height: 1.7;
+  --text-case-text--letter-spacing: 0;
+  --text-case-text--font-weight: 400;
+  --text-case-value: 1.1rem;
+  --text-case-value--line-height: 1.3;
+  --text-case-value--letter-spacing: 0;
+  --text-case-value--font-weight: 400;
+  --text-case-label: 0.7rem;
+  --text-case-label--line-height: 1.5;
+  --text-case-label--letter-spacing: 0;
+  --text-case-label--font-weight: 400;
+  /* Перший екран сторінки кейсу від lg: опис (text-case-lead) 21,6 px, значення Role / Year / Topics (text-case-fact) 24 px; блоки тексту: текст (text-case-body) 20 px з інтервалом 1.7, великий контурний номер (text-case-bignum) 72–128 px */
+  --text-case-lead: 1.35rem;
+  --text-case-lead--line-height: 1.6;
+  --text-case-lead--letter-spacing: 0;
+  --text-case-lead--font-weight: 400;
+  --text-case-fact: 1.5rem;
+  --text-case-fact--line-height: 1.25;
+  --text-case-fact--letter-spacing: 0;
+  --text-case-fact--font-weight: 400;
+  --text-case-body: 1.25rem;
+  --text-case-body--line-height: 1.7;
+  --text-case-body--letter-spacing: 0;
+  --text-case-body--font-weight: 400;
+  --text-case-bignum: clamp(4.5rem, 8.9vw, 8rem);
+  --text-case-bignum--line-height: 1;
+  --text-case-bignum--letter-spacing: 0;
+  --text-case-bignum--font-weight: 400;
 
   /* Пункти меню й перемикач мови в шапці на широкому екрані (text-nav): 16 px */
   --text-nav: 1rem;
@@ -129,6 +167,13 @@
   --spacing-button-md-h: clamp(2.5rem, 3.02vw, 4rem);
   /* Мінімальна зона кліку точки на орбіті /work (size-hit): 44 px */
   --spacing-hit: 2.75rem;
+  /* Відступ між секціями сторінки кейсу (py-block): 64 px */
+  --spacing-block: 4rem;
+  /* Висота вікна мінус шапка від lg (lg:min-h-fold): перший блок сторінки кейсу й блоки тексту на весь екран */
+  /* Висока картинка в колонці блока не вища за 80% висоти вікна (max-h-tall), у сітці під блоком за 60% (max-h-tall-grid) */
+  --spacing-tall: 80svh;
+  --spacing-tall-grid: 60svh;
+  --spacing-fold: calc(100svh - var(--header-size));
   /* Ширина підпису точки на орбіті /work (w-orbit-label): 112 px, довга назва переноситься */
   --spacing-orbit-label: 7rem;
   /* Точка на орбіті /work (size-dot) і вибрана точка (size-dot-lg): 14 і 18 px */
@@ -147,6 +192,19 @@
   --container-orbit: 51rem;
   /* Колонка тексту hero на /work (max-w-hero-text): 640 px */
   --container-hero-text: 40rem;
+  /* Ширина вмісту сторінки кейсу (max-w-case): 72rem, обкладинка в першому екрані й текст блока (max-w-cover): 32rem */
+  --container-case: 72rem;
+  --container-cover: 32rem;
+  /* Найбільша ширина картинки в блоці тексту кейсу (max-w-figure): 28rem */
+  --container-figure: 28rem;
+  /* Сторінка кейсу: обкладинка першого екрана (max-w-cover-lg) 46rem, колонка картинок блока (max-w-column) 44rem, текст блока (max-w-copy) 34rem */
+  --container-cover-lg: 46rem;
+  --container-column: 44rem;
+  --container-copy: 34rem;
+  /* Найбільша ширина вертикальної картинки в тексті кейсу (max-w-tall): 352 px */
+  --container-tall: 22rem;
+  /* М'яка тінь обкладинки на сторінці кейсу (shadow-case): тепле світіння кольору glow */
+  --shadow-case: 0 0 4rem 0 color-mix(in srgb, var(--color-glow) 22%, transparent);
 
   /* Пропорції картинок */
   --aspect-cover: 3 / 2;

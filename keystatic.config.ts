@@ -26,6 +26,10 @@ export default config({
           description: 'The title shown on the site, for example "RentFlow"',
           validation: { isRequired: true },
         }),
+        subtitle: fields.text({
+          label: "Second line of the title",
+          description: "Short phrase in italics under the project name, e.g. Website redesign",
+        }),
         slug: fields.text({
           label: "URL slug",
           description:
