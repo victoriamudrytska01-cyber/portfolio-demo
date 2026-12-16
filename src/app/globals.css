@@ -69,6 +69,15 @@
   --text-hero-caption--line-height: 1.5;
   --text-hero-caption--letter-spacing: 0;
   --text-hero-caption--font-weight: 400;
+  /* Список кейсів на /work від lg: назва кейсу (lg:text-case-title) 64 px на 1440 px, великий контурний номер (lg:text-case-number) 96 px на 1440 px */
+  --text-case-title: clamp(3rem, 4.45vw, 4rem);
+  --text-case-title--line-height: 1.15;
+  --text-case-title--letter-spacing: 0;
+  --text-case-title--font-weight: 400;
+  --text-case-number: clamp(4.5rem, 6.67vw, 6rem);
+  --text-case-number--line-height: 1;
+  --text-case-number--letter-spacing: 0;
+  --text-case-number--font-weight: 400;
 
   /* Пункти меню й перемикач мови в шапці на широкому екрані (text-nav): 16 px */
   --text-nav: 1rem;

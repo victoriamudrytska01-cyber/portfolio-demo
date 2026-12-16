@@ -46,8 +46,8 @@ export function WorkScreen({ cases }: { cases: WorkCase[] }) {
       <section className="px-4 pt-stack pb-8 md:px-gutter md:pb-stack">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-20 lg:gap-x-8">
           {/* Ліва колонка: один компактний блок з однаковими відступами (32), 40rem, від lg вирівняний по
-              верху й опущений на 11% висоти hero (lg:top-11/100), без розтягування й притискання донизу. */}
-          <div className="flex max-w-hero-text flex-col gap-8 lg:relative lg:top-11/100 lg:col-span-11 lg:col-start-1 lg:row-start-1 lg:gap-stack lg:self-start">
+              верху й опущений на ≈9,8% висоти hero (lg:top-59/600), без розтягування й притискання донизу. */}
+          <div className="flex max-w-hero-text flex-col gap-8 lg:relative lg:top-59/600 lg:col-span-11 lg:col-start-1 lg:row-start-1 lg:gap-stack lg:self-start">
             <h1 className="font-serif text-heading font-normal text-ink lg:text-hero">
               <span className="block">{t.title}</span>
               <span className="block italic">{t.italic}</span>
@@ -87,20 +87,20 @@ export function WorkScreen({ cases }: { cases: WorkCase[] }) {
       </section>
 
       {cases.length > 0 ? (
-        <ol className="mx-auto max-w-content px-4 pb-section md:px-gutter">
+        <ol className="px-4 pb-section md:px-gutter">
           {cases.map((c, i) => {
             const flip = i % 2 === 1;
             return (
               <li
                 key={c.slug}
-                className="grid grid-cols-1 items-center gap-8 border-t border-line py-8 md:py-stack lg:grid-cols-12 lg:gap-x-8 lg:py-section"
+                className="grid grid-cols-1 items-start gap-8 border-t border-line py-8 md:py-stack xl:grid-cols-50 xl:gap-x-0 lg:py-section"
               >
                 <Link
                   href={`/work/${c.slug}/`}
                   aria-label={c.name}
                   data-reveal={flip ? "right" : "left"}
                   className={`wk-photo block overflow-hidden border border-line ${focusRing} ${
-                    flip ? "lg:col-span-7 lg:col-start-6 lg:row-start-1" : "lg:col-span-7 lg:col-start-1 lg:row-start-1"
+                    flip ? "xl:col-span-29 xl:col-start-22 xl:row-start-1" : "xl:col-span-29 xl:col-start-1 xl:row-start-1"
                   }`}
                 >
                   <Image
@@ -108,22 +108,22 @@ export function WorkScreen({ cases }: { cases: WorkCase[] }) {
                     alt={c.coverAlt}
                     width={c.coverSize?.width ?? 1600}
                     height={c.coverSize?.height ?? 1251}
-                    sizes="(min-width: 1280px) 750px, (min-width: 1024px) 58vw, 100vw"
+                    sizes="(min-width: 1024px) 58vw, 100vw"
                     className="h-auto w-full"
                   />
                 </Link>
 
                 <div
                   data-reveal={flip ? "left" : "right"}
-                  className={`flex flex-col items-start gap-4 ${
-                    flip ? "lg:col-span-5 lg:col-start-1 lg:row-start-1" : "lg:col-span-5 lg:col-start-8 lg:row-start-1"
+                  className={`flex flex-col items-start gap-6 ${
+                    flip ? "xl:col-span-18 xl:col-start-1 xl:row-start-1" : "xl:col-span-18 xl:col-start-33 xl:row-start-1"
                   }`}
                 >
-                  <span aria-hidden="true" className="wk-outline font-serif text-display font-normal italic">
+                  <span aria-hidden="true" className="wk-outline font-serif text-display font-normal italic xl:text-case-number">
                     {pad(i + 1)}
                   </span>
-                  <h2 className="break-words font-serif text-heading font-normal text-ink">{c.name}</h2>
-                  <p className="font-sans text-body text-ink-muted md:text-lead">{c.shortDescription}</p>
+                  <h2 className="break-words font-serif text-heading font-normal text-ink xl:text-case-title">{c.name}</h2>
+                  <p className="font-sans text-body text-ink-muted md:text-lead xl:text-hero-body">{c.shortDescription}</p>
                   {c.tags.length > 0 ? (
                     <ul className="flex flex-wrap gap-2">
                       {c.tags.map((tag) => (
@@ -136,14 +136,14 @@ export function WorkScreen({ cases }: { cases: WorkCase[] }) {
                       ))}
                     </ul>
                   ) : null}
-                  <dl className="grid w-full grid-cols-2 gap-4 border-t border-line pt-4">
+                  <dl className="grid w-full grid-cols-2 gap-6 border-t border-line pt-6">
                     <div className="flex flex-col gap-2">
                       <dt className={caps}>{t.roleLabel}</dt>
-                      <dd className="font-sans text-body text-ink lg:text-hero-body">{c.role}</dd>
+                      <dd className="font-sans text-body text-ink">{c.role}</dd>
                     </div>
                     <div className="flex flex-col gap-2">
                       <dt className={caps}>{t.yearLabel}</dt>
-                      <dd className="font-sans text-body text-ink lg:text-hero-body">{c.year ?? "—"}</dd>
+                      <dd className="font-sans text-body text-ink">{c.year ?? "—"}</dd>
                     </div>
                   </dl>
                   <Link
@@ -158,7 +158,7 @@ export function WorkScreen({ cases }: { cases: WorkCase[] }) {
           })}
         </ol>
       ) : (
-        <p className="mx-auto max-w-content border-t border-line px-4 py-8 font-sans text-body text-ink-muted md:px-gutter md:py-stack">
+        <p className="border-t border-line px-4 py-8 font-sans text-body text-ink-muted md:px-gutter md:py-stack">
           {t.empty}
         </p>
       )}

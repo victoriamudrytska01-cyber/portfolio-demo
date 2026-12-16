@@ -43,7 +43,7 @@ export const workPage = {
 
 // Короткі підписи точок на орбіті: slug кейсу → підпис. Для кейсів, яких тут немає, підпис це їхня назва.
 export const orbitShortNames: Record<string, Record<Language, string>> = {
-  "romolini-redesign": { EN: "Redesign", UA: "Редизайн" },
+  "romolini-redesign": { EN: "Romolini", UA: "Romolini" },
 };
 
 // Тексти сторінки окремого кейсу (/work/[slug]).

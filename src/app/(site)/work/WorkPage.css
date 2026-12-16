@@ -135,7 +135,7 @@
   -webkit-text-stroke: 1px var(--color-ink-muted);
 }
 
-/* Поява при прокрутці: один раз, знизу вгору; від lg фото й текст в'їжджають із країв. */
+/* Поява при прокрутці: один раз, знизу вгору; від xl (1280 px, два стовпці списку) фото й текст в'їжджають із країв. */
 .wk--motion [data-reveal] {
   opacity: 0;
   transform: translateY(var(--spacing-8));
@@ -144,7 +144,7 @@
     transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 80rem) {
   .wk--motion [data-reveal="left"] { transform: translateX(calc(var(--spacing-8) * -3)); }
   .wk--motion [data-reveal="right"] { transform: translateX(calc(var(--spacing-8) * 3)); }
 }
