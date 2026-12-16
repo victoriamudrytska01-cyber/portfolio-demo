@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import { useReveal } from "@/components/sections/useReveal";
 import { useLanguage } from "@/content/useLanguage";
-import { workPage } from "@/content/work";
+import { orbitShortNames, workPage } from "@/content/work";
 import { WorkOrbit } from "./WorkOrbit";
 import "./WorkPage.css";
 
@@ -28,7 +28,7 @@ const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-
 const caps = "font-sans text-caption uppercase tracking-widest text-ink-muted";
 
 /**
- * Сторінка «Роботи»: hero (від lg у дві колонки: підпис «02 / Work», заголовок, абзаци й три
+ * Сторінка «Роботи»: hero (від lg у дві колонки: заголовок, абзаци й три
  * показники; праворуч орбіта `WorkOrbit`) і нижче список кейсів зигзагом (фото й текст по черзі
  * ліворуч і праворуч, від 1024 px; нижче одна колонка). Поява рядків при прокрутці через
  * `useReveal` (один раз; фото й текст в'їжджають із протилежних країв від lg, нижче знизу вгору;
@@ -45,13 +45,8 @@ export function WorkScreen({ cases }: { cases: WorkCase[] }) {
     <main ref={ref} className="overflow-x-clip">
       <section className="mx-auto max-w-content px-4 pt-section pb-8 md:px-gutter md:pb-stack">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-x-8">
-          <div className="lg:col-span-6">
-            <p className={caps}>
-              <span className="font-bold text-ink">02</span>
-              <span className="px-2">/</span>
-              {t.label}
-            </p>
-            <h1 className="mt-8 font-serif text-heading font-normal text-ink md:mt-stack">
+          <div className="lg:col-span-5">
+            <h1 className="font-serif text-heading font-normal text-ink">
               <span className="block">{t.title}</span>
               <span className="block italic">{t.italic}</span>
             </h1>
@@ -74,9 +69,12 @@ export function WorkScreen({ cases }: { cases: WorkCase[] }) {
           </div>
 
           {cases.length > 0 ? (
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-7 lg:-mr-gutter">
               <WorkOrbit
                 cases={cases}
+                shortNames={Object.fromEntries(
+                  cases.map((c) => [c.slug, orbitShortNames[c.slug]?.[language] ?? c.name]),
+                )}
                 label={t.orbitLabel}
                 openCase={t.openCase}
                 clickHint={t.clickHint}

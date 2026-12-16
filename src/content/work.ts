@@ -4,7 +4,6 @@ import type { Language } from "./home";
 
 export const workPage = {
   EN: {
-    label: "Work",
     title: "Three projects.",
     italic: "One clear approach.",
     lead: "Travel planning, property management and real estate.",
@@ -23,7 +22,6 @@ export const workPage = {
     empty: "New case studies are coming soon.",
   },
   UA: {
-    label: "Роботи",
     title: "Три проєкти.",
     italic: "Один чіткий підхід.",
     lead: "Планування подорожей, керування нерухомістю та real estate.",
@@ -42,6 +40,11 @@ export const workPage = {
     empty: "Нові кейси зʼявляться незабаром.",
   },
 } satisfies Record<Language, Record<string, string>>;
+
+// Короткі підписи точок на орбіті: slug кейсу → підпис. Для кейсів, яких тут немає, підпис це їхня назва.
+export const orbitShortNames: Record<string, Record<Language, string>> = {
+  "romolini-redesign": { EN: "Redesign", UA: "Редизайн" },
+};
 
 // Тексти сторінки окремого кейсу (/work/[slug]).
 export const workCase = {

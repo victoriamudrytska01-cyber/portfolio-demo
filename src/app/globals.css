@@ -102,8 +102,11 @@
   --spacing-button-md-h: clamp(2.5rem, 3.02vw, 4rem);
   /* Мінімальна зона кліку точки на орбіті /work (size-hit): 44 px */
   --spacing-hit: 2.75rem;
-  /* Ширина підпису точки на орбіті /work (w-orbit-label): 96 px, довга назва переноситься */
-  --spacing-orbit-label: 6rem;
+  /* Ширина підпису точки на орбіті /work (w-orbit-label): 112 px, довга назва переноситься */
+  --spacing-orbit-label: 7rem;
+  /* Точка на орбіті /work (size-dot) і вибрана точка (size-dot-lg): 14 і 18 px */
+  --spacing-dot: 0.875rem;
+  --spacing-dot-lg: 1.125rem;
 
   /* Ширина контенту (max-w-content), стрічки VM (w-ribbon, половина ширини вікна) і підзаголовка (max-w-lead) */
   --container-*: initial;
@@ -113,8 +116,8 @@
   --container-lead: clamp(17.5rem, 27.6vw, 33rem);
   /* Читабельна колонка тексту кейсу (max-w-prose): 720 px */
   --container-prose: 45rem;
-  /* Найбільша ширина орбіти на /work (max-w-orbit): 576 px */
-  --container-orbit: 36rem;
+  /* Найбільша ширина орбіти на /work (max-w-orbit): 768 px */
+  --container-orbit: 48rem;
 
   /* Пропорції картинок */
   --aspect-cover: 3 / 2;
