@@ -21,7 +21,8 @@ export function SiteShell({ children }: { children: ReactNode }) {
   // Поточна сторінка (адреса може мати слеш у кінці через trailingSlash): «About me» активний на
   // /about, кнопка «Get in touch» на /contact; «My work» веде до секції головної й не підсвічується.
   const path = usePathname().replace(/\/+$/, "") || "/";
-  const activeHref = path === "/about" ? "/about" : undefined;
+  const activeHref =
+    path === "/about" ? "/about" : path === "/work" || path.startsWith("/work/") ? "/work" : undefined;
   const contactActive = path === "/contact";
 
   useEffect(() => {
@@ -46,6 +47,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         closeLabel={t.menuClose}
         items={[
           { label: t.work, href: "/#work" },
+          { label: t.workPage, href: "/work" },
           { label: t.about, href: "/about" },
         ]}
         activeHref={activeHref}

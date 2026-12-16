@@ -8,6 +8,7 @@ export const home = {
     htmlLang: "en",
     role: "UX/UI Designer",
     work: "My work",
+    workPage: "Work",
     contacts: "Contacts",
     about: "About me",
     touch: "Get in touch",
@@ -96,6 +97,7 @@ export const home = {
       links: [
         { label: "About", href: "/about" },
         { label: "My work", href: "/#work" },
+        { label: "Work", href: "/work" },
         { label: "Contact", href: "/#contacts" },
       ],
     },
@@ -107,6 +109,7 @@ export const home = {
     htmlLang: "uk",
     role: "UX/UI дизайнерка",
     work: "Мої роботи",
+    workPage: "Роботи",
     contacts: "Контакти",
     about: "Про мене",
     touch: "Зв'язатися",
@@ -194,6 +197,7 @@ export const home = {
       links: [
         { label: "Про мене", href: "/about" },
         { label: "Мої роботи", href: "/#work" },
+        { label: "Роботи", href: "/work" },
         { label: "Контакти", href: "/#contacts" },
       ],
     },

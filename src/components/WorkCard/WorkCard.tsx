@@ -9,8 +9,14 @@ export type WorkCardProps = Omit<ComponentProps<typeof Link>, "href" | "children
   description: string;
   /** Куди веде картка (сторінка кейсу). */
   href: string;
-  /** Обкладинка: картинка з теки `assets`, імпортована в код. */
-  image: StaticImageData;
+  /** Обкладинка: картинка з теки `assets`, імпортована в код, або шлях до картинки з `public` (кейси з Keystatic). */
+  image: StaticImageData | string;
+  /** Як обкладинка лягає в рамку: `cover` заповнює її (краї можуть обрізатися), `contain` показує цілою. */
+  imageFit?: "cover" | "contain";
+  /** Підпис над назвою: роль і рік, через крапку. */
+  meta?: string;
+  /** Теги: короткі слова під описом. */
+  tags?: string[];
   /** Опис обкладинки для скрінрідера. За замовчуванням порожній: обкладинка декоративна, назва поруч. */
   imageAlt?: string;
 };
@@ -30,6 +36,9 @@ export function WorkCard({
   href,
   image,
   imageAlt = "",
+  imageFit = "cover",
+  meta,
+  tags,
   className,
   ...props
 }: WorkCardProps) {
@@ -40,15 +49,28 @@ export function WorkCard({
           src={image}
           alt={imageAlt}
           fill
-          sizes="100vw"
-          className="object-cover transition duration-300 ease-out motion-safe:group-hover:scale-105"
+          sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+          className={`${imageFit === "contain" ? "object-contain" : "object-cover"} transition duration-300 ease-out motion-safe:group-hover:scale-105`}
         />
       </div>
       <div className="flex flex-col gap-2 p-6">
+        {meta ? <p className="text-caption text-ink-muted">{meta}</p> : null}
         <h3 className="text-lead font-medium text-ink transition group-hover:text-accent">
           {title}
         </h3>
         <p className="line-clamp-3 text-body text-ink-muted">{description}</p>
+        {tags && tags.length > 0 ? (
+          <ul className="mt-2 flex flex-wrap gap-2">
+            {tags.map((tag) => (
+              <li
+                key={tag}
+                className="rounded-control border border-line px-3 py-2 text-caption text-ink-muted"
+              >
+                {tag}
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </div>
     </Link>
   );
