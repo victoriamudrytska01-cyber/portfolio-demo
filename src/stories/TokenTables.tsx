@@ -19,6 +19,10 @@ const steps = [
   { token: "text-lead", sample: "text-lead font-sans" },
   { token: "text-heading", sample: "text-heading font-serif italic" },
   { token: "text-display", sample: "text-display font-display" },
+  { token: "text-hero", sample: "text-hero font-serif" },
+  { token: "text-hero-lead", sample: "text-hero-lead font-sans" },
+  { token: "text-hero-body", sample: "text-hero-body font-sans" },
+  { token: "text-hero-caption", sample: "text-hero-caption font-sans" },
   // Nav і small використовують кілька компонентів. Lead, heading і display плавні: розмір залежить від ширини вікна.
   { token: "text-nav", sample: "text-nav font-sans" },
   { token: "text-small", sample: "text-small font-sans" },

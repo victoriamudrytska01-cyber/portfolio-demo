@@ -17,31 +17,30 @@ type WorkOrbitProps = {
 
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
-// Кола: [клас, стиль межі]. Два пунктирні кола, два трохи товщі; кола 2, 4 і 6 повільно обертаються.
+// Кола з рівними відстанями: тонке суцільне, пунктирне, товстіше суцільне, зовнішнє пунктирне.
+// Пунктирні (2 і 4) повільно обертаються.
 const rings = [
   "border border-line",
   "border border-dashed border-line",
   "border-2 border-line",
   "border border-dashed border-line",
-  "border border-line",
-  "border-2 border-dashed border-line",
 ];
 
 // Декоративні точки без підписів: [коло, початковий кут].
 const decor: [number, number][] = [
   [1, 20],
   [2, 200],
-  [5, 60],
-  [6, 150],
-  [5, 250],
-  [6, 330],
+  [3, 60],
+  [4, 150],
+  [3, 250],
+  [4, 330],
   [2, 90],
   [1, 280],
 ];
 
 /**
- * Орбіта: шість концентричних кіл (пунктирні повільно обертаються в різні боки) з теплим
- * світінням, що «дихає» (9 с), у центрі. По точці на кожен кейс (кола 3 і 4) з підписом, що
+ * Орбіта: чотири концентричних кола (пунктирні повільно обертаються в різні боки) з теплим
+ * світінням, що «дихає» (9 с), у центрі. По точці на кожен кейс (кола 2 і 3) з підписом, що
  * завжди рівний, плюс вісім тьмяніших декоративних точок. Точка з підписом — одна кнопка
  * (`aria-pressed`, зона кліку від 44 px); вибір іншого кейсу пускає від центру тонку хвилю.
  * У центрі обкладинка вибраного кейсу цілою (`object-contain` у рамці) — вона й посилання на кейс
@@ -92,7 +91,7 @@ export function WorkOrbit({ cases, shortNames, label, openCase, clickHint }: Wor
   const current = cases[selected];
 
   return (
-    <figure ref={ref} className="wo mx-auto w-full max-w-orbit px-6 md:px-8 lg:px-0">
+    <figure ref={ref} className="wo mx-auto w-full max-w-orbit px-6 md:px-8 lg:w-21/20 lg:translate-x-1/40 lg:px-0">
       <div role="group" aria-label={label} className="relative aspect-square w-full">
         <span aria-hidden="true" className="wo-glow" />
         {rings.map((style, i) => (
@@ -124,7 +123,7 @@ export function WorkOrbit({ cases, shortNames, label, openCase, clickHint }: Wor
 
         {/* Центр: обкладинка (посилання), назва, «Open case». Не перехоплює кліки по точках. */}
         <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 text-center">
-          <div className="wo-cover relative aspect-cover w-8/25 overflow-hidden border border-line bg-surface">
+          <div className="wo-cover relative aspect-cover w-48/125 overflow-hidden lg:w-183/500 border border-line bg-surface">
             {cases.map((c, i) => (
               <Image
                 key={c.slug}
@@ -133,7 +132,7 @@ export function WorkOrbit({ cases, shortNames, label, openCase, clickHint }: Wor
                 aria-hidden={i === selected ? undefined : true}
                 fill
                 priority={i === 0}
-                sizes="(min-width: 1024px) 245px, 32vw"
+                sizes="(min-width: 1024px) 295px, 39vw"
                 className={`object-contain ${i === selected ? "opacity-100" : "opacity-0"}`}
               />
             ))}
@@ -169,8 +168,8 @@ export function WorkOrbit({ cases, shortNames, label, openCase, clickHint }: Wor
 
         {/* Точки проєктів: кола 3 і 4, свій початковий кут і швидкість. */}
         {cases.map((c, i) => {
-          const ring = 4 - (i % 2); // перший кейс на колі 4, подалі від обкладинки
-          const angle = Math.round((i * 360) / cases.length + (4 - ring) * 40);
+          const ring = 3 - (i % 2); // кола 3 і 2; перший кейс на колі 3, подалі від обкладинки
+          const angle = Math.round((i * 360) / cases.length + (3 - ring) * 40);
           const on = i === selected;
           return (
             <span

@@ -45,33 +45,33 @@ export function WorkScreen({ cases }: { cases: WorkCase[] }) {
     <main ref={ref} className="overflow-x-clip">
       <section className="px-4 pt-stack pb-8 md:px-gutter md:pb-stack">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-20 lg:gap-x-8">
-          {/* Ліва колонка: один компактний блок з однаковими відступами (24), від lg вирівняний по верху
-              (верх заголовка на рівні верху орбіти), без розтягування й притискання донизу. */}
-          <div className="flex flex-col gap-6 lg:col-span-9 lg:self-start">
-            <h1 className="font-serif text-heading font-normal text-ink">
+          {/* Ліва колонка: один компактний блок з однаковими відступами (32), 40rem, від lg вирівняний по
+              верху й опущений на 11% висоти hero (lg:top-11/100), без розтягування й притискання донизу. */}
+          <div className="flex max-w-hero-text flex-col gap-8 lg:relative lg:top-11/100 lg:col-span-11 lg:col-start-1 lg:row-start-1 lg:gap-stack lg:self-start">
+            <h1 className="font-serif text-heading font-normal text-ink lg:text-hero">
               <span className="block">{t.title}</span>
               <span className="block italic">{t.italic}</span>
             </h1>
-            <p className="text-balance font-sans text-body text-ink md:text-lead">{t.lead}</p>
-            <p className="text-pretty font-sans text-body text-ink-muted">{t.text}</p>
-            <dl className="grid grid-cols-3 gap-4 border-t border-line pt-6">
+            <p className="text-pretty font-sans text-body text-ink md:text-lead lg:text-hero-lead">{t.lead}</p>
+            <p className="text-pretty font-sans text-body text-ink-muted lg:text-hero-body">{t.text}</p>
+            <dl className="flex flex-wrap justify-between gap-x-6 gap-y-4 border-t border-line pt-8 lg:pt-stack">
               <div className="flex flex-col gap-2">
-                <dt className={caps}>{t.casesLabel}</dt>
-                <dd className="font-sans text-body text-ink">{cases.length}</dd>
+                <dt className={`${caps} lg:text-hero-caption`}>{t.casesLabel}</dt>
+                <dd className="font-sans text-body text-ink lg:text-hero-body">{cases.length}</dd>
               </div>
               <div className="flex flex-col gap-2">
-                <dt className={caps}>{t.focusLabel}</dt>
-                <dd className="font-sans text-body text-ink">{t.focusValue}</dd>
+                <dt className={`${caps} lg:text-hero-caption`}>{t.focusLabel}</dt>
+                <dd className="whitespace-nowrap font-sans text-body text-ink lg:text-hero-body">{t.focusValue}</dd>
               </div>
               <div className="flex flex-col gap-2">
-                <dt className={caps}>{t.toolLabel}</dt>
-                <dd className="font-sans text-body text-ink">{t.toolValue}</dd>
+                <dt className={`${caps} lg:text-hero-caption`}>{t.toolLabel}</dt>
+                <dd className="font-sans text-body text-ink lg:text-hero-body">{t.toolValue}</dd>
               </div>
             </dl>
           </div>
 
           {cases.length > 0 ? (
-            <div className="lg:col-span-11 lg:-mr-gutter">
+            <div className="lg:col-span-11 lg:col-start-10 lg:row-start-1 lg:-mr-gutter lg:-translate-x-gutter">
               <WorkOrbit
                 cases={cases}
                 shortNames={Object.fromEntries(
@@ -139,11 +139,11 @@ export function WorkScreen({ cases }: { cases: WorkCase[] }) {
                   <dl className="grid w-full grid-cols-2 gap-4 border-t border-line pt-4">
                     <div className="flex flex-col gap-2">
                       <dt className={caps}>{t.roleLabel}</dt>
-                      <dd className="font-sans text-body text-ink">{c.role}</dd>
+                      <dd className="font-sans text-body text-ink lg:text-hero-body">{c.role}</dd>
                     </div>
                     <div className="flex flex-col gap-2">
                       <dt className={caps}>{t.yearLabel}</dt>
-                      <dd className="font-sans text-body text-ink">{c.year ?? "—"}</dd>
+                      <dd className="font-sans text-body text-ink lg:text-hero-body">{c.year ?? "—"}</dd>
                     </div>
                   </dl>
                   <Link

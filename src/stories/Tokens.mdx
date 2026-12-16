@@ -65,7 +65,7 @@ export const fv = fontVariables;
 
 ## Розміри тексту
 
-Усього сім розмірів. Text-lead, text-heading і text-display плавні: їхній розмір залежить від ширини вікна (на телефоні мінімум), а в таблиці показано значення для поточного вікна. Text-nav (пункти меню й перемикач мови) і text-small (кнопки й статус) використовують по кілька компонентів. Кожен крок шкали: розмір, висота рядка, трекінг і жирність задані парами в @theme. Значення в таблиці прочитано з браузера.
+Усього сім основних розмірів і чотири для hero на /work від lg (text-hero — заголовок, text-hero-lead — перший абзац, text-hero-body — другий абзац і значення показників, text-hero-caption — підписи показників). Text-lead, text-heading і text-display плавні: їхній розмір залежить від ширини вікна (на телефоні мінімум), а в таблиці показано значення для поточного вікна. Text-nav (пункти меню й перемикач мови) і text-small (кнопки й статус) використовують по кілька компонентів. Кожен крок шкали: розмір, висота рядка, трекінг і жирність задані парами в @theme. Значення в таблиці прочитано з браузера.
 
 <TypeScaleTable />
 
@@ -153,12 +153,16 @@ export const fv = fontVariables;
     <div className="font-sans text-caption">dot і dot-lg: точка на орбіті /work (size-dot) і вибрана точка (size-dot-lg), 14 і 18 px</div>
   </div>
   <div className="flex flex-col gap-2">
+    <div className="bg-surface border border-line h-6 w-full max-w-hero-text" />
+    <div className="font-sans text-caption">hero-text: колонка тексту hero на /work (max-w-hero-text), 640 px</div>
+  </div>
+  <div className="flex flex-col gap-2">
     <div className="bg-accent h-3 w-orbit-label" />
     <div className="font-sans text-caption">orbit-label: ширина підпису точки на орбіті /work (w-orbit-label), 112 px</div>
   </div>
   <div className="flex flex-col gap-2">
     <div className="bg-surface border border-line h-6 w-full max-w-orbit" />
-    <div className="font-sans text-caption">orbit: найбільша ширина орбіти на /work (max-w-orbit), 768 px</div>
+    <div className="font-sans text-caption">orbit: найбільша ширина орбіти на /work (max-w-orbit), 816 px</div>
   </div>
 </div>
 

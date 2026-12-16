@@ -51,6 +51,24 @@
   --text-display--line-height: 1.37;
   --text-display--letter-spacing: 0;
   --text-display--font-weight: 800;
+  /* Заголовок hero на /work від lg (lg:text-hero): від 56 px, 80 px на 1440 px; «Three projects.» в одному рядку у колонці */
+  --text-hero: clamp(3.5rem, 5.55vw, 5rem);
+  --text-hero--line-height: 1.15;
+  --text-hero--letter-spacing: 0;
+  --text-hero--font-weight: 400;
+  /* Hero /work від lg: перший абзац (lg:text-hero-lead) 24 px, другий абзац і значення показників (lg:text-hero-body) 20 px, підписи показників (lg:text-hero-caption) 14 px */
+  --text-hero-lead: 1.5rem;
+  --text-hero-lead--line-height: 1.5;
+  --text-hero-lead--letter-spacing: 0;
+  --text-hero-lead--font-weight: 400;
+  --text-hero-body: 1.25rem;
+  --text-hero-body--line-height: 1.5;
+  --text-hero-body--letter-spacing: 0;
+  --text-hero-body--font-weight: 400;
+  --text-hero-caption: 0.875rem;
+  --text-hero-caption--line-height: 1.5;
+  --text-hero-caption--letter-spacing: 0;
+  --text-hero-caption--font-weight: 400;
 
   /* Пункти меню й перемикач мови в шапці на широкому екрані (text-nav): 16 px */
   --text-nav: 1rem;
@@ -116,8 +134,10 @@
   --container-lead: clamp(17.5rem, 27.6vw, 33rem);
   /* Читабельна колонка тексту кейсу (max-w-prose): 720 px */
   --container-prose: 45rem;
-  /* Найбільша ширина орбіти на /work (max-w-orbit): 768 px */
-  --container-orbit: 48rem;
+  /* Найбільша ширина орбіти на /work (max-w-orbit): 816 px */
+  --container-orbit: 51rem;
+  /* Колонка тексту hero на /work (max-w-hero-text): 640 px */
+  --container-hero-text: 40rem;
 
   /* Пропорції картинок */
   --aspect-cover: 3 / 2;
