@@ -5,16 +5,18 @@ import type { Language } from "./home";
 export const workPage = {
   EN: {
     title: "Selected work",
-    caption: "UX/UI case studies",
-    cta: "View case study",
-    switcherLabel: "Choose a case study",
+    intro: "Case studies from research and user flows to the final interface.",
+    viewCase: "View case study",
+    indexLabel: "Case index",
+    goToCase: "Go to case",
     empty: "New case studies are coming soon.",
   },
   UA: {
     title: "Вибрані роботи",
-    caption: "UX/UI-кейси",
-    cta: "Переглянути кейс",
-    switcherLabel: "Оберіть кейс",
+    intro: "Кейси від дослідження й сценаріїв користувача до готового інтерфейсу.",
+    viewCase: "Переглянути кейс",
+    indexLabel: "Покажчик кейсів",
+    goToCase: "Перейти до кейсу",
     empty: "Нові кейси зʼявляться незабаром.",
   },
 } satisfies Record<Language, Record<string, string>>;

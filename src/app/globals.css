@@ -100,11 +100,8 @@
   /* Розмір md кнопки (мінімальна ширина й висота): на екрані 1920 px завширшки це 179 на 58 px */
   --spacing-button-md: clamp(8rem, 9.32vw, 12rem);
   --spacing-button-md-h: clamp(2.5rem, 3.02vw, 4rem);
-  /* Головна панель сторінки /work (min-h-feature, lg:min-h-feature-lg): 416 px на телефоні й планшеті, від lg 70% висоти вікна */
-  --spacing-feature: 26rem;
-  --spacing-feature-lg: 70vh;
-  /* Ширина маленької обкладинки в мініатюрі кейсу на телефоні (w-thumb): 112 px */
-  --spacing-thumb: 7rem;
+  /* Секція кейсу на /work від lg (lg:min-h-case): майже на весь екран, не нижче 36rem (576 px) */
+  --spacing-case: max(36rem, 100vh);
 
   /* Ширина контенту (max-w-content), стрічки VM (w-ribbon, половина ширини вікна) і підзаголовка (max-w-lead) */
   --container-*: initial;
