@@ -21,6 +21,6 @@ export const workPage = {
 
 // Тексти сторінки окремого кейсу (/work/[slug]).
 export const workCase = {
-  EN: { back: "Back to work", tagsLabel: "Tags" },
-  UA: { back: "Назад до робіт", tagsLabel: "Теги" },
+  EN: { back: "Back to work", tagsLabel: "Tags", otherWork: "Other work" },
+  UA: { back: "Назад до робіт", tagsLabel: "Теги", otherWork: "Інші роботи" },
 } satisfies Record<Language, Record<string, string>>;

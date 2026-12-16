@@ -1,8 +1,8 @@
 "use client";
 
-import { WorkCard } from "@/components/WorkCard/WorkCard";
 import { useLanguage } from "@/content/useLanguage";
 import { workPage } from "@/content/work";
+import { WorkCaseCard } from "./WorkCaseCard";
 
 export type WorkCase = {
   slug: string;
@@ -42,16 +42,7 @@ export function WorkScreen({ cases }: { cases: WorkCase[] }) {
           >
             {cases.map((c) => (
               <li key={c.slug} className="flex">
-                <WorkCard
-                  title={c.name}
-                  description={c.shortDescription}
-                  href={`/work/${c.slug}/`}
-                  image={c.cover}
-                  imageAlt={c.coverAlt}
-                  imageFit="contain"
-                  meta={[c.role, c.year].filter(Boolean).join(" · ")}
-                  tags={c.tags}
-                />
+                <WorkCaseCard c={c} />
               </li>
             ))}
           </ul>

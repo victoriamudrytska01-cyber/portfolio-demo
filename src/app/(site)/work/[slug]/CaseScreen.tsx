@@ -5,6 +5,8 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { useLanguage } from "@/content/useLanguage";
 import { workCase } from "@/content/work";
+import { WorkCaseCard } from "../WorkCaseCard";
+import type { WorkCase } from "../WorkScreen";
 
 export type CaseData = {
   name: string;
@@ -25,9 +27,18 @@ const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-
  * Сторінка кейсу: посилання «Назад до робіт», заголовок (єдиний h1), роль і рік, теги, короткий
  * опис, обкладинка на всю ширину без обрізання, нижче текст кейсу (`children`, готовий на сервері)
  * у читабельній колонці. Мова з `useLanguage`, тексти сторінки з `src/content/work.ts`, сам кейс
- * англійською. Шапка й футер спільні (layout.tsx).
+ * англійською. Внизу «Other work»: картки інших кейсів тією самою карткою, що на /work. Шапка й футер спільні (layout.tsx).
  */
-export function CaseScreen({ data, children }: { data: CaseData; children: ReactNode }) {
+export function CaseScreen({
+  data,
+  others,
+  children,
+}: {
+  data: CaseData;
+  /** Інші опубліковані кейси; порожній список: блок «Other work» не показується. */
+  others: WorkCase[];
+  children: ReactNode;
+}) {
   const [language] = useLanguage();
   const t = workCase[language];
   const meta = [data.role, data.year].filter(Boolean).join(" · ");
@@ -77,6 +88,27 @@ export function CaseScreen({ data, children }: { data: CaseData; children: React
 
         <div className="mx-auto mt-8 max-w-prose md:mt-stack">{children}</div>
       </article>
+
+      {others.length > 0 ? (
+        <section
+          aria-labelledby="other-work"
+          className="mx-auto max-w-content px-4 pb-section md:px-gutter"
+        >
+          <h2
+            id="other-work"
+            className="border-t border-line pt-8 font-serif text-heading font-normal text-ink md:pt-stack"
+          >
+            {t.otherWork}
+          </h2>
+          <ul className="mt-8 grid grid-cols-1 gap-6 md:mt-stack md:grid-cols-2 lg:grid-cols-3">
+            {others.map((c) => (
+              <li key={c.slug} className="flex">
+                <WorkCaseCard c={c} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </main>
   );
 }

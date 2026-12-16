@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import keystaticConfig from "../../../../../keystatic.config";
 import { CaseBody } from "./CaseBody";
 import { CaseScreen, type CaseData } from "./CaseScreen";
+import { getCases } from "../getCases";
 import { publicImageSize } from "./imageSize";
 
 /** Кейс за slug. Немає такого або чернетка (draft = true): null. */
@@ -36,8 +37,10 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
   const { slug } = await params;
   const data = await getCase(slug);
   if (!data) notFound();
+  // Інші опубліковані кейси (без поточного), за зростанням order.
+  const others = (await getCases()).filter((c) => c.slug !== slug);
   return (
-    <CaseScreen data={data}>
+    <CaseScreen data={data} others={others}>
       <CaseBody slug={slug} />
     </CaseScreen>
   );
