@@ -124,7 +124,7 @@ export function WorkOrbit({ cases, shortNames, label, openCase, clickHint }: Wor
 
         {/* Центр: обкладинка (посилання), назва, «Open case». Не перехоплює кліки по точках. */}
         <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 text-center">
-          <div className="wo-cover relative aspect-cover w-1/3 overflow-hidden border border-line bg-surface">
+          <div className="wo-cover relative aspect-cover w-8/25 overflow-hidden border border-line bg-surface">
             {cases.map((c, i) => (
               <Image
                 key={c.slug}
@@ -133,7 +133,7 @@ export function WorkOrbit({ cases, shortNames, label, openCase, clickHint }: Wor
                 aria-hidden={i === selected ? undefined : true}
                 fill
                 priority={i === 0}
-                sizes="(min-width: 1024px) 255px, 33vw"
+                sizes="(min-width: 1024px) 245px, 32vw"
                 className={`object-contain ${i === selected ? "opacity-100" : "opacity-0"}`}
               />
             ))}
