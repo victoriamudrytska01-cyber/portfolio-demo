@@ -43,15 +43,15 @@ export function WorkScreen({ cases }: { cases: WorkCase[] }) {
 
   return (
     <main ref={ref} className="overflow-x-clip">
-      <section className="mx-auto max-w-content px-4 pt-section pb-8 md:px-gutter md:pb-stack">
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-x-8">
-          <div className="lg:col-span-5">
+      <section className="px-4 pt-section pb-8 md:px-gutter md:pb-stack">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-20 lg:gap-x-8">
+          <div className="lg:col-span-9">
             <h1 className="font-serif text-heading font-normal text-ink">
               <span className="block">{t.title}</span>
               <span className="block italic">{t.italic}</span>
             </h1>
-            <p className="mt-8 max-w-prose font-sans text-body text-ink md:mt-stack md:text-lead">{t.lead}</p>
-            <p className="mt-4 max-w-prose font-sans text-body text-ink-muted">{t.text}</p>
+            <p className="mt-8 text-balance font-sans text-body text-ink md:mt-stack md:text-lead">{t.lead}</p>
+            <p className="mt-4 text-pretty font-sans text-body text-ink-muted">{t.text}</p>
             <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-line pt-6 md:mt-stack">
               <div className="flex flex-col gap-2">
                 <dt className={caps}>{t.casesLabel}</dt>
@@ -69,7 +69,7 @@ export function WorkScreen({ cases }: { cases: WorkCase[] }) {
           </div>
 
           {cases.length > 0 ? (
-            <div className="lg:col-span-7 lg:-mr-gutter">
+            <div className="lg:col-span-11 lg:-mr-gutter">
               <WorkOrbit
                 cases={cases}
                 shortNames={Object.fromEntries(

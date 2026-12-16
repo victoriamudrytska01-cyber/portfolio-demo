@@ -19,13 +19,18 @@
   margin: auto;
   width: calc(var(--k) * 100%);
   aspect-ratio: 1;
+  /* Паралакс: --px і --py (від -1 до 1) задає WorkOrbit.tsx; внутрішні кола зсуваються сильніше (--depth). */
+  translate: calc(var(--px, 0) * var(--depth) * var(--spacing-2)) calc(var(--py, 0) * var(--depth) * var(--spacing-2));
+  transition: translate 0.6s ease-out;
 }
 
-/* Чотири кола: два внутрішні й зовнішнє лише прикраса, точки ходять колами 2 і 3. */
-.wo-ring--1 { --k: 0.64; }
-.wo-ring--2 { --k: 0.8; }
-.wo-ring--3 { --k: 0.9; }
-.wo-ring--4 { --k: 1; }
+/* Шість кіл: --k діаметр від ширини орбіти, --depth сила паралаксу. */
+.wo-ring--1 { --k: 0.58; --depth: 1.25; }
+.wo-ring--2 { --k: 0.68; --depth: 1; }
+.wo-ring--3 { --k: 0.78; --depth: 0.8; }
+.wo-ring--4 { --k: 0.86; --depth: 0.6; }
+.wo-ring--5 { --k: 0.93; --depth: 0.4; }
+.wo-ring--6 { --k: 1; --depth: 0.25; }
 
 /* Плече: квадрат розміром із коло, повертається навколо центру; точка стоїть на його верхній середині. */
 .wo-arm {
@@ -36,18 +41,54 @@
   aspect-ratio: 1;
   pointer-events: none;
   transform: translate(-50%, -50%) rotate(var(--a));
+  translate: calc(var(--px, 0) * var(--depth) * var(--spacing-2)) calc(var(--py, 0) * var(--depth) * var(--spacing-2));
+  transition: translate 0.6s ease-out;
 }
 
-.wo-arm--2 { --k: 0.8; --d: 150s; --dir: reverse; }
-.wo-arm--3 { --k: 0.9; --d: 200s; --dir: normal; }
+/* Плечі точок проєктів (кола 3 і 4) і декоративних точок (усі кола). */
+.wo-arm--r1 { --k: 0.58; --depth: 1.25; --d: 130s; --dir: normal; }
+.wo-arm--r2 { --k: 0.68; --depth: 1; --d: 170s; --dir: reverse; }
+.wo-arm--r3 { --k: 0.78; --depth: 0.8; --d: 150s; --dir: reverse; }
+.wo-arm--r4 { --k: 0.86; --depth: 0.6; --d: 200s; --dir: normal; }
+.wo-arm--r5 { --k: 0.93; --depth: 0.4; --d: 230s; --dir: normal; }
+.wo-arm--r6 { --k: 1; --depth: 0.25; --d: 280s; --dir: reverse; }
 
 /* Підпис і точка обертаються проти плеча, тож текст не нахиляється. */
 .wo-up {
   transform: rotate(calc(var(--a) * -1));
 }
 
+/* Обкладинка в центрі: плавна зміна кейсу, легке збільшення при наведенні (лише коли рух дозволений). */
+@media (prefers-reduced-motion: no-preference) {
+  .wo-cover img {
+    transition:
+      opacity 0.5s ease-out,
+      transform 0.6s ease-out;
+  }
+
+  .wo-cover:hover img {
+    transform: scale(1.05);
+  }
+}
+
+/* Хвиля від центру при виборі іншого кейсу: одне тонке коло розширюється й зникає. */
+.wo-wave {
+  display: none;
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 100%;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
 /* Рух лише коли дозволений; при наведенні й фокусі пауза. */
 @media (prefers-reduced-motion: no-preference) {
+  .wo-ring--2 { animation: wo-turn 240s linear infinite; }
+  .wo-ring--4 { animation: wo-turn 320s linear infinite reverse; }
+  .wo-ring--6 { animation: wo-turn 400s linear infinite; }
+  .wo-glow { animation: wo-breathe 9s ease-in-out infinite; }
+  .wo-wave { display: block; animation: wo-wave 1s ease-out forwards; }
   .wo-arm { animation: wo-spin var(--d) linear infinite var(--dir); }
   .wo-up { animation: wo-unspin var(--d) linear infinite var(--dir); }
   .wo:hover .wo-arm,
@@ -64,6 +105,21 @@
 
 @keyframes wo-unspin {
   to { transform: rotate(calc(var(--a) * -1 - 360deg)); }
+}
+
+@keyframes wo-turn {
+  to { transform: rotate(360deg); }
+}
+
+/* Світіння «дихає»: дуже повільна зміна розміру й прозорості, період 9 с. */
+@keyframes wo-breathe {
+  0%, 100% { transform: scale(0.92); opacity: 0.7; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
+@keyframes wo-wave {
+  from { transform: scale(0.3); opacity: 0.6; }
+  to { transform: scale(1); opacity: 0; }
 }
 
 /* Список кейсів зигзагом: фото у рамці збільшується при наведенні й не виходить за рамку. */
