@@ -153,3 +153,13 @@
   opacity: 1;
   transform: none;
 }
+
+/* Рядок Role / Year / Topics на сторінці кейсу від lg: фіксовані колонки 25% / 15% / 60% (однакові в усіх кейсах). */
+@media (min-width: 64rem) {
+  .case-facts {
+    display: grid;
+    grid-template-columns: 25% 15% 60%;
+    column-gap: 0;
+    align-items: start;
+  }
+}

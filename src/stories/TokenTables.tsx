@@ -32,6 +32,7 @@ const steps = [
   { token: "text-case-label", sample: "text-case-label font-sans uppercase tracking-widest" },
   { token: "text-case-lead", sample: "text-case-lead font-sans" },
   { token: "text-case-fact", sample: "text-case-fact font-serif" },
+  { token: "text-case-name-sm", sample: "text-case-name-sm font-serif" },
   { token: "text-case-body", sample: "text-case-body font-sans" },
   { token: "text-case-bignum", sample: "text-case-bignum font-serif" },
   // Nav і small використовують кілька компонентів. Lead, heading і display плавні: розмір залежить від ширини вікна.

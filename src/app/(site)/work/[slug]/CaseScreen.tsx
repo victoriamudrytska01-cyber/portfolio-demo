@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AboutCta } from "@/components/sections/AboutCta";
 import { useReveal } from "@/components/sections/useReveal";
 import { about } from "@/content/about";
@@ -62,16 +62,54 @@ export function CaseScreen({
   const ref = useRef<HTMLElement>(null);
   useReveal(ref, "wk--motion");
 
+  // Назва й subtitle понад 3 рядки: зменшуємо назву (`text-case-name-sm`), щоб верх вмістився в перший екран.
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    const h = titleRef.current;
+    if (!h || compact) return;
+    const lineHeight = parseFloat(getComputedStyle(h).lineHeight);
+    const lines = Math.round(h.getBoundingClientRect().height / lineHeight);
+    // Понад 3 рядки або будь-яка лінія назви переноситься (рядків більше, ніж ліній): зменшуємо.
+    if (lineHeight > 0 && (lines > 3 || lines > h.children.length)) setCompact(true);
+  }, [compact, data.name, data.subtitle, language]);
+  useEffect(() => {
+    const reset = () => setCompact(false);
+    window.addEventListener("resize", reset);
+    return () => window.removeEventListener("resize", reset);
+  }, []);
+
   const facts = [
     { label: t.roleLabel, value: data.role || "—" },
     { label: t.yearLabel, value: data.year ? String(data.year) : "—" },
-    { label: t.topicsLabel, value: data.tags.length > 0 ? data.tags.join(" · ") : "—" },
   ];
+
+  // Теги Topics окремими елементами: роздільник «·» показується лише між тегами в межах рядка (якщо
+  // наступний тег перейшов на новий рядок, роздільник ховається), тож крапка не стоїть на початку
+  // рядка й не висить у кінці.
+  const tagsRef = useRef<HTMLUListElement>(null);
+  useEffect(() => {
+    const list = tagsRef.current;
+    if (!list) return;
+    const update = () => {
+      const items = Array.from(list.children) as HTMLElement[];
+      items.forEach((item, i) => {
+        const sep = item.querySelector<HTMLElement>("[data-sep]");
+        const next = items[i + 1];
+        if (sep) sep.style.visibility = next && next.offsetTop > item.offsetTop ? "hidden" : "visible";
+      });
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(list);
+    document.fonts?.ready.then(update);
+    return () => observer.disconnect();
+  }, [data.tags, language]);
 
   return (
     <main ref={ref} className="overflow-x-clip">
       <article className="px-4 md:px-gutter">
-        <header className="grid grid-cols-1 gap-8 py-8 md:py-stack lg:min-h-fold lg:grid-cols-12 lg:items-stretch lg:gap-x-8">
+        <header className="grid grid-cols-1 gap-8 py-8 md:py-stack lg:min-h-fold lg:grid-cols-12 lg:items-stretch lg:gap-x-8 lg:pb-bottom">
           <div className="flex flex-col justify-between gap-8 lg:col-span-5">
             <div className="flex flex-col gap-6 lg:justify-center lg:flex-1">
               <p className={label}>
@@ -79,11 +117,14 @@ export function CaseScreen({
                 <span className="px-2">/</span>
                 {t.caseStudy}
               </p>
-              <h1 className="break-words font-serif text-case-name font-normal text-ink">
+              <h1
+                ref={titleRef}
+                className={`break-words font-serif font-normal text-ink ${compact ? "text-case-name-sm" : "text-case-name"}`}
+              >
                 <span className="block">{data.name}</span>
                 {data.subtitle ? <span className="block italic">{data.subtitle}</span> : null}
               </h1>
-              <p className="font-sans text-body text-ink lg:text-case-lead">{data.shortDescription}</p>
+              <p className="max-w-desc font-sans text-body text-ink lg:text-case-lead">{data.shortDescription}</p>
               <Link
                 href="/work/"
                 className={`inline-flex items-center gap-2 self-start font-sans text-case-label uppercase tracking-widest text-ink-muted underline decoration-1 underline-offset-4 hover:text-ink ${focusRing}`}
@@ -92,18 +133,39 @@ export function CaseScreen({
                 {t.allWork}
               </Link>
             </div>
-            <dl className="flex flex-wrap gap-x-6 gap-y-4 border-t border-line pt-6 lg:flex-nowrap">
+            <dl className="case-facts flex flex-wrap items-start gap-x-6 gap-y-4 border-t border-line pt-6 lg:-mr-8 lg:gap-x-0">
               {facts.map((f) => (
-                <div key={f.label} className="flex min-w-0 flex-col gap-2">
+                <div key={f.label} className="flex min-w-0 flex-col justify-start gap-2 lg:pr-4 lg:text-pretty">
                   <dt className={label}>{f.label}</dt>
                   <dd className="font-serif text-case-value text-ink lg:text-case-fact">{f.value}</dd>
                 </div>
               ))}
+              <div className="flex min-w-0 flex-col justify-start gap-2">
+                <dt className={label}>{t.topicsLabel}</dt>
+                <dd className="font-serif text-case-value text-ink lg:text-case-fact">
+                  {data.tags.length > 0 ? (
+                    <ul ref={tagsRef} className="flex flex-wrap">
+                      {data.tags.map((tag, i) => (
+                        <li key={tag} className="whitespace-nowrap">
+                          {tag}
+                          {i < data.tags.length - 1 ? (
+                            <span data-sep aria-hidden="true" className="px-2">
+                              ·
+                            </span>
+                          ) : null}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    "—"
+                  )}
+                </dd>
+              </div>
             </dl>
           </div>
 
           {data.coverSize ? (
-            <div className="lg:col-span-7 lg:flex lg:justify-end">
+            <div className="lg:col-span-7 lg:flex lg:items-center lg:justify-end">
               <Image
                 src={data.cover}
                 alt={data.coverAlt}
@@ -111,7 +173,7 @@ export function CaseScreen({
                 height={data.coverSize.height}
                 sizes="(min-width: 1024px) 736px, 100vw"
                 priority
-                className="h-auto w-full max-w-cover-lg border border-line object-contain lg:h-full"
+                className="h-auto w-full max-w-cover-lg border border-line"
               />
             </div>
           ) : null}

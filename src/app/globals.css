@@ -83,6 +83,11 @@
   --text-case-name--line-height: 1.05;
   --text-case-name--letter-spacing: 0;
   --text-case-name--font-weight: 400;
+  /* Менша назва, коли назва й subtitle разом займають понад 3 рядки (text-case-name-sm): 32–56 px */
+  --text-case-name-sm: clamp(2rem, 3.8vw, 3.5rem);
+  --text-case-name-sm--line-height: 1.1;
+  --text-case-name-sm--letter-spacing: 0;
+  --text-case-name-sm--font-weight: 400;
   --text-case-section: clamp(1.5rem, 1.95vw, 1.75rem);
   --text-case-section--line-height: 1.25;
   --text-case-section--letter-spacing: 0;
@@ -99,12 +104,12 @@
   --text-case-label--line-height: 1.5;
   --text-case-label--letter-spacing: 0;
   --text-case-label--font-weight: 400;
-  /* Перший екран сторінки кейсу від lg: опис (text-case-lead) 21,6 px, значення Role / Year / Topics (text-case-fact) 24 px; блоки тексту: текст (text-case-body) 20 px з інтервалом 1.7, великий контурний номер (text-case-bignum) 72–128 px */
+  /* Перший екран сторінки кейсу від lg: опис (text-case-lead) 21,6 px, значення Role / Year / Topics (text-case-fact) 20 px; блоки тексту: текст (text-case-body) 20 px з інтервалом 1.7, великий контурний номер (text-case-bignum) 72–128 px */
   --text-case-lead: 1.35rem;
   --text-case-lead--line-height: 1.6;
   --text-case-lead--letter-spacing: 0;
   --text-case-lead--font-weight: 400;
-  --text-case-fact: 1.5rem;
+  --text-case-fact: 1.25rem;
   --text-case-fact--line-height: 1.25;
   --text-case-fact--letter-spacing: 0;
   --text-case-fact--font-weight: 400;
@@ -169,6 +174,8 @@
   --spacing-hit: 2.75rem;
   /* Відступ між секціями сторінки кейсу (py-block): 64 px */
   --spacing-block: 4rem;
+  /* Нижній відступ першого екрана кейсу (lg:pb-bottom): 48 px, щоб значення Role / Year / Topics не обрізались */
+  --spacing-bottom: 3rem;
   /* Висота вікна мінус шапка від lg (lg:min-h-fold): перший блок сторінки кейсу й блоки тексту на весь екран */
   /* Висока картинка в колонці блока не вища за 80% висоти вікна (max-h-tall), у сітці під блоком за 60% (max-h-tall-grid) */
   --spacing-tall: 80svh;
@@ -199,6 +206,8 @@
   --container-figure: 28rem;
   /* Сторінка кейсу: обкладинка першого екрана (max-w-cover-lg) 46rem, колонка картинок блока (max-w-column) 44rem, текст блока (max-w-copy) 34rem */
   --container-cover-lg: 46rem;
+  /* Опис під назвою на сторінці кейсу (max-w-desc): 30rem, щоб у всіх кейсів він ішов на 3 рядки */
+  --container-desc: 30rem;
   --container-column: 44rem;
   --container-copy: 34rem;
   /* Найбільша ширина вертикальної картинки в тексті кейсу (max-w-tall): 352 px */
