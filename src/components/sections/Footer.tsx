@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { Logo } from "@/components/Logo/Logo";
+import { contact, linkedinUrl } from "@/content/contact";
 import { name, type home, type Language } from "@/content/home";
 import "./Footer.css";
 
@@ -23,6 +24,7 @@ const quietLink = `footer__link cursor-pointer font-sans text-ink-muted underlin
 export function Footer({ t }: FooterProps) {
   const ref = useRef<HTMLElement>(null);
   const f = t.footerSection;
+  const li = contact[t.htmlLang === "uk" ? "UA" : "EN"];
 
   useEffect(() => {
     const section = ref.current;
@@ -74,6 +76,16 @@ export function Footer({ t }: FooterProps) {
         <div className="contents lg:flex lg:items-center lg:gap-6">
           <a href={`mailto:${t.contactSection.email}`} className={`${quietLink} text-small`}>
             {t.contactSection.email}
+          </a>
+
+          <a
+            href={linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={li.linkedinLabel}
+            className={`${quietLink} text-small`}
+          >
+            {li.linkedin}
           </a>
 
           <nav aria-label={f.navLabel}>

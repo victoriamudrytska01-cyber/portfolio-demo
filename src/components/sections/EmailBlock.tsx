@@ -12,6 +12,8 @@ type EmailBlockProps = {
   copyLabel: string;
   /** Текст кнопки на 2 секунди після копіювання. */
   copiedLabel: string;
+  /** Посилання на LinkedIn під кнопкою (нова вкладка); без нього не показується. */
+  linkedin?: { href: string; label: string; ariaLabel: string };
   className?: string;
 };
 
@@ -20,7 +22,7 @@ type EmailBlockProps = {
  * копіює адресу в буфер і на 2 секунди міняє напис (aria-live). Якщо буфер недоступний або
  * відхилив запис, напис не міняється і нічого не ламається.
  */
-export function EmailBlock({ email, label, copyLabel, copiedLabel, className }: EmailBlockProps) {
+export function EmailBlock({ email, label, copyLabel, copiedLabel, linkedin, className }: EmailBlockProps) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
@@ -53,6 +55,19 @@ export function EmailBlock({ email, label, copyLabel, copiedLabel, className }: 
           {copied ? copiedLabel : copyLabel}
         </Button>
       </div>
+      {linkedin && (
+        <p className="mt-6">
+          <a
+            href={linkedin.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={linkedin.ariaLabel}
+            className="font-sans text-body text-ink underline decoration-line decoration-1 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          >
+            {linkedin.label}
+          </a>
+        </p>
+      )}
     </div>
   );
 }

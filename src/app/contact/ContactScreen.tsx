@@ -5,7 +5,7 @@ import { AboutCtaOrbits } from "@/components/sections/AboutCtaOrbits";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { EmailBlock } from "@/components/sections/EmailBlock";
 import { useReveal } from "@/components/sections/useReveal";
-import { contact } from "@/content/contact";
+import { contact, linkedinUrl } from "@/content/contact";
 import { home } from "@/content/home";
 import { useLanguage } from "@/content/useLanguage";
 
@@ -25,6 +25,7 @@ export function ContactScreen() {
   const t = home[language];
   const c = contact[language];
   const email = t.contactSection.email;
+  const linkedin = { href: linkedinUrl, label: c.linkedin, ariaLabel: c.linkedinLabel };
 
   return (
     <main ref={ref}>
@@ -56,6 +57,7 @@ export function ContactScreen() {
                 label={c.emailLabel}
                 copyLabel={c.copyEmail}
                 copiedLabel={c.copiedEmail}
+                linkedin={linkedin}
               />
             </div>
           </div>
@@ -78,6 +80,7 @@ export function ContactScreen() {
                 label={c.emailLabel}
                 copyLabel={c.copyEmail}
                 copiedLabel={c.copiedEmail}
+                linkedin={linkedin}
               />
             </div>
           </div>

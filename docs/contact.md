@@ -19,6 +19,7 @@
   - Підпис над поштою (ключ `emailLabel`): EN «OR BY EMAIL», UA «АБО НА ПОШТУ» (`font-sans text-caption uppercase tracking-widest text-ink-muted`).
   - Посилання `mailto:` на адресу з `home.ts` (`contactSection.email`), `font-sans text-body text-ink`, підкреслення `line`, при наведенні `accent`, видимий контур фокусу `accent`. Відступ від підпису `mt-3`.
   - Кнопка (відступ зверху `mt-4`): `Button` `secondary`, `md`. Напис EN «Copy email» / UA «Скопіювати пошту» (ключ `copyEmail`). Клік копіює адресу через `navigator.clipboard.writeText` і на 2 секунди міняє напис на EN «Copied» / UA «Скопійовано» (ключ `copiedEmail`), потім повертає. `aria-live="polite"`. Якщо копіювання недоступне або відхилене, напис не міняється і нічого не ламається.
+  - Під кнопкою (`mt-6`) посилання «LinkedIn» (`contact.ts`: `linkedin`, `linkedinLabel`, адреса `linkedinUrl`): `target="_blank"` з `rel="noopener noreferrer"`, `aria-label` EN «LinkedIn profile», UA «Профіль LinkedIn», стиль як у посилання пошти.
   - Окремої пошти під формою на десктопі немає: адреса показана один раз (у DOM два екземпляри блока, один завжди прихований через `hidden` / `lg:hidden`).
 - **Графіка:** позаду тихі орбітні дуги `AboutCtaOrbits` (`border-line`, дві суцільні й дві пунктирні, одна крапка `accent`), `aria-hidden`, від `lg`, у правому нижньому куті секції; нижче `lg` приховані.
 - **Поведінка:**
