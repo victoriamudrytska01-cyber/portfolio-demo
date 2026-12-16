@@ -2,11 +2,18 @@ import { collection, config, fields } from "@keystatic/core";
 
 /**
  * Налаштування адмінки Keystatic (відкривається на /keystatic).
- * Поки що локальний режим: кейси пишуться файлами в src/content/work, картинки в public/images/work.
- * Підключення до GitHub додамо пізніше (змінити `storage` на `{ kind: "github", repo: … }`).
+ * Живий сайт (збірка production): режим GitHub, збереження йдуть комітами прямо в main.
+ * Локально (npm run dev): режим local, файли пишуться в src/content/work і public/images/work.
+ * Щоб один раз створити GitHub App з локальної адмінки, запусти dev із NEXT_PUBLIC_KEYSTATIC_GITHUB=1.
+ * Змінна з префіксом NEXT_PUBLIC потрібна, бо конфіг читає і браузерний код адмінки.
  */
+const useGithub =
+  process.env.NODE_ENV === "production" || process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB === "1";
+
 export default config({
-  storage: { kind: "local" },
+  storage: useGithub
+    ? { kind: "github", repo: { owner: "victoriamudrytska01-cyber", name: "portfolio-demo" } }
+    : { kind: "local" },
   ui: {
     brand: { name: "Portfolio" },
   },

@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
       { source: "/storybook/", destination: "/storybook/index.html" },
     ];
   },
+  // Адмінка Keystatic у GitHub-режимі повертає з GitHub на 127.0.0.1, тож dev-сервер має це дозволяти.
+  allowedDevOrigins: ["127.0.0.1"],
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
