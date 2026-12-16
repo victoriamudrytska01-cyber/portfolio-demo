@@ -100,8 +100,10 @@
   /* Розмір md кнопки (мінімальна ширина й висота): на екрані 1920 px завширшки це 179 на 58 px */
   --spacing-button-md: clamp(8rem, 9.32vw, 12rem);
   --spacing-button-md-h: clamp(2.5rem, 3.02vw, 4rem);
-  /* Секція кейсу на /work від lg (lg:min-h-case): майже на весь екран, не нижче 36rem (576 px) */
-  --spacing-case: max(36rem, 100vh);
+  /* Мінімальна зона кліку точки на орбіті /work (size-hit): 44 px */
+  --spacing-hit: 2.75rem;
+  /* Ширина підпису точки на орбіті /work (w-orbit-label): 96 px, довга назва переноситься */
+  --spacing-orbit-label: 6rem;
 
   /* Ширина контенту (max-w-content), стрічки VM (w-ribbon, половина ширини вікна) і підзаголовка (max-w-lead) */
   --container-*: initial;
@@ -111,6 +113,8 @@
   --container-lead: clamp(17.5rem, 27.6vw, 33rem);
   /* Читабельна колонка тексту кейсу (max-w-prose): 720 px */
   --container-prose: 45rem;
+  /* Найбільша ширина орбіти на /work (max-w-orbit): 576 px */
+  --container-orbit: 36rem;
 
   /* Пропорції картинок */
   --aspect-cover: 3 / 2;

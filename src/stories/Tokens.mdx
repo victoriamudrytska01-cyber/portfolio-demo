@@ -145,8 +145,16 @@ export const fv = fontVariables;
     <div className="font-sans text-caption">prose: читабельна колонка тексту кейсу (max-w-prose), 720 px</div>
   </div>
   <div className="flex flex-col gap-2">
-    <div className="bg-surface border border-line h-6 w-6" />
-    <div className="font-sans text-caption">case: мінімальна висота секції кейсу на /work від lg (lg:min-h-case), 100% висоти вікна, але не менше 36rem (576 px)</div>
+    <div className="bg-accent h-3 w-hit" />
+    <div className="font-sans text-caption">hit: мінімальна зона кліку точки на орбіті /work (size-hit), 44 px</div>
+  </div>
+  <div className="flex flex-col gap-2">
+    <div className="bg-accent h-3 w-orbit-label" />
+    <div className="font-sans text-caption">orbit-label: ширина підпису точки на орбіті /work (w-orbit-label), 96 px</div>
+  </div>
+  <div className="flex flex-col gap-2">
+    <div className="bg-surface border border-line h-6 w-full max-w-orbit" />
+    <div className="font-sans text-caption">orbit: найбільша ширина орбіти на /work (max-w-orbit), 576 px</div>
   </div>
 </div>
 

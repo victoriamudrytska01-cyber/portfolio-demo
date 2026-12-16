@@ -1,0 +1,103 @@
+/* Орбіта на /work: концентричні кола, точки по одній на кейс, підписи завжди рівні. */
+.wo-glow {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 60%;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle closest-side,
+    color-mix(in srgb, var(--color-glow) 28%, transparent),
+    transparent
+  );
+}
+
+.wo-ring {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: calc(var(--k) * 100%);
+  aspect-ratio: 1;
+}
+
+.wo-ring--1 { --k: 0.5; }
+.wo-ring--2 { --k: 0.67; }
+.wo-ring--3 { --k: 0.84; }
+
+/* Плече: квадрат розміром із коло, повертається навколо центру; точка стоїть на його верхній середині. */
+.wo-arm {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--k) * 100%);
+  aspect-ratio: 1;
+  pointer-events: none;
+  transform: translate(-50%, -50%) rotate(var(--a));
+}
+
+.wo-arm--1 { --k: 0.5; --d: 110s; --dir: normal; }
+.wo-arm--2 { --k: 0.67; --d: 150s; --dir: reverse; }
+.wo-arm--3 { --k: 0.84; --d: 200s; --dir: normal; }
+
+/* Підпис і точка обертаються проти плеча, тож текст не нахиляється. */
+.wo-up {
+  transform: rotate(calc(var(--a) * -1));
+}
+
+/* Рух лише коли дозволений; при наведенні й фокусі пауза. */
+@media (prefers-reduced-motion: no-preference) {
+  .wo-arm { animation: wo-spin var(--d) linear infinite var(--dir); }
+  .wo-up { animation: wo-unspin var(--d) linear infinite var(--dir); }
+  .wo:hover .wo-arm,
+  .wo:hover .wo-up,
+  .wo:focus-within .wo-arm,
+  .wo:focus-within .wo-up {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes wo-spin {
+  to { transform: translate(-50%, -50%) rotate(calc(var(--a) + 360deg)); }
+}
+
+@keyframes wo-unspin {
+  to { transform: rotate(calc(var(--a) * -1 - 360deg)); }
+}
+
+/* Список кейсів зигзагом: фото у рамці збільшується при наведенні й не виходить за рамку. */
+.wk-photo img {
+  transition: transform 0.6s ease-out;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .wk-photo:hover img,
+  .wk-photo:focus-visible img {
+    transform: scale(1.04);
+  }
+}
+
+/* Контурний номер: тонка обводка без заливки. */
+.wk-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-ink-muted);
+}
+
+/* Поява при прокрутці: один раз, знизу вгору; від lg фото й текст в'їжджають із країв. */
+.wk--motion [data-reveal] {
+  opacity: 0;
+  transform: translateY(var(--spacing-8));
+  transition:
+    opacity 0.9s ease-out,
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (min-width: 64rem) {
+  .wk--motion [data-reveal="left"] { transform: translateX(calc(var(--spacing-8) * -3)); }
+  .wk--motion [data-reveal="right"] { transform: translateX(calc(var(--spacing-8) * 3)); }
+}
+
+.wk--motion [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
