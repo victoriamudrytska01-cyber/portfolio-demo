@@ -112,7 +112,7 @@
 - **Залежність:** сторінка `/contact` існує (форма заявки).
 ## Метадані сторінки
 
-`export const metadata` у `src/app/about/page.tsx` за зразком головної (статичні, англійською): title «Victoria Mudrytska — About me», description «I design interfaces that make it easy to get from choice to result.» Мови `<html lang>` виставляє `SiteShell`.
+`export const metadata` у `src/app/(site)/about/page.tsx` за зразком головної (статичні, англійською): title «Victoria Mudrytska — About me», description «I design interfaces that make it easy to get from choice to result.» Мови `<html lang>` виставляє `SiteShell`.
 
 ## Готові підготовчі кроки
 

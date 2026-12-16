@@ -76,7 +76,7 @@
 - Вимкнена кнопка через `aria-disabled` з видимим поясненням (`disabledReason`), не через атрибут `disabled`.
 - Картинки лежать у `src/assets` і імпортуються в код. Зовнішніх немає.
 - Після змін у компонентах оновлювати його історію й документацію в Storybook; після змін токенів перевіряти сторінку Foundations/Tokens.
-- Шапка і футер — лише в [src/app/layout.tsx](src/app/layout.tsx) (через `SiteShell`), сторінки їх не повторюють. Якорі в них пишемо з `/` (`/#work`), щоб працювали з будь-якої сторінки.
+- Шапка і футер — лише в [src/app/(site)/layout.tsx](src/app/(site)/layout.tsx) (через `SiteShell`), сторінки їх не повторюють. Якорі в них пишемо з `/` (`/#work`), щоб працювали з будь-якої сторінки.
 
 ## Форма заявки
 
@@ -91,6 +91,16 @@
 - Відправка: Server Action `sendContact` (`src/app/actions/contact.ts`) через Resend. Сервер перевіряє ті самі правила, що форма (тексти помилок з `home.ts`), пастка `website` на сервері дає «успіх» без листа, один ключ натискання дає один лист (ключ `token` + `Idempotency-Key`). Лист: від `onboarding@resend.dev`, до адреси зі змінної `RESEND_TO_EMAIL` (запасна: пошта з `home.ts`, `contactSection.email`), тема «Заявка з сайту від {ім'я}», `reply-to` = пошта з форми; переноси рядка з теми й `reply-to` прибираються. Технічних деталей помилок, ключа й вмісту листа в логах немає.
 - Змінні середовища форми: `RESEND_API_KEY` (ключ) і `RESEND_TO_EMAIL` (одержувач). Обидві лише на сервері, на Vercel додаються в Environment Variables окремо.
 - Ключ Resend: лише змінна середовища `RESEND_API_KEY` (локально в `.env.local`, на Vercel в Environment Variables). Значення ніколи не потрапляє в репозиторій, код, документацію, коміти, логи й браузерні змінні (без префікса `NEXT_PUBLIC`). Файли `.env` і `.env.local` не відкривати, не читати й не виводити; ігнорування git перевіряється командою `git check-ignore .env.local`.
+
+## CMS Keystatic
+
+Адмінка для кейсів, поки в локальному режимі (`storage: { kind: "local" }`), до GitHub підключимо пізніше.
+
+- Адмінка: http://localhost:3000/keystatic (з `npm run dev`). Відкривати через Dashboard; пряме оновлення сторінки на глибокій адресі дає «Not found» через `trailingSlash`.
+- Конфіг: [keystatic.config.ts](keystatic.config.ts) у корені. Колекція `work`, поля й підказки англійською. Slug окремим полем, лише `a-z`, цифри й дефіс (регулярний вираз у конфігу).
+- Кейси: `src/content/work/<slug>/` (`index.yaml` з полями й `content.mdoc` з текстом). Чернетка (`draft: true`) на сайті ховається.
+- Картинки кейсів: `public/images/work/<slug>/`. Теку зі slug додає сам Keystatic, `{slug}` у шляху не пишемо.
+- Два кореневі layout через route groups: `src/app/(site)/layout.tsx` (сайт, шрифти, `globals.css`, `SiteShell`) і `src/app/(keystatic)/layout.tsx` (адмінка на весь екран без шапки, футера й фону). Сторінки сайту лежать у `src/app/(site)/`, їхні адреси не змінилися. Маршрути адмінки: `src/app/(keystatic)/keystatic/` і `src/app/(keystatic)/api/keystatic/`.
 
 ## Посилання
 

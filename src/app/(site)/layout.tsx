@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { fontVariables } from "./fonts";
-import "./globals.css";
-import { SiteShell } from "./SiteShell";
+import { fontVariables } from "../fonts";
+import "../globals.css";
+import { SiteShell } from "../SiteShell";
 
 export const metadata: Metadata = {
   title: "Victoria Mudrytska — UX/UI Designer",
