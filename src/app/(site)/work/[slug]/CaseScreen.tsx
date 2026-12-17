@@ -133,9 +133,9 @@ export function CaseScreen({
                 {t.allWork}
               </Link>
             </div>
-            <dl className="case-facts flex flex-wrap items-start gap-x-6 gap-y-4 border-t border-line pt-6 lg:-mr-8 lg:gap-x-0">
+            <dl className="case-facts flex flex-wrap items-start gap-x-6 gap-y-4 border-t border-line pt-6 lg:-mr-8 lg:flex-nowrap">
               {facts.map((f) => (
-                <div key={f.label} className="flex min-w-0 flex-col justify-start gap-2 lg:pr-4 lg:text-pretty">
+                <div key={f.label} className="flex flex-col justify-start gap-2 lg:whitespace-nowrap">
                   <dt className={label}>{f.label}</dt>
                   <dd className="font-serif text-case-value text-ink lg:text-case-fact">{f.value}</dd>
                 </div>

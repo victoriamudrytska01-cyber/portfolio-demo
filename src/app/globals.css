@@ -138,6 +138,8 @@
   --radius-*: initial;
   --radius-control: 0;
   --radius-card: 0;
+  /* Маленьке заокруглення вертикальних екранів телефонів у тексті кейсу (rounded-phone): 12 px */
+  --radius-phone: 0.75rem;
 
   /* Відступи: тільки 8, 12, 16, 24, 32 px (класи 2, 3, 4, 6, 8) і відстань між секціями */
   --spacing-*: initial;
@@ -174,12 +176,16 @@
   --spacing-hit: 2.75rem;
   /* Відступ між секціями сторінки кейсу (py-block): 64 px */
   --spacing-block: 4rem;
+  /* Розсувка екранів телефонів по вертикалі в композиції (mt-phone): 40 px */
+  --spacing-phone: 2.5rem;
   /* Нижній відступ першого екрана кейсу (lg:pb-bottom): 48 px, щоб значення Role / Year / Topics не обрізались */
   --spacing-bottom: 3rem;
   /* Висота вікна мінус шапка від lg (lg:min-h-fold): перший блок сторінки кейсу й блоки тексту на весь екран */
   /* Висока картинка в колонці блока не вища за 80% висоти вікна (max-h-tall), у сітці під блоком за 60% (max-h-tall-grid) */
   --spacing-tall: 80svh;
   --spacing-tall-grid: 60svh;
+  /* Найбільша висота екрана телефона в блоці кейсу (max-h-phone-h): 42rem */
+  --spacing-phone-h: 42rem;
   --spacing-fold: calc(100svh - var(--header-size));
   /* Ширина підпису точки на орбіті /work (w-orbit-label): 112 px, довга назва переноситься */
   --spacing-orbit-label: 7rem;
@@ -204,6 +210,9 @@
   --container-cover: 32rem;
   /* Найбільша ширина картинки в блоці тексту кейсу (max-w-figure): 28rem */
   --container-figure: 28rem;
+  /* Екрани телефонів у кейсі: екран у блоці (--container-phone) 20rem, малий екран (--container-phone-sm) 8rem */
+  --container-phone: 20rem;
+  --container-phone-sm: 8rem;
   /* Сторінка кейсу: обкладинка першого екрана (max-w-cover-lg) 46rem, колонка картинок блока (max-w-column) 44rem, текст блока (max-w-copy) 34rem */
   --container-cover-lg: 46rem;
   /* Опис під назвою на сторінці кейсу (max-w-desc): 30rem, щоб у всіх кейсів він ішов на 3 рядки */
@@ -212,7 +221,11 @@
   --container-copy: 34rem;
   /* Найбільша ширина вертикальної картинки в тексті кейсу (max-w-tall): 352 px */
   --container-tall: 22rem;
+  /* User flow у змішаній композиції кейсу (max-w-flow): 18rem; окрема назва, бо max-w-tall збігається зі spacing-токеном tall */
+  --container-flow: 18rem;
   /* М'яка тінь обкладинки на сторінці кейсу (shadow-case): тепле світіння кольору glow */
+  /* Тінь екранів телефонів (shadow-phone): темна, ледь помітна */
+  --shadow-phone: 0 0.5rem 1.5rem 0 color-mix(in srgb, black 45%, transparent);
   --shadow-case: 0 0 4rem 0 color-mix(in srgb, var(--color-glow) 22%, transparent);
 
   /* Пропорції картинок */

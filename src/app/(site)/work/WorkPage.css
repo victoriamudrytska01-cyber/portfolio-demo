@@ -154,12 +154,137 @@
   transform: none;
 }
 
-/* Рядок Role / Year / Topics на сторінці кейсу від lg: фіксовані колонки 25% / 15% / 60% (однакові в усіх кейсах). */
+/* Рядок Role / Year / Topics на сторінці кейсу від lg: три колонки на всю ширину лінії над ними, рівні проміжки (від лівого краю до правого). */
 @media (min-width: 64rem) {
   .case-facts {
-    display: grid;
-    grid-template-columns: 25% 15% 60%;
-    column-gap: 0;
-    align-items: start;
+    display: flex;
+    justify-content: space-between;
+    column-gap: var(--spacing-8);
+    align-items: flex-start;
   }
+}
+
+/*
+ * Блок тексту кейсу від lg: колонка картинок займає всю решту ширини, колонка тексту до 34rem
+ * (не більше 45% контейнера), між ними 2rem (від xl 4rem). Блок 1: картинки ліворуч, текст праворуч;
+ * у --flip навпаки.
+ */
+@media (min-width: 64rem) {
+  .case-block {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(var(--container-copy), 45%));
+    column-gap: var(--spacing-8);
+  }
+
+  .case-block--flip {
+    grid-template-columns: minmax(0, min(var(--container-copy), 45%)) minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 80rem) {
+  .case-block {
+    column-gap: var(--spacing-block);
+  }
+}
+
+/*
+ * Компактні блоки (змішана композиція вайфреймів і блоки з трьома екранами): від lg колонка тексту
+ * ~40%, решта під екрани; --img: екрани ліворуч, текст праворуч.
+ */
+@media (min-width: 64rem) {
+  .case-block-w {
+    display: grid;
+    grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+    column-gap: var(--spacing-block);
+  }
+
+  .case-block-w--img {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 40%);
+  }
+}
+
+/*
+ * Вайфрейми: на 375 px по 4 в ряд, від 768 px по 7 (два ряди), від lg усі екрани одним рядом, рівні
+ * за шириною на всю ширину рядка; пропорції екрана 375 / 812, проміжок 0.5rem.
+ */
+.wf-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--spacing-2);
+}
+
+.wf-cell {
+  position: relative;
+  aspect-ratio: 375 / 812;
+}
+
+@media (min-width: 48rem) {
+  .wf-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .wf-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+}
+
+/*
+ * Три екрани в блоці: на 375 px по 2 в ряд, на 768 px по 3 (кожен не ширший за 12rem), від lg по 3
+ * (кожен не ширший за 20rem); проміжок 1rem. --end: група притиснута до правого краю колонки (до тексту).
+ */
+.screens-main {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, var(--container-phone)));
+  gap: var(--spacing-4);
+  justify-content: start;
+}
+
+@media (min-width: 48rem) {
+  .screens-main {
+    grid-template-columns: repeat(3, minmax(0, 12rem));
+  }
+}
+
+@media (min-width: 64rem) {
+  .screens-main {
+    grid-template-columns: repeat(3, minmax(0, var(--container-phone)));
+  }
+
+  /* Блоки з екранами: текст 40%, екрани 50%, відступ між ними 5rem. */
+  .case-block-w--screens {
+    grid-template-columns: minmax(0, 40%) minmax(0, 50%);
+    column-gap: 5rem;
+  }
+
+  .case-block-w--screens.case-block-w--img {
+    grid-template-columns: minmax(0, 50%) minmax(0, 40%);
+  }
+}
+
+/* Змішаний блок (user flow): без проміжку між колонками, схема по центру простору між текстом і краєм контейнера. */
+@media (min-width: 64rem) {
+  .case-block-w--flow {
+    column-gap: 0;
+  }
+
+  /* Схема user flow: висота колонки мінус місце під підпис (2rem), ширина за пропорціями картинки. */
+  .case-flow {
+    height: calc(100% - 2rem);
+  }
+}
+
+/* Решта екранів блока компактним рядом: кожен не ширший за 8rem. */
+.screens-small {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, var(--container-phone-sm)));
+  gap: var(--spacing-4);
+  justify-content: start;
+}
+
+.screens--end {
+  justify-content: end;
 }

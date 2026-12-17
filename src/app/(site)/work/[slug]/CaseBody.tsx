@@ -58,7 +58,7 @@ const components = {
 };
 
 type Img = { src: string; alt: string; width: number; height: number };
-type Item = { t: "h"; title: string } | { t: "block"; node: Node } | { t: "img"; img: Img };
+type Item = { t: "h"; title: string } | { t: "block"; node: Node } | { t: "img"; img: Img } | { t: "break" };
 const pad = (n: number) => String(n).padStart(2, "0");
 
 function textOf(node: Node): string {
@@ -75,7 +75,10 @@ function textOf(node: Node): string {
 function toItems(root: Node): Item[] {
   const items: Item[] = [];
   for (const child of root.children) {
-    if (child.type === "heading" && Number(child.attributes.level) <= 2) {
+    if (child.type === "hr") {
+      // Горизонтальна лінія в тексті з адмінки: межа блоків (щоб абзац без картинок не зливався з наступним).
+      items.push({ t: "break" });
+    } else if (child.type === "heading" && Number(child.attributes.level) <= 2) {
       items.push({ t: "h", title: textOf(child) });
     } else if (child.type === "paragraph") {
       const inline = child.children[0];
@@ -123,6 +126,10 @@ function toBlocks(items: Item[]): Block[] {
   const blocks: Block[] = [];
   let cur: Block | null = null;
   for (const item of items) {
+    if (item.t === "break") {
+      cur = null;
+      continue;
+    }
     if (item.t === "img") {
       if (!cur) blocks.push((cur = { texts: [], imgs: [] }));
       cur.imgs.push(item.img);
@@ -187,6 +194,122 @@ function Panel({ img, tall, sizes }: { img: Img; tall: string; sizes: string }) 
   );
 }
 
+/** Вертикальний екран телефона: висота не менша за 1.5 ширини. */
+const isPhone = (img: Img) => img.height >= img.width * 1.5;
+
+/**
+ * Екрани телефонів однієї групи без панелей, рамок і фону: кути трохи заокруглені, тінь м'яка.
+ * Композиція: 2 екрани у ряд (другий нижче на 2.5rem), 3 у ряд (середній нижче), 4 сіткою 2×2 (у
+ * кожному ряду правий нижче). Усі однакової ширини, проміжок 1rem, висота з пропорцій. На 375 px по
+ * 2 в ряд. `staggerOdd`: парні за порядком екрани (2-й, 4-й, …) нижче.
+ */
+function PhoneComposition({ imgs, sizes }: { imgs: Img[]; sizes: string }) {
+  const n = imgs.length;
+  const cols = n === 1 ? "grid-cols-1 w-3/5" : n === 3 ? "grid-cols-2 md:grid-cols-3 w-full" : "grid-cols-2 w-full";
+  return (
+    <div className={`grid items-start gap-4 ${cols}`}>
+      {imgs.map((img, i) => (
+        <Image
+          key={i}
+          src={img.src}
+          alt={img.alt}
+          width={img.width}
+          height={img.height}
+          sizes={sizes}
+          className={`h-auto w-full rounded-phone shadow-phone ${i % 2 === 1 ? "mt-phone" : ""}`}
+        />
+      ))}
+    </div>
+  );
+}
+
+/** Решта екранів телефонів (5-й і далі): ряд по 2–4 екрани на всю ширину, парні нижче. */
+function PhoneRow({ imgs }: { imgs: Img[] }) {
+  return (
+    <div className="mt-8 grid grid-cols-2 items-start gap-4 md:mt-block md:grid-cols-3 xl:grid-cols-4">
+      {imgs.map((img, i) => (
+        <Image
+          key={i}
+          src={img.src}
+          alt={img.alt}
+          width={img.width}
+          height={img.height}
+          sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw"
+          className={`h-auto w-full rounded-phone shadow-phone ${i % 2 === 1 ? "mt-phone" : ""}`}
+        />
+      ))}
+    </div>
+  );
+}
+
+/** Дрібна мітка над схемою й над сіткою вайфреймів (стиль дрібних міток сайту). */
+const microLabel = "font-sans text-case-label uppercase tracking-widest text-ink-muted";
+
+/**
+ * Сітка вайфреймів під рядом блока на повну ширину (змішана композиція): від lg усі екрани одним
+ * рядом порівну на всю ширину, на 768 px по 7 у два ряди, на 375 px по 4; проміжок 0.5rem. Без розсувки, панелей і
+ * рамок; екрани трохи яскравіші (`brightness-125`). Клітинки `wf-cell`, сітка `wf-grid` у WorkPage.css.
+ */
+function WireframeGrid({ phones }: { phones: Img[] }) {
+  return (
+    <div className="wf-grid">
+      {phones.map((img, i) => (
+        <div key={i} className="wf-cell">
+          <Image
+            src={img.src}
+            alt={img.alt}
+            fill
+            sizes="(min-width: 1024px) 7vw, 25vw"
+            className="rounded-phone object-contain brightness-125"
+          />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/**
+ * Група екранів у блоці з трьох і більше: перші три не ширші за 20rem (на 768 px 12rem) і не вищі за
+ * 42rem, середній трохи нижче (по 3 в ряд, на 375 px по 2); решта нижче компактним рядом, кожен не
+ * ширший за 8rem. `end`: група притиснута до правого краю колонки, тобто до тексту (блок, де екрани ліворуч).
+ */
+function ScreensComposition({ phones, end }: { phones: Img[]; end: boolean }) {
+  const main = phones.slice(0, 3);
+  const small = phones.slice(3);
+  return (
+    <div className="flex flex-col gap-8">
+      <div className={`screens-main items-start ${end ? "screens--end" : ""}`}>
+        {main.map((img, i) => (
+          <Image
+            key={i}
+            src={img.src}
+            alt={img.alt}
+            width={img.width}
+            height={img.height}
+            sizes="208px"
+            className={`h-auto w-full max-h-phone-h rounded-phone object-contain shadow-phone ${i === 1 ? "mt-phone" : ""}`}
+          />
+        ))}
+      </div>
+      {small.length > 0 ? (
+        <div className={`screens-small items-start ${end ? "screens--end" : ""}`}>
+          {small.map((img, i) => (
+            <Image
+              key={i}
+              src={img.src}
+              alt={img.alt}
+              width={img.width}
+              height={img.height}
+              sizes="128px"
+              className="h-auto w-full rounded-phone"
+            />
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 /**
  * Текст кейсу (поле `content`, Markdoc) блоками майже на екран. Блок: з одного боку колонка картинок
  * (до 44rem, всі панелі однієї ширини; перша картинка групи), з іншого текст (друга картинка групи стоїть під текстом, не ширше 34rem)
@@ -211,17 +334,32 @@ export async function CaseBody({ slug }: { slug: string }) {
         const imagesLeft = bi % 2 === 0;
         // Непарні блоки (01, 03, …) кола, парні (02, 04, …) діагональні лінії.
         const Motif = bi % 2 === 0 ? Rings : Lines;
-        const first = block.imgs[0];
-        const second = block.imgs[1];
-        const rest = block.imgs.slice(2);
-        const textCol = imagesLeft ? "lg:col-span-5 lg:col-start-8" : "lg:col-span-5 lg:col-start-1";
-        const imageCol = imagesLeft
-          ? "lg:col-span-7 lg:col-start-1"
-          : "lg:col-span-7 lg:col-start-6 lg:justify-self-end";
+        // Вертикальні екрани телефонів збираємо в композицію (перші 4 поруч з текстом, решта рядом під
+        // блоком); решта картинок як було: перша в колонці, друга під текстом, інші сіткою.
+        const phones = block.imgs.filter(isPhone);
+        const others = block.imgs.filter((img) => !isPhone(img));
+        // Змішана композиція: є горизонтальні картинки й понад 4 екрани телефонів: усе одним блоком у
+        // колонці картинки (горизонтальні зверху, усі екрани рядами під ними).
+        const mixed = phones.length > 4 && others.length > 0;
+        // Три і більше екрани без змішаної композиції: ScreensComposition (три великі, решта малим рядом).
+        const screens = !mixed && phones.length >= 3;
+        const compact = mixed || screens; // колонка тексту ~40%, екрани компактні
+        const mainPhones = mixed || screens ? [] : phones.slice(0, 4);
+        const restPhones = mixed || screens ? [] : phones.slice(4);
+        const hasPhones = mainPhones.length > 0;
+        const first = hasPhones || compact ? undefined : others[0];
+        const second = mixed ? undefined : hasPhones || screens ? others[0] : others[1];
+        const rest = mixed ? [] : hasPhones || screens ? others.slice(1) : others.slice(2);
+        const textCol = imagesLeft ? "lg:col-start-2" : "lg:col-start-1";
+        const imageCol = imagesLeft ? "lg:col-start-1" : "lg:col-start-2";
         return (
           <section key={bi} data-reveal className="border-t border-line py-8 md:py-block">
-            <div className="grid grid-cols-1 gap-8 lg:min-h-fold lg:grid-cols-12 lg:content-center lg:gap-x-8 lg:gap-y-0">
-              <div className={`relative flex flex-col gap-4 lg:row-start-1 ${textCol} ${second ? "lg:self-end" : "lg:self-center"}`}>
+            <div
+              className={`${
+                compact ? `case-block-w ${imagesLeft ? "case-block-w--img" : ""} ${screens ? "case-block-w--screens" : ""} ${mixed ? "case-block-w--flow" : ""} ` : `case-block ${imagesLeft ? "" : "case-block--flip"}`
+              } grid grid-cols-1 gap-8 lg:gap-y-0 ${mixed ? "lg:items-stretch" : screens ? "lg:items-start" : "lg:min-h-fold lg:content-center"}`}
+            >
+              <div className={`relative flex flex-col gap-4 lg:row-start-1 ${textCol} ${mixed ? "lg:self-stretch" : screens ? "lg:self-start" : second ? "lg:self-end" : "lg:self-center"}`}>
                 <div className="flex items-center justify-between gap-4">
                   <span
                     aria-hidden="true"
@@ -247,10 +385,38 @@ export async function CaseBody({ slug }: { slug: string }) {
                     <Motif className="w-1/2" />
                   )}
                 </div>
+
               </div>
               {/* Перша картинка в колонці картинки; на мобільному порядок: текст, перша, друга. */}
-              <div className={`flex w-full max-w-column flex-col gap-3 lg:row-span-2 lg:row-start-1 lg:self-center ${imageCol}`}>
-                {first ? (
+              <div
+                className={`flex w-full flex-col gap-3 lg:row-span-2 lg:row-start-1 ${
+                  mixed ? "lg:self-stretch" : screens ? "lg:self-start" : "lg:self-center"
+                } ${imageCol}`}
+              >
+                {mixed ? (
+                  <div className="lg:relative lg:min-h-0 lg:flex-1">
+                    {/* Від lg група (підпис і схема) притиснута вправо, підпис по лівому краю схеми, верх
+                        підпису на рівні верху цифри; схема вписується в висоту колонки з текстом. */}
+                    <div className="flex flex-col gap-3 case-flow lg:absolute lg:bottom-0 lg:inset-x-0 lg:mx-auto lg:w-fit lg:max-w-full">
+                      <p className={`${microLabel} lg:absolute lg:bottom-full lg:left-0 lg:mb-3 lg:whitespace-nowrap`}>User flow</p>
+                      {others.map((img, i) => (
+                        <Image
+                          key={i}
+                          src={img.src}
+                          alt={img.alt}
+                          width={img.width}
+                          height={img.height}
+                          sizes="(min-width: 1024px) 60vw, 100vw"
+                          className="h-auto w-full object-contain object-left lg:h-full lg:w-auto lg:max-w-full"
+                        />
+                      ))}
+                    </div>
+                  </div>
+                ) : screens ? (
+                  <ScreensComposition phones={phones} end={imagesLeft} />
+                ) : hasPhones ? (
+                  <PhoneComposition imgs={mainPhones} sizes="(min-width: 1024px) 40vw, 50vw" />
+                ) : first ? (
                   <Panel img={first} tall="max-h-tall" sizes="(min-width: 1024px) 704px, 100vw" />
                 ) : (
                   <Motif className="mx-auto w-full max-w-figure" />
@@ -258,11 +424,25 @@ export async function CaseBody({ slug }: { slug: string }) {
               </div>
               {/* Друга картинка (якщо рівно дві або більше) під текстом, не ширше за текст. */}
               {second ? (
-                <div className={`w-full max-w-copy lg:row-start-2 lg:mt-8 lg:self-start ${textCol}`}>
-                  <Panel img={second} tall="max-h-tall" sizes="(min-width: 1024px) 544px, 100vw" />
+                <div className={`w-full lg:row-start-2 lg:mt-8 lg:self-start ${textCol}`}>
+                  <Image
+                    src={second.src}
+                    alt={second.alt}
+                    width={second.width}
+                    height={second.height}
+                    sizes="(min-width: 1024px) 544px, 100vw"
+                    className="h-auto w-full"
+                  />
                 </div>
               ) : null}
             </div>
+            {mixed ? (
+              <div className="mt-8 flex flex-col gap-3 md:mt-block">
+                <p className={microLabel}>Wireframes</p>
+                <WireframeGrid phones={phones} />
+              </div>
+            ) : null}
+            {restPhones.length > 0 ? <PhoneRow imgs={restPhones} /> : null}
             {rest.length > 0 ? (
               <div className="mt-8 grid grid-cols-1 items-start gap-3 md:mt-block md:grid-cols-2 xl:grid-cols-3">
                 {rest.map((img, i) => (
