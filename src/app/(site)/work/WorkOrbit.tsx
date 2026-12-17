@@ -83,7 +83,7 @@ export function WorkOrbit({ cases, shortNames, label, openCase, clickHint }: Wor
   const current = cases[selected];
 
   return (
-    <figure ref={ref} className="wo mx-auto w-full max-w-orbit px-6 md:px-8 lg:w-21/20 lg:translate-x-1/40 lg:px-0">
+    <figure ref={ref} className="wo mx-auto w-full max-w-orbit px-6 md:px-8 lg:mr-0 lg:ml-auto lg:max-w-orbit-fit lg:px-0">
       <div role="group" aria-label={label} className="relative aspect-square w-full">
         <OrbitRings />
         {pulse > 0 ? (
@@ -180,7 +180,7 @@ export function WorkOrbit({ cases, shortNames, label, openCase, clickHint }: Wor
                       on ? "text-ink" : "text-ink-muted"
                     }`}
                   >
-                    {shortNames[c.slug] ?? c.name}
+                    <span className="lg:bg-canvas lg:px-2 box-decoration-clone">{shortNames[c.slug] ?? c.name}</span>
                   </span>
                 </span>
               </button>
