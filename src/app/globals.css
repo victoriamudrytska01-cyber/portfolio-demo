@@ -322,3 +322,44 @@ body {
     border-top-color: var(--color-line);
   }
 }
+
+/*
+ * Перехід між сторінками (SiteShell, document.startViewTransition): вміст плавно перетікає за
+ * 300 мс (crossfade). Шапка й футер мають власні імена переходу й не анімуються: показується лише
+ * новий стан, тож вони не блимають. Без руху (prefers-reduced-motion) перехід миттєвий.
+ */
+#top {
+  view-transition-name: site-header;
+}
+
+#footer {
+  view-transition-name: site-footer;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 300ms;
+  animation-timing-function: ease-out;
+}
+
+::view-transition-group(site-header),
+::view-transition-group(site-footer),
+::view-transition-old(site-header),
+::view-transition-old(site-footer),
+::view-transition-new(site-header),
+::view-transition-new(site-footer) {
+  animation: none;
+}
+
+::view-transition-old(site-header),
+::view-transition-old(site-footer) {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

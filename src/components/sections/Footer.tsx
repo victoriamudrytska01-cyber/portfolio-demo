@@ -70,9 +70,9 @@ export function Footer({ t }: FooterProps) {
             <ul className="flex flex-wrap gap-x-6 gap-y-2">
               {f.links.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className={`${quietLink} text-small`}>
+                  <Link href={link.href} className={`${quietLink} text-small`}>
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

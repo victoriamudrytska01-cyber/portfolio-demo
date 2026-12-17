@@ -100,7 +100,7 @@ export function Contacts({ t, language }: ContactsProps) {
           {/* Посилання на сторінку /contact: під формою й рядком про час відповіді, по лівому краю форми. */}
           <p data-reveal className="mt-6">
             <Link
-              href="/contact"
+              href="/contact/"
               className="inline-flex items-center gap-2 font-sans text-body text-ink underline decoration-line decoration-1 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
             >
               {c.allLink}

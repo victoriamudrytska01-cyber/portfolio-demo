@@ -104,7 +104,7 @@ export function About({ t }: AboutProps) {
           {/* Посилання на сторінку /about: під рядком фактів, по лівому краю тексту секції. */}
           <p data-reveal className="mt-8 md:mt-stack">
             <Link
-              href="/about"
+              href="/about/"
               className="inline-flex items-center gap-2 font-sans text-body text-ink underline decoration-line decoration-1 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
             >
               {a.moreLink}

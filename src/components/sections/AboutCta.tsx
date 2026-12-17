@@ -39,7 +39,7 @@ export function AboutCta({ t, label }: AboutCtaProps) {
             data-reveal
             className="ab-cta lg:col-span-5 lg:col-start-8 lg:flex lg:justify-end"
           >
-            <Button variant="primary" size="lg" withArrow href="/contact">
+            <Button variant="primary" size="lg" withArrow href="/contact/">
               {label}
             </Button>
           </div>
