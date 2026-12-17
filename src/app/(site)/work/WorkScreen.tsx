@@ -100,6 +100,7 @@ export function WorkScreen({ cases }: { cases: WorkCase[] }) {
             return (
               <li
                 key={c.slug}
+                data-reveal
                 data-line
                 className="grid grid-cols-1 items-start gap-8 border-t border-line py-8 md:py-stack xl:grid-cols-50 xl:gap-x-0 lg:py-section"
               >
@@ -122,7 +123,6 @@ export function WorkScreen({ cases }: { cases: WorkCase[] }) {
                 </Link>
 
                 <div
-                  data-reveal={flip ? "left" : "right"}
                   className={`flex flex-col items-start gap-6 ${
                     flip ? "xl:col-span-18 xl:col-start-1 xl:row-start-1" : "xl:col-span-18 xl:col-start-33 xl:row-start-1"
                   }`}
