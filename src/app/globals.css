@@ -56,8 +56,8 @@
   --text-display--line-height: 1.37;
   --text-display--letter-spacing: 0;
   --text-display--font-weight: 800;
-  /* Заголовок hero на /work від lg (lg:text-hero): від 56 px, 80 px на 1440 px; «Three projects.» в одному рядку у колонці */
-  --text-hero: clamp(3.5rem, 5.55vw, 5rem);
+  /* Заголовок hero на /work від lg (lg:text-hero): від 48 px, ≈68 px на 1440 px, 80 px від 1700 px; «Three projects.» в одному рядку у колонці */
+  --text-hero: clamp(3rem, 4.7vw, 5rem);
   --text-hero--line-height: 1.15;
   --text-hero--letter-spacing: 0;
   --text-hero--font-weight: 400;

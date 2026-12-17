@@ -44,10 +44,10 @@ export function WorkScreen({ cases }: { cases: WorkCase[] }) {
   return (
     <main ref={ref} className="overflow-x-clip">
       <section className="px-4 pt-stack pb-8 md:px-gutter md:pb-stack">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-20 lg:gap-x-8">
+        <div className="wk-hero grid grid-cols-1 gap-8">
           {/* Ліва колонка: один компактний блок з однаковими відступами (32), 40rem, від lg вирівняний по
               верху й опущений на ≈9,8% висоти hero (lg:top-59/600), без розтягування й притискання донизу. */}
-          <div className="flex max-w-hero-text flex-col gap-8 lg:col-span-9 lg:col-start-1 lg:row-start-1 lg:gap-stack lg:self-center">
+          <div className="flex max-w-hero-text flex-col gap-8 lg:col-start-1 lg:row-start-1 lg:gap-stack lg:self-center">
             <h1 className="font-serif text-heading font-normal text-ink lg:text-hero">
               <span className="block">{t.title}</span>
               <span className="block italic">{t.italic}</span>
@@ -71,7 +71,7 @@ export function WorkScreen({ cases }: { cases: WorkCase[] }) {
           </div>
 
           {cases.length > 0 ? (
-            <div className="lg:col-span-11 lg:col-start-10 lg:row-start-1 lg:flex lg:justify-end lg:self-start">
+            <div className="lg:col-start-2 lg:row-start-1 lg:self-start">
               <WorkOrbit
                 cases={cases}
                 shortNames={Object.fromEntries(
