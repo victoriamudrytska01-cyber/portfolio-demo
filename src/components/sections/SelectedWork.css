@@ -26,6 +26,11 @@
 }
 
 @media (min-width: 64.0625rem) {
+  /* Зворотний порядок: перший за order (NORDA) іде останнім, лишається зверху стопки. Номери не змінюються. */
+  .sw__stack {
+    flex-direction: column-reverse;
+  }
+
   .sw__inner {
     grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
     column-gap: 0;
@@ -45,7 +50,9 @@
 @media (min-width: 64.0625rem) and (prefers-reduced-motion: no-preference) {
   .sw__card {
     position: sticky;
-    top: calc(var(--spacing-header) + var(--spacing-6) + var(--i, 0) * var(--spacing-3));
+    top: calc(var(--spacing-header) + var(--spacing-6) + var(--v, 0) * var(--spacing-3));
+    /* Картка, що йде першою за order, лежить найвище в стопці (у розмітці вона перша, тож z-index потрібен). */
+    z-index: var(--z, auto);
   }
 
   .sw__inner {

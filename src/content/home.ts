@@ -3,6 +3,9 @@ export type Language = "EN" | "UA";
 
 export const name = "Victoria Mudrytska";
 
+/** Тексти картки в блоці Work на головній: підпис, назва, опис і рядок з роллю та роком. */
+export type WorkCardText = { label: string; title: string; description: string; meta: string };
+
 export const home = {
   EN: {
     htmlLang: "en",
@@ -35,7 +38,36 @@ export const home = {
       ],
     },
     // Блок «Work» під першим екраном: підпис, посилання на кейс і кнопка на /work (самі кейси з Keystatic).
-    selectedWork: { number: "01", label: "Work", openCase: "Open case", allWork: "All work" },
+    selectedWork: {
+      number: "01",
+      label: "Work",
+      openCase: "Open case",
+      allWork: "All work",
+      // Тексти карток за slug кейсу (англійською). Для кейсу, якого тут немає, картка бере дані з Keystatic.
+      cards: {
+        norda: {
+          label: "MOBILE APP",
+          title: "NORDA",
+          description:
+            "I designed a travel app that helps travellers choose places within their budget and build a day-by-day itinerary.",
+          meta: "UX Research · UI Design · 2026",
+        },
+        "romolini-redesign": {
+          label: "WEBSITE REDESIGN",
+          title: "Romolini Immobiliare",
+          description:
+            "I redesigned the catalogue, filters and property pages so buyers can explore Italian villas, compare their layouts and request a private viewing.",
+          meta: "UX/UI Design · 2026",
+        },
+        rentflow: {
+          label: "B2B SAAS",
+          title: "RentFlow",
+          description:
+            "I designed a workspace for property managers to spot overdue rent, review payment history and follow up with tenants.",
+          meta: "UX Research · UX/UI Design · 2026",
+        },
+      } as Record<string, WorkCardText>,
+    },
     workSection: {
       number: "03",
       label: "Expertise",
@@ -134,7 +166,14 @@ export const home = {
         { label: "Далі", value: "junior-позиція або стажування" },
       ],
     },
-    selectedWork: { number: "01", label: "Роботи", openCase: "Відкрити кейс", allWork: "Усі роботи" },
+    // Тексти карток українською поки не задані: картки беруть дані з Keystatic.
+    selectedWork: {
+      number: "01",
+      label: "Роботи",
+      openCase: "Відкрити кейс",
+      allWork: "Усі роботи",
+      cards: {} as Record<string, WorkCardText>,
+    },
     workSection: {
       number: "03",
       label: "Спеціалізація",
