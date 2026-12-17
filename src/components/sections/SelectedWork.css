@@ -1,0 +1,56 @@
+/*
+ * Блок «Work» на головній: стопка широких карток. Усі розміри й кольори з токенів
+ * (var(--spacing-*), var(--color-*), var(--radius-*)).
+ * Ширші за 1024 px (від 64.0625rem): картка в дві частини (текст ≈38%, обкладинка ≈62%), а за відсутності
+ * prefers-reduced-motion ще й sticky-стопка: наступна картка наїжджає на попередню, попередня трохи
+ * зменшується й тьмяніє (--p від 0 до 1 виставляє SelectedWork.tsx за прокруткою).
+ * До 1024 px включно: звичайні блоки одна під одною, обкладинка зверху, текст знизу, без ефекту стопки.
+ */
+
+.sw__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-6);
+  transform-origin: top center;
+}
+
+/* Обкладинка на вузькому екрані над текстом. */
+.sw__cover {
+  order: -1;
+}
+
+/* Контурний курсивний номер, як у списку кейсів на /work. */
+.sw__num {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-ink-muted);
+}
+
+@media (min-width: 64.0625rem) {
+  .sw__inner {
+    grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
+    column-gap: 0;
+    align-items: center;
+  }
+
+  /* Текстова колонка: внутрішній відступ ліворуч і праворуч 3rem, весь блок по центру картки. */
+  .sw__text {
+    padding-inline: calc(var(--spacing-8) * 1.5);
+  }
+
+  .sw__cover {
+    order: 0;
+  }
+}
+
+@media (min-width: 64.0625rem) and (prefers-reduced-motion: no-preference) {
+  .sw__card {
+    position: sticky;
+    top: calc(var(--spacing-header) + var(--spacing-6) + var(--i, 0) * var(--spacing-3));
+  }
+
+  .sw__inner {
+    transform: scale(calc(1 - var(--p, 0) * 0.05));
+    opacity: calc(1 - var(--p, 0) * 0.5);
+    will-change: transform, opacity;
+  }
+}

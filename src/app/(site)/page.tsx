@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { HomeScreen } from "../HomeScreen";
+import { getCases } from "./work/getCases";
 import { shareImage } from "./shareImage";
 
 const title = "Victoria Mudrytska | UX/UI Designer";
@@ -12,6 +13,8 @@ export const metadata: Metadata = {
   openGraph: { title, description, type: "website", images: [shareImage] },
 };
 
-export default function Home() {
-  return <HomeScreen />;
+export default async function Home() {
+  // Опубліковані кейси з Keystatic для блоку «Selected work».
+  const cases = await getCases();
+  return <HomeScreen cases={cases} />;
 }

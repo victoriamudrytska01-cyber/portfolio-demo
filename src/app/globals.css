@@ -47,6 +47,11 @@
   --text-heading--line-height: 1.336;
   --text-heading--letter-spacing: 0;
   --text-heading--font-weight: 400;
+  /* Назва проєкту на картці блоку Work на головній (text-work-name): від 32 px (≈33 px на 1440 px) до 48 px, «Romolini Immobiliare» в один рядок */
+  --text-work-name: clamp(2rem, 2.3vw, 3rem);
+  --text-work-name--line-height: 1.25;
+  --text-work-name--letter-spacing: 0;
+  --text-work-name--font-weight: 400;
   --text-display: clamp(4.5rem, 4.92vw, 5.9375rem);
   --text-display--line-height: 1.37;
   --text-display--letter-spacing: 0;

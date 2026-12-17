@@ -17,7 +17,7 @@ export const home = {
     status: "Looking for a junior position or internship.",
     art: "Paper ribbon shaped like the letters VM",
     aboutSection: {
-      number: "01",
+      number: "02",
       // Посилання під фактами на сторінку /about.
       moreLink: "More about me",
       title: "Clarity in mind.",
@@ -34,8 +34,10 @@ export const home = {
         { label: "Next", value: "Junior role or internship" },
       ],
     },
+    // Блок «Work» під першим екраном: підпис, посилання на кейс і кнопка на /work (самі кейси з Keystatic).
+    selectedWork: { number: "01", label: "Work", openCase: "Open case", allWork: "All work" },
     workSection: {
-      number: "02",
+      number: "03",
       label: "Expertise",
       title: "Thoughtful flows.",
       italic: "Distinctive interfaces.",
@@ -58,7 +60,7 @@ export const home = {
       footer: "Designed in Figma. Considered at every scale.",
     },
     contactSection: {
-      number: "03",
+      number: "04",
       label: "Contact",
       title: "The next",
       italic: "chapter.",
@@ -116,7 +118,7 @@ export const home = {
     status: "Шукаю junior-позицію або стажування.",
     art: "Паперова стрічка у формі літер VM",
     aboutSection: {
-      number: "01",
+      number: "02",
       moreLink: "Більше про мене",
       title: "Ясність у думках.",
       italic: "Характер у деталях.",
@@ -132,8 +134,9 @@ export const home = {
         { label: "Далі", value: "junior-позиція або стажування" },
       ],
     },
+    selectedWork: { number: "01", label: "Роботи", openCase: "Відкрити кейс", allWork: "Усі роботи" },
     workSection: {
-      number: "02",
+      number: "03",
       label: "Спеціалізація",
       title: "Продумані флоу.",
       italic: "Виразні інтерфейси.",
@@ -156,7 +159,7 @@ export const home = {
       footer: "Створено у Figma. Продумано на кожному розмірі.",
     },
     contactSection: {
-      number: "03",
+      number: "04",
       label: "Контакти",
       title: "Наступна",
       italic: "глава.",
