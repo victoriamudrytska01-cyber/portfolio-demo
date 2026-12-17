@@ -23,8 +23,10 @@ export type WorkCardProps = Omit<ComponentProps<typeof Link>, "href" | "children
 
 const card =
   "group block w-full overflow-hidden rounded-card border border-line bg-surface font-sans " +
-  "transition hover:border-ink-muted " +
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "transition duration-200 ease-out hover:border-ink-muted " +
+  // Стани на Tailwind: наведення й натискання плавні (200 мс); контур фокусу з клавіатури з'являється одразу, відступ 2 px.
+  "motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-98 " +
+  "outline-0 outline-offset-2 outline-accent focus-visible:outline-2";
 
 /**
  * Картка роботи: обкладинка, назва, короткий опис. Уся картка є посиланням.
@@ -55,7 +57,7 @@ export function WorkCard({
       </div>
       <div className="flex flex-col gap-2 p-6">
         {meta ? <p className="text-caption text-ink-muted">{meta}</p> : null}
-        <h3 className="text-lead font-medium text-ink transition group-hover:text-accent">
+        <h3 className="text-lead font-medium text-ink transition duration-200 ease-out group-hover:text-accent">
           {title}
         </h3>
         <p className="line-clamp-3 text-body text-ink-muted">{description}</p>

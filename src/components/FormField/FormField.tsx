@@ -23,12 +23,14 @@ export type FormFieldProps = Omit<ComponentProps<"input">, "id" | "disabled"> & 
 
 const inputBase =
   "w-full rounded-control border bg-surface px-4 py-3 font-sans text-body text-ink " +
-  "placeholder:text-ink-muted transition " +
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent " +
+  "placeholder:text-ink-muted transition duration-200 ease-out " +
+  // Стани на Tailwind: межа плавно реагує на наведення, фокус і натискання (200 мс); контур фокусу з'являється одразу, відступ 2 px.
+  "outline-0 outline-offset-2 focus-visible:outline-2 " +
   "aria-disabled:cursor-not-allowed aria-disabled:border-line aria-disabled:bg-canvas aria-disabled:text-ink-muted";
 
-const borderDefault = "border-line not-aria-disabled:hover:border-ink-muted";
-const borderInvalid = "border-danger";
+const borderDefault =
+  "border-line outline-accent not-aria-disabled:hover:border-ink-muted not-aria-disabled:focus-visible:border-accent not-aria-disabled:active:border-accent";
+const borderInvalid = "border-danger outline-danger";
 
 /**
  * Текстове поле з підписом. Докладний опис, стани й приклад: вкладка Docs у Storybook.

@@ -22,14 +22,16 @@ export type ButtonProps = Omit<ComponentProps<"button">, "disabled"> & {
 };
 
 const base =
-  "btn-fx group inline-flex items-center justify-center whitespace-nowrap rounded-control border font-sans transition " +
-  "focus-visible:outline-2 focus-visible:outline-offset-2 " +
+  "btn-fx group inline-flex items-center justify-center whitespace-nowrap rounded-control border font-sans transition duration-200 ease-out " +
+  // Стани на Tailwind: наведення й натискання плавні (200 мс); контур фокусу з клавіатури з'являється одразу (без transition для outline), відступ завжди 2 px.
+  "outline-0 outline-offset-2 focus-visible:outline-2 " +
+  "not-aria-disabled:hover:-translate-y-px not-aria-disabled:active:translate-y-0 not-aria-disabled:active:scale-95 " +
   "aria-disabled:cursor-not-allowed aria-disabled:border-line aria-disabled:bg-canvas aria-disabled:text-ink-muted";
 
 const variants = {
   // Контур фокусу кольору фону, на якому стоїть кнопка: primary на canvas, secondary на світлому (accent).
-  primary: "btn-fx--primary border-accent bg-accent font-medium text-canvas focus-visible:outline-accent",
-  secondary: "btn-fx--secondary border-canvas bg-canvas font-normal text-ink focus-visible:outline-canvas",
+  primary: "btn-fx--primary border-accent bg-accent font-medium text-canvas outline-accent",
+  secondary: "btn-fx--secondary border-canvas bg-canvas font-normal text-ink outline-canvas",
 } as const;
 
 const sizes = {
