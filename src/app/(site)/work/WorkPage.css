@@ -288,3 +288,27 @@
 .screens--end {
   justify-content: end;
 }
+
+/*
+ * Орбіта /work від lg: підписи точок і центральна картка (назва, «Open case») ростуть разом з орбітою.
+ * .wo-scale робить фігуру контейнером за шириною, розміри беруться в одиницях cqw від її ширини
+ * (орбіта 700 px: підпис ≈15 px, назва ≈21 px). Знизу межі з токенів, щоб на малих орбітах текст не дрібнішав.
+ */
+@media (min-width: 64rem) {
+  .wo-scale {
+    container-type: inline-size;
+  }
+
+  .wo-label {
+    width: max(var(--spacing-orbit-label), 16cqw);
+    font-size: clamp(var(--text-small), 2.2cqw, var(--text-hero-lead));
+  }
+
+  .wo-name {
+    font-size: clamp(var(--text-lead), 3cqw, var(--text-heading));
+  }
+
+  .wo-open {
+    font-size: clamp(var(--text-small), 2.2cqw, var(--text-hero-lead));
+  }
+}

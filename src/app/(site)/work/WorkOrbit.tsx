@@ -83,7 +83,7 @@ export function WorkOrbit({ cases, shortNames, label, openCase, clickHint }: Wor
   const current = cases[selected];
 
   return (
-    <figure ref={ref} className="wo mx-auto w-full max-w-orbit px-6 md:px-8 lg:mr-0 lg:ml-auto lg:max-w-orbit-fit lg:px-0">
+    <figure ref={ref} className="wo wo-scale mx-auto w-full max-w-orbit px-6 md:px-8 lg:mr-0 lg:ml-auto lg:max-w-orbit-fit lg:px-0">
       <div role="group" aria-label={label} className="relative aspect-square w-full">
         <OrbitRings />
         {pulse > 0 ? (
@@ -139,10 +139,10 @@ export function WorkOrbit({ cases, shortNames, label, openCase, clickHint }: Wor
                   i === selected ? "visible opacity-100" : "invisible opacity-0"
                 }`}
               >
-                <p className="font-serif text-lead text-ink">{c.name}</p>
+                <p className="wo-name font-serif text-lead text-ink">{c.name}</p>
                 <Link
                   href={`/work/${c.slug}/`}
-                  className={`pointer-events-auto font-sans text-small uppercase tracking-widest text-ink underline decoration-1 underline-offset-4 hover:text-accent ${focusRing}`}
+                  className={`wo-open pointer-events-auto font-sans text-small uppercase tracking-widest text-ink underline decoration-1 underline-offset-4 hover:text-accent ${focusRing}`}
                 >
                   {openCase} <span aria-hidden="true">→</span>
                 </Link>
@@ -176,7 +176,7 @@ export function WorkOrbit({ cases, shortNames, label, openCase, clickHint }: Wor
                   />
                   <span
                     aria-hidden="true"
-                    className={`absolute top-full -mt-2 left-1/2 w-orbit-label -translate-x-1/2 text-center font-sans text-small uppercase tracking-widest ${
+                    className={`wo-label absolute top-full -mt-2 left-1/2 w-orbit-label -translate-x-1/2 text-center font-sans text-small uppercase tracking-widest ${
                       on ? "text-ink" : "text-ink-muted"
                     }`}
                   >

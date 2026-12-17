@@ -208,8 +208,8 @@
   --container-prose: 45rem;
   /* Найбільша ширина орбіти на /work (max-w-orbit): 816 px */
   --container-orbit: 51rem;
-  /* Орбіта /work від lg (lg:max-w-orbit-fit): на 5% менша за 816 px і не вища за перший екран (висота вікна без шапки, відступів і підпису) */
-  --container-orbit-fit: min(48.45rem, calc((100svh - 14rem) * 0.95));
+  /* Орбіта /work від lg (lg:max-w-orbit-fit): до 896 px і не вища за перший екран (висота вікна без шапки, відступів і підпису) */
+  --container-orbit-fit: min(56rem, calc(100svh - 12rem));
   /* Колонка тексту hero на /work (max-w-hero-text): 640 px */
   --container-hero-text: 40rem;
   /* Ширина вмісту сторінки кейсу (max-w-case): 72rem, обкладинка в першому екрані й текст блока (max-w-cover): 32rem */
