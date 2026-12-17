@@ -9,6 +9,28 @@ const DURATION = 0.75;
 /** Момент появи: верх елемента досяг цієї частини висоти вікна. */
 const START = "clamp(top 90%)";
 
+/** Скільки максимум чекаємо завантаження картинки перед появою, мс (щоб поява не зависла). */
+const IMAGE_WAIT = 1500;
+
+/** Проміс: усі картинки всередині елемента завантажені (або помилка, або минув IMAGE_WAIT). */
+const imagesReady = (root: HTMLElement) => {
+  const pending = Array.from(root.querySelectorAll("img")).filter((img) => !img.complete);
+  if (pending.length === 0) return Promise.resolve();
+  return new Promise<void>((resolve) => {
+    let left = pending.length;
+    const done = () => {
+      left -= 1;
+      if (left <= 0) resolve();
+    };
+    pending.forEach((img) => {
+      img.loading = "eager"; // відкладена картинка вантажиться одразу, а не чекає наближення до екрана
+      img.addEventListener("load", done, { once: true });
+      img.addEventListener("error", done, { once: true });
+    });
+    window.setTimeout(resolve, IMAGE_WAIT);
+  });
+};
+
 /**
  * Поява елементів при прокрутці (GSAP ScrollTrigger). Кожен елемент з'являється один раз.
  * Корінь (`main` сторінки або `footer`) має `data-scroll-root` і ref, що передається сюди.
@@ -50,20 +72,67 @@ export function useScrollReveal(root: RefObject<HTMLElement | null>) {
           else if (wide && kind === "right") gsap.set(n, { opacity: 0, x: side });
           else gsap.set(n, { opacity: 0, y: rise });
         });
+        // Розкриття фото, що лежать усередині блоків з data-reveal (картки кейсів): стартують разом зі
+        // своєю карткою (а не від власного тригера, що спрацьовував пізніше за картку), коли картинка вже завантажена.
+        const STAGGER = 0.12;
+        const photoReveal = new Map<HTMLElement, gsap.core.Tween>();
+        const drift = token("--spacing-6");
+        const photos = pick('[data-scroll="photo"]');
+        photos.forEach((f) => {
+          const reveal = gsap.from(f, {
+            opacity: 0,
+            clipPath: "inset(0% 0% 100% 0%)",
+            duration: DURATION,
+            ease: "power2.inOut",
+            clearProps: "opacity,clipPath",
+            paused: true,
+          });
+          photoReveal.set(f, reveal);
+          // Легкий рух за скролом (рухається вся рамка, картинка не обрізається).
+          if (drift !== 0) {
+            gsap.fromTo(
+              f,
+              { y: drift },
+              {
+                y: `-${drift}`,
+                ease: "none",
+                scrollTrigger: { trigger: f, start: "top bottom", end: "bottom top", scrub: true },
+              },
+            );
+          }
+          // Фото поза картками з data-reveal з'являється від власного тригера.
+          if (!f.closest("[data-reveal]")) {
+            ScrollTrigger.create({
+              trigger: f,
+              start: START,
+              onEnter: () => imagesReady(f).then(() => reveal.play()),
+            });
+          }
+        });
+
         if (items.length) {
           ScrollTrigger.batch(items, {
             start: START,
             interval: 0.1,
-            onEnter: (batch) =>
-              gsap.to(batch, {
-                opacity: 1,
-                x: 0,
-                y: 0,
-                duration: DURATION,
-                ease: "power3.out",
-                stagger: 0.12,
-                clearProps: "opacity,transform",
-              }),
+            onEnter: (batch) => {
+              // Чекаємо картинки (до 1,5 с), щоб картка й фото з'являлись разом, а не фото з запізненням.
+              Promise.all(batch.map((n) => imagesReady(n as HTMLElement))).then(() => {
+                gsap.to(batch, {
+                  opacity: 1,
+                  x: 0,
+                  y: 0,
+                  duration: DURATION,
+                  ease: "power3.out",
+                  stagger: STAGGER,
+                  clearProps: "opacity,transform",
+                });
+                batch.forEach((n, i) => {
+                  n.querySelectorAll<HTMLElement>('[data-scroll="photo"]').forEach((f) => {
+                    photoReveal.get(f)?.delay(i * STAGGER).play();
+                  });
+                });
+              });
+            },
           });
         }
 
@@ -80,30 +149,6 @@ export function useScrollReveal(root: RefObject<HTMLElement | null>) {
             clearProps: "opacity,transform",
             scrollTrigger: { trigger: h, start: START, toggleActions: "play none none none" },
           });
-        });
-
-        // Фото: розкриття згори вниз і легкий рух за скролом (рухається вся рамка, картинка не обрізається).
-        const drift = token("--spacing-6");
-        pick('[data-scroll="photo"]').forEach((f) => {
-          gsap.from(f, {
-            opacity: 0,
-            clipPath: "inset(0% 0% 100% 0%)",
-            duration: DURATION,
-            ease: "power2.inOut",
-            clearProps: "opacity,clipPath",
-            scrollTrigger: { trigger: f, start: START, toggleActions: "play none none none" },
-          });
-          if (drift !== 0) {
-            gsap.fromTo(
-              f,
-              { y: drift },
-              {
-                y: `-${drift}`,
-                ease: "none",
-                scrollTrigger: { trigger: f, start: "top bottom", end: "bottom top", scrub: true },
-              },
-            );
-          }
         });
 
         // Лінії малюються зліва направо (CSS читає змінну --p).

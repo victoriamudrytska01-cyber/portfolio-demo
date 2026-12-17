@@ -118,6 +118,9 @@ export function WorkScreen({ cases }: { cases: WorkCase[] }) {
                     width={c.coverSize?.width ?? 1600}
                     height={c.coverSize?.height ?? 1251}
                     sizes="(min-width: 1024px) 58vw, 100vw"
+                    // Обкладинки перших двох карток вантажаться одразу (поза першим екраном, але поруч), решта по мірі наближення.
+                    loading={i < 2 ? "eager" : "lazy"}
+                    fetchPriority={i < 2 ? "high" : "auto"}
                     className="h-auto w-full"
                   />
                 </Link>
