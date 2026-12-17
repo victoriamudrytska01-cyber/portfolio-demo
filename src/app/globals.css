@@ -254,3 +254,29 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
 }
+
+/*
+ * Поява першого екрана (src/lib/useIntro.ts): до запуску анімації елементи з data-intro сховані,
+ * тож екран не блимає. Хук виставляє початковий стан GSAP і лише тоді додає data-intro-ready.
+ * Запобіжник: якщо скрипт не запрацював, через 1,5 с усе показується само.
+ */
+[data-intro-root]:not([data-intro-ready]) [data-intro] {
+  opacity: 0;
+  animation: intro-failsafe 0.01s 1.5s forwards;
+}
+
+[data-intro-root]:not([data-intro-ready]) [data-intro="media"] {
+  clip-path: inset(0% 0% 100% 0%);
+}
+
+@keyframes intro-failsafe {
+  to {
+    opacity: 1;
+    clip-path: inset(0% 0% 0% 0%);
+  }
+}
+
+/* Слово заголовка для появи по словах (SplitWords): окремий блок у рядку, щоб його можна зсувати. */
+[data-intro-word] {
+  display: inline-block;
+}

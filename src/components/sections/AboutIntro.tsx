@@ -2,6 +2,7 @@ import Image from "next/image";
 import portrait from "@/assets/portrait.jpg";
 import { name } from "@/content/home";
 import type { AboutContent } from "@/content/about";
+import { SplitWords } from "@/lib/SplitWords";
 import { AboutOrbits } from "./AboutOrbits";
 import "./AboutPage.css";
 
@@ -19,7 +20,6 @@ type AboutIntroProps = {
  */
 export function AboutIntro({ t }: AboutIntroProps) {
   const i = t.intro;
-  const delay = (n: number) => ({ "--i": n }) as React.CSSProperties;
   return (
     <section
       id="about-intro"
@@ -28,7 +28,7 @@ export function AboutIntro({ t }: AboutIntroProps) {
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-x-8">
         <div className="ab-art order-first md:w-ribbon lg:order-last lg:col-span-5 lg:col-start-8 lg:w-7/8 lg:justify-self-end">
           <AboutOrbits />
-          <div className="ab-photo relative z-10 aspect-portrait overflow-hidden border border-line">
+          <div data-intro="media" className="ab-photo relative z-10 aspect-portrait overflow-hidden border border-line">
             <Image
               src={portrait}
               alt={i.photoAlt}
@@ -42,29 +42,26 @@ export function AboutIntro({ t }: AboutIntroProps) {
 
         <div className="ab-copy lg:col-span-7 lg:col-start-1 lg:pt-3">
           <p
-            data-reveal
-            className="ab-reveal ab-role font-sans text-caption uppercase tracking-widest text-ink-muted"
+            data-intro="label"
+            className="ab-role font-sans text-caption uppercase tracking-widest text-ink-muted"
           >
             {i.role}
           </p>
           <p
-            data-reveal
-            style={delay(1)}
-            className="ab-reveal ab-name mt-4 font-serif text-heading italic text-ink"
+            data-intro="label"
+            className="ab-name mt-4 font-serif text-heading italic text-ink"
           >
             {name}
           </p>
           <h1
-            data-reveal
-            style={delay(2)}
-            className="ab-reveal ab-h1 mt-3 font-serif text-heading font-normal text-ink"
+            data-intro="title"
+            className="ab-h1 mt-3 font-serif text-heading font-normal text-ink"
           >
-            {i.title}
+            <SplitWords text={i.title} />
           </h1>
           <p
-            data-reveal
-            style={delay(3)}
-            className="ab-reveal ab-lead mt-6 font-sans text-body text-ink md:text-lead"
+            data-intro="text"
+            className="ab-lead mt-6 font-sans text-body text-ink md:text-lead"
           >
             {i.text}
           </p>

@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useRef } from "react";
 import { useReveal } from "@/components/sections/useReveal";
 import { useLanguage } from "@/content/useLanguage";
+import { SplitWords } from "@/lib/SplitWords";
+import { useIntro } from "@/lib/useIntro";
 import { orbitShortNames, workPage } from "@/content/work";
 import { WorkOrbit } from "./WorkOrbit";
 import "./WorkPage.css";
@@ -40,21 +42,26 @@ export function WorkScreen({ cases }: { cases: WorkCase[] }) {
   const t = workPage[language];
   const ref = useRef<HTMLElement>(null);
   useReveal(ref, "wk--motion");
+  useIntro(ref);
 
   return (
-    <main ref={ref} className="overflow-x-clip">
+    <main ref={ref} data-intro-root className="overflow-x-clip">
       <section className="px-4 pt-stack pb-8 md:px-gutter md:pb-stack">
         <div className="wk-hero grid grid-cols-1 gap-8">
           {/* Ліва колонка: один компактний блок з однаковими відступами (32), 40rem, від lg вирівняний по
               верху й опущений на ≈9,8% висоти hero (lg:top-59/600), без розтягування й притискання донизу. */}
           <div className="flex max-w-hero-text flex-col gap-8 lg:col-start-1 lg:row-start-1 lg:gap-stack lg:self-center">
-            <h1 className="font-serif text-heading font-normal text-ink lg:text-hero">
-              <span className="block">{t.title}</span>
-              <span className="block italic">{t.italic}</span>
+            <h1 data-intro="title" className="font-serif text-heading font-normal text-ink lg:text-hero">
+              <span className="block">
+                <SplitWords text={t.title} />
+              </span>
+              <span className="block italic">
+                <SplitWords text={t.italic} />
+              </span>
             </h1>
-            <p className="text-pretty font-sans text-body text-ink md:text-lead lg:text-hero-lead">{t.lead}</p>
-            <p className="text-pretty font-sans text-body text-ink-muted lg:text-hero-body">{t.text}</p>
-            <dl className="flex flex-wrap justify-between gap-x-6 gap-y-4 border-t border-line pt-8 lg:pt-stack">
+            <p data-intro="text" className="text-pretty font-sans text-body text-ink md:text-lead lg:text-hero-lead">{t.lead}</p>
+            <p data-intro="text" className="text-pretty font-sans text-body text-ink-muted lg:text-hero-body">{t.text}</p>
+            <dl data-intro="text" className="flex flex-wrap justify-between gap-x-6 gap-y-4 border-t border-line pt-8 lg:pt-stack">
               <div className="flex flex-col gap-2">
                 <dt className={`${caps} lg:text-hero-caption`}>{t.casesLabel}</dt>
                 <dd className="font-sans text-body text-ink lg:text-hero-body">{cases.length}</dd>
@@ -71,7 +78,7 @@ export function WorkScreen({ cases }: { cases: WorkCase[] }) {
           </div>
 
           {cases.length > 0 ? (
-            <div className="lg:col-start-2 lg:row-start-1 lg:self-start">
+            <div data-intro="visual" className="lg:col-start-2 lg:row-start-1 lg:self-start">
               <WorkOrbit
                 cases={cases}
                 shortNames={Object.fromEntries(

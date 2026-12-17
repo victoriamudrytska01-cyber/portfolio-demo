@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import { About } from "@/components/sections/About";
 import { Contacts } from "@/components/sections/Contacts";
 import { Hero } from "@/components/sections/Hero";
@@ -8,6 +9,7 @@ import { Work } from "@/components/sections/Work";
 import type { WorkCase } from "@/app/(site)/work/WorkScreen";
 import { home } from "@/content/home";
 import { useLanguage } from "@/content/useLanguage";
+import { useIntro } from "@/lib/useIntro";
 
 /**
  * Головна сторінка: секції hero, about, work і contacts. Шапка (id `top`) і футер (id `footer`)
@@ -16,13 +18,15 @@ import { useLanguage } from "@/content/useLanguage";
 export function HomeScreen({ cases }: { cases: WorkCase[] }) {
   const [language] = useLanguage();
   const t = home[language];
+  const ref = useRef<HTMLElement>(null);
+  useIntro(ref);
 
   const goTo = (hash: string) => () => {
     window.location.hash = hash;
   };
 
   return (
-    <main>
+    <main ref={ref} data-intro-root>
       <Hero t={t} onCta={goTo("#contacts")} />
       <SelectedWork t={t} cases={cases} />
       <About t={t} />

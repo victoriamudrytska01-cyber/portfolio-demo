@@ -9,6 +9,8 @@ import { about } from "@/content/about";
 import { home } from "@/content/home";
 import { useLanguage } from "@/content/useLanguage";
 import { workCase } from "@/content/work";
+import { SplitWords } from "@/lib/SplitWords";
+import { useIntro } from "@/lib/useIntro";
 import type { WorkCase } from "../WorkScreen";
 import "../WorkPage.css";
 
@@ -61,6 +63,7 @@ export function CaseScreen({
   const t = workCase[language];
   const ref = useRef<HTMLElement>(null);
   useReveal(ref, "wk--motion");
+  useIntro(ref);
 
   // Назва й subtitle понад 3 рядки: зменшуємо назву (`text-case-name-sm`), щоб верх вмістився в перший екран.
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -107,33 +110,41 @@ export function CaseScreen({
   }, [data.tags, language]);
 
   return (
-    <main ref={ref} className="overflow-x-clip">
+    <main ref={ref} data-intro-root className="overflow-x-clip">
       <article className="px-4 md:px-gutter">
         <header className="grid grid-cols-1 gap-8 py-8 md:py-stack lg:min-h-fold lg:grid-cols-12 lg:items-stretch lg:gap-x-8 lg:pb-bottom">
           <div className="flex flex-col justify-between gap-8 lg:col-span-5">
             <div className="flex flex-col gap-6 lg:justify-center lg:flex-1">
-              <p className={label}>
+              <p data-intro="label" className={label}>
                 <span className="font-bold text-ink">{pad(index)}</span>
                 <span className="px-2">/</span>
                 {t.caseStudy}
               </p>
               <h1
                 ref={titleRef}
+                data-intro="title"
                 className={`break-words font-serif font-normal text-ink ${compact ? "text-case-name-sm" : "text-case-name"}`}
               >
-                <span className="block">{data.name}</span>
-                {data.subtitle ? <span className="block italic">{data.subtitle}</span> : null}
+                <span className="block">
+                  <SplitWords text={data.name} />
+                </span>
+                {data.subtitle ? (
+                  <span className="block italic">
+                    <SplitWords text={data.subtitle} />
+                  </span>
+                ) : null}
               </h1>
-              <p className="max-w-desc font-sans text-body text-ink lg:text-case-lead">{data.shortDescription}</p>
+              <p data-intro="text" className="max-w-desc font-sans text-body text-ink lg:text-case-lead">{data.shortDescription}</p>
               <Link
                 href="/work/"
+                data-intro="action"
                 className={`inline-flex items-center gap-2 self-start font-sans text-case-label uppercase tracking-widest text-ink-muted underline decoration-1 underline-offset-4 hover:text-ink ${focusRing}`}
               >
                 <span aria-hidden="true">←</span>
                 {t.allWork}
               </Link>
             </div>
-            <dl className="case-facts flex flex-wrap items-start gap-x-6 gap-y-4 border-t border-line pt-6 lg:-mr-8 lg:flex-nowrap">
+            <dl data-intro="action" className="case-facts flex flex-wrap items-start gap-x-6 gap-y-4 border-t border-line pt-6 lg:-mr-8 lg:flex-nowrap">
               {facts.map((f) => (
                 <div key={f.label} className="flex flex-col justify-start gap-2 lg:whitespace-nowrap">
                   <dt className={label}>{f.label}</dt>
@@ -173,6 +184,7 @@ export function CaseScreen({
                 height={data.coverSize.height}
                 sizes="(min-width: 1024px) 736px, 100vw"
                 priority
+                data-intro="media"
                 className="h-auto w-full max-w-cover-lg border border-line"
               />
             </div>

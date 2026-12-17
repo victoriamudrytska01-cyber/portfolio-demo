@@ -10,6 +10,7 @@ import { useReveal } from "@/components/sections/useReveal";
 import { about } from "@/content/about";
 import { home } from "@/content/home";
 import { useLanguage } from "@/content/useLanguage";
+import { useIntro } from "@/lib/useIntro";
 
 /**
  * Сторінка «Про мене»: п'ять секцій (about-intro, about-work «02», about-approach «03», about-facts,
@@ -20,11 +21,12 @@ export function AboutScreen() {
   const [language] = useLanguage();
   const ref = useRef<HTMLElement>(null);
   useReveal(ref, "ab--motion");
+  useIntro(ref);
 
   const t = about[language];
 
   return (
-    <main ref={ref}>
+    <main ref={ref} data-intro-root>
       <AboutIntro t={t} />
       <AboutWork t={t} />
       <AboutApproach t={t} />
