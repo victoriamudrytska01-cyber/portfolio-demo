@@ -4,6 +4,7 @@ import { cacheLife } from "next/cache";
 import { createReader } from "@keystatic/core/reader";
 import React, { createElement, type ReactNode } from "react";
 import keystaticConfig from "../../../../../keystatic.config";
+import { CaseLabel } from "./CaseLabel";
 import { publicImageSize } from "./imageSize";
 
 const { Node: AstNode } = Markdoc.Ast;
@@ -398,7 +399,7 @@ export async function CaseBody({ slug }: { slug: string }) {
                     {/* Від lg група (підпис і схема) притиснута вправо, підпис по лівому краю схеми, верх
                         підпису на рівні верху цифри; схема вписується в висоту колонки з текстом. */}
                     <div className="flex flex-col gap-3 case-flow lg:absolute lg:bottom-0 lg:inset-x-0 lg:mx-auto lg:w-fit lg:max-w-full">
-                      <p className={`${microLabel} lg:absolute lg:bottom-full lg:left-0 lg:mb-3 lg:whitespace-nowrap`}>User flow</p>
+                      <CaseLabel name="userFlow" className={`${microLabel} lg:absolute lg:bottom-full lg:left-0 lg:mb-3 lg:whitespace-nowrap`} />
                       {others.map((img, i) => (
                         <Image
                           key={i}
@@ -438,7 +439,7 @@ export async function CaseBody({ slug }: { slug: string }) {
             </div>
             {mixed ? (
               <div className="mt-8 flex flex-col gap-3 md:mt-block">
-                <p className={microLabel}>Wireframes</p>
+                <CaseLabel name="wireframes" className={microLabel} />
                 <WireframeGrid phones={phones} />
               </div>
             ) : null}

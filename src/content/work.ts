@@ -55,6 +55,8 @@ export const workCase = {
     yearLabel: "Year",
     topicsLabel: "Topics",
     otherWork: "Other work",
+    userFlow: "User flow",
+    wireframes: "Wireframes",
   },
   UA: {
     caseStudy: "Кейс",
@@ -63,5 +65,7 @@ export const workCase = {
     yearLabel: "Рік",
     topicsLabel: "Теми",
     otherWork: "Інші роботи",
+    userFlow: "Користувацький шлях",
+    wireframes: "Вайфрейми",
   },
 } satisfies Record<Language, Record<string, string>>;
