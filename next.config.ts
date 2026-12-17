@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR ?? ".next",
   // Слеш у кінці адреси лишається: без нього /storybook/ перенаправляється на /storybook, і Storybook не знаходить свої файли.
   trailingSlash: true,
+  // Keystatic сам розбирає адресу: з «setup/» виходить два сегменти, і /keystatic/setup/ показує «Not found».
+  // Тому Next не перенаправляє адреси на варіант зі слешем, а для сторінок сайту це робить src/proxy.ts.
+  skipTrailingSlashRedirect: true,
   // Next не віддає index.html для теки в public, тож адресу /storybook/ переписуємо на файл Storybook.
   async rewrites() {
     return [
