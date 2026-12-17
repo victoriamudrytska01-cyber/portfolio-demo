@@ -71,7 +71,7 @@ export function WorkScreen({ cases }: { cases: WorkCase[] }) {
           </div>
 
           {cases.length > 0 ? (
-            <div className="lg:col-span-11 lg:col-start-10 lg:row-start-1 lg:self-start">
+            <div className="lg:col-span-11 lg:col-start-10 lg:row-start-1 lg:flex lg:justify-end lg:self-start">
               <WorkOrbit
                 cases={cases}
                 shortNames={Object.fromEntries(

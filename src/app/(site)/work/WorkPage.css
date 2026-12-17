@@ -295,8 +295,16 @@
  * (орбіта 700 px: підпис ≈15 px, назва ≈21 px). Знизу межі з токенів, щоб на малих орбітах текст не дрібнішав.
  */
 @media (min-width: 64rem) {
+  /* Ширина орбіти: колонка + 2rem ліворуч (проміжок до тексту) + вихід у праве бічне поле (лишається 1rem до краю екрана), не більше --container-orbit-fit. Обгортка в WorkScreen.tsx flex з justify-end, тож відємний margin-right зсуває орбіту вправо. */
   .wo-scale {
     container-type: inline-size;
+    width: min(calc(100% + var(--spacing-8) + var(--spacing-gutter) - var(--spacing-4)), var(--container-orbit-fit));
+    flex-shrink: 0;
+    margin-right: calc(var(--spacing-4) - var(--spacing-gutter));
+  }
+
+  .wo-scale figcaption {
+    font-size: clamp(var(--text-caption), 1.9cqw, var(--text-hero-body));
   }
 
   .wo-label {
