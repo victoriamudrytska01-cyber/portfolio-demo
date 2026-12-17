@@ -2,13 +2,11 @@
 
 import type { RefObject } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
+import { token } from "@/lib/tokens";
 
 /** Найдовша дозволена поява першого екрана, секунди. */
 const MAX_DURATION = 1.5;
 
-/** Значення токена @theme (наприклад `--spacing-6`) для зсуву; без токена зсуву немає. */
-const token = (name: string) =>
-  getComputedStyle(document.documentElement).getPropertyValue(name).trim() || 0;
 
 /**
  * Поява першого екрана при відкритті сторінки (GSAP, один таймлайн до 1,5 с).

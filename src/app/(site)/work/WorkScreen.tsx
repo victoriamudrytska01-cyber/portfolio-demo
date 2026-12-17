@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
-import { useReveal } from "@/components/sections/useReveal";
+import { useScrollReveal } from "@/lib/useScrollReveal";
 import { useLanguage } from "@/content/useLanguage";
 import { SplitWords } from "@/lib/SplitWords";
 import { useIntro } from "@/lib/useIntro";
@@ -41,11 +41,11 @@ export function WorkScreen({ cases }: { cases: WorkCase[] }) {
   const [language] = useLanguage();
   const t = workPage[language];
   const ref = useRef<HTMLElement>(null);
-  useReveal(ref, "wk--motion");
+  useScrollReveal(ref);
   useIntro(ref);
 
   return (
-    <main ref={ref} data-intro-root className="overflow-x-clip">
+    <main ref={ref} data-intro-root data-scroll-root className="overflow-x-clip">
       <section className="px-4 pt-stack pb-8 md:px-gutter md:pb-stack">
         <div className="wk-hero grid grid-cols-1 gap-8">
           {/* Ліва колонка: один компактний блок з однаковими відступами (32), 40rem, від lg вирівняний по
@@ -100,12 +100,13 @@ export function WorkScreen({ cases }: { cases: WorkCase[] }) {
             return (
               <li
                 key={c.slug}
+                data-line
                 className="grid grid-cols-1 items-start gap-8 border-t border-line py-8 md:py-stack xl:grid-cols-50 xl:gap-x-0 lg:py-section"
               >
                 <Link
                   href={`/work/${c.slug}/`}
                   aria-label={c.name}
-                  data-reveal={flip ? "right" : "left"}
+                  data-scroll="photo"
                   className={`wk-photo block overflow-hidden border border-line ${focusRing} ${
                     flip ? "xl:col-span-29 xl:col-start-22 xl:row-start-1" : "xl:col-span-29 xl:col-start-1 xl:row-start-1"
                   }`}
@@ -143,7 +144,7 @@ export function WorkScreen({ cases }: { cases: WorkCase[] }) {
                       ))}
                     </ul>
                   ) : null}
-                  <dl className="grid w-full grid-cols-2 gap-6 border-t border-line pt-6">
+                  <dl data-line className="grid w-full grid-cols-2 gap-6 border-t border-line pt-6">
                     <div className="flex flex-col gap-2">
                       <dt className={caps}>{t.roleLabel}</dt>
                       <dd className="font-sans text-body text-ink">{c.role}</dd>

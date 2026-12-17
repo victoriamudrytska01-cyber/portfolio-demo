@@ -21,8 +21,7 @@ export function AboutWork({ t }: { t: AboutContent }) {
             <li
               key={index}
               data-reveal
-              style={{ "--i": index + 1 } as React.CSSProperties}
-              className={`ab-reveal flex ${index === 2 ? "md:col-span-2 lg:col-span-1" : ""}`}
+              className={`flex ${index === 2 ? "md:col-span-2 lg:col-span-1" : ""}`}
             >
               <div
                 className={`ab-card ab-card--${index + 1} relative flex w-full flex-col overflow-hidden border border-line bg-surface p-6 md:p-8`}
@@ -46,7 +45,7 @@ export function AboutWork({ t }: { t: AboutContent }) {
                 <p className="relative z-10 mb-8 mt-4 font-sans text-body text-ink-muted md:text-lead">
                   {project.text}
                 </p>
-                <div className="relative z-10 mt-auto border-t border-line pt-4">
+                <div data-line className="relative z-10 mt-auto border-t border-line pt-4">
                   <p className="ab-card__tags font-sans text-caption uppercase tracking-widest text-ink-muted">
                     {project.tags.join(" · ")}
                   </p>

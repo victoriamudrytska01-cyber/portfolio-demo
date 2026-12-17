@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AboutCta } from "@/components/sections/AboutCta";
-import { useReveal } from "@/components/sections/useReveal";
+import { useScrollReveal } from "@/lib/useScrollReveal";
 import { about } from "@/content/about";
 import { home } from "@/content/home";
 import { useLanguage } from "@/content/useLanguage";
@@ -62,7 +62,7 @@ export function CaseScreen({
   const [language] = useLanguage();
   const t = workCase[language];
   const ref = useRef<HTMLElement>(null);
-  useReveal(ref, "wk--motion");
+  useScrollReveal(ref);
   useIntro(ref);
 
   // Назва й subtitle понад 3 рядки: зменшуємо назву (`text-case-name-sm`), щоб верх вмістився в перший екран.
@@ -110,7 +110,7 @@ export function CaseScreen({
   }, [data.tags, language]);
 
   return (
-    <main ref={ref} data-intro-root className="overflow-x-clip">
+    <main ref={ref} data-intro-root data-scroll-root className="overflow-x-clip">
       <article className="px-4 md:px-gutter">
         <header className="grid grid-cols-1 gap-8 py-8 md:py-stack lg:min-h-fold lg:grid-cols-12 lg:items-stretch lg:gap-x-8 lg:pb-bottom">
           <div className="flex flex-col justify-between gap-8 lg:col-span-5">
@@ -196,12 +196,12 @@ export function CaseScreen({
 
       {others.length > 0 ? (
         <section aria-labelledby="other-work" className="px-4 pt-block md:px-gutter">
-          <h2 id="other-work" className="font-serif text-case-section font-normal text-ink">
-            {t.otherWork}
+          <h2 id="other-work" data-scroll="words" className="font-serif text-case-section font-normal text-ink">
+            <SplitWords text={t.otherWork} />
           </h2>
           <ul className="mt-6 border-b border-line">
             {others.map((c, i) => (
-              <li key={c.slug} data-reveal className="border-t border-line">
+              <li key={c.slug} data-reveal data-line className="border-t border-line">
                 <Link
                   href={`/work/${c.slug}/`}
                   className={`group grid grid-cols-1 gap-2 py-6 lg:grid-cols-12 lg:items-center lg:gap-x-8 ${focusRing}`}

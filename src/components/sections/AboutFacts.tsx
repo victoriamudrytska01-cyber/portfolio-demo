@@ -28,8 +28,7 @@ export function AboutFacts({ t }: { t: AboutContent }) {
             <li
               key={index}
               data-reveal
-              style={{ "--i": index + 1 } as React.CSSProperties}
-              className="ab-reveal ab-fact border-t border-line"
+              className="ab-fact border-t border-line"
             >
               <div className="ab-fact__row grid grid-cols-1 gap-3 py-8 lg:grid-cols-12 lg:items-center lg:gap-x-8">
                 <span className="font-serif text-lead italic text-accent lg:col-span-1">{item.number}</span>

@@ -6,7 +6,7 @@ import { AboutCta } from "@/components/sections/AboutCta";
 import { AboutFacts } from "@/components/sections/AboutFacts";
 import { AboutIntro } from "@/components/sections/AboutIntro";
 import { AboutWork } from "@/components/sections/AboutWork";
-import { useReveal } from "@/components/sections/useReveal";
+import { useScrollReveal } from "@/lib/useScrollReveal";
 import { about } from "@/content/about";
 import { home } from "@/content/home";
 import { useLanguage } from "@/content/useLanguage";
@@ -20,13 +20,13 @@ import { useIntro } from "@/lib/useIntro";
 export function AboutScreen() {
   const [language] = useLanguage();
   const ref = useRef<HTMLElement>(null);
-  useReveal(ref, "ab--motion");
+  useScrollReveal(ref);
   useIntro(ref);
 
   const t = about[language];
 
   return (
-    <main ref={ref} data-intro-root>
+    <main ref={ref} data-intro-root data-scroll-root>
       <AboutIntro t={t} />
       <AboutWork t={t} />
       <AboutApproach t={t} />

@@ -10,6 +10,7 @@ import type { WorkCase } from "@/app/(site)/work/WorkScreen";
 import { home } from "@/content/home";
 import { useLanguage } from "@/content/useLanguage";
 import { useIntro } from "@/lib/useIntro";
+import { useScrollReveal } from "@/lib/useScrollReveal";
 
 /**
  * Головна сторінка: секції hero, about, work і contacts. Шапка (id `top`) і футер (id `footer`)
@@ -20,13 +21,14 @@ export function HomeScreen({ cases }: { cases: WorkCase[] }) {
   const t = home[language];
   const ref = useRef<HTMLElement>(null);
   useIntro(ref);
+  useScrollReveal(ref);
 
   const goTo = (hash: string) => () => {
     window.location.hash = hash;
   };
 
   return (
-    <main ref={ref} data-intro-root>
+    <main ref={ref} data-intro-root data-scroll-root>
       <Hero t={t} onCta={goTo("#contacts")} />
       <SelectedWork t={t} cases={cases} />
       <About t={t} />

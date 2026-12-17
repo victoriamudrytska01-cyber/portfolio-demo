@@ -2,6 +2,7 @@ import Markdoc, { type Config, type Node, type RenderableTreeNode } from "@markd
 import Image from "next/image";
 import { cacheLife } from "next/cache";
 import { createReader } from "@keystatic/core/reader";
+import { SplitWords } from "@/lib/SplitWords";
 import React, { createElement, type ReactNode } from "react";
 import keystaticConfig from "../../../../../keystatic.config";
 import { CaseLabel } from "./CaseLabel";
@@ -182,7 +183,7 @@ function Lines({ className }: { className: string }) {
 function Panel({ img, tall, sizes }: { img: Img; tall: string; sizes: string }) {
   const isTall = img.height > img.width;
   return (
-    <div className={`flex justify-center border border-line ${isTall ? "bg-surface p-6" : ""}`}>
+    <div data-scroll="photo" className={`flex justify-center border border-line ${isTall ? "bg-surface p-6" : ""}`}>
       <Image
         src={img.src}
         alt={img.alt}
@@ -354,7 +355,7 @@ export async function CaseBody({ slug }: { slug: string }) {
         const textCol = imagesLeft ? "lg:col-start-2" : "lg:col-start-1";
         const imageCol = imagesLeft ? "lg:col-start-1" : "lg:col-start-2";
         return (
-          <section key={bi} data-reveal className="border-t border-line py-8 md:py-block">
+          <section key={bi} data-reveal data-line className="border-t border-line py-8 md:py-block">
             <div
               className={`${
                 compact ? `case-block-w ${imagesLeft ? "case-block-w--img" : ""} ${screens ? "case-block-w--screens" : ""} ${mixed ? "case-block-w--flow" : ""} ` : `case-block ${imagesLeft ? "" : "case-block--flip"}`
@@ -375,8 +376,8 @@ export async function CaseBody({ slug }: { slug: string }) {
                   {block.texts.length > 0 ? (
                     block.texts.map((t, ti) =>
                       t.kind === "h" ? (
-                        <h2 key={ti} className="font-serif text-case-section font-normal text-ink">
-                          {t.title}
+                        <h2 key={ti} data-scroll="words" className="font-serif text-case-section font-normal text-ink">
+                          <SplitWords text={t.title} />
                         </h2>
                       ) : (
                         renderBlock(t.node, ti)

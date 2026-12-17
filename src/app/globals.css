@@ -280,3 +280,45 @@ body {
 [data-intro-word] {
   display: inline-block;
 }
+
+/*
+ * Поява при прокрутці (src/lib/useScrollReveal.ts): до запуску скрипта елементи сховані, запобіжник
+ * показує їх через 1,5 с. Лінії data-line: поки скрипт не готовий, верхня межа прихована; коли
+ * рух увімкнено (data-scroll-motion), межу малює псевдоелемент за змінною --p (0..1).
+ */
+[data-scroll-root]:not([data-scroll-ready]) :is([data-reveal], [data-scroll]) {
+  opacity: 0;
+  animation: intro-failsafe 0.01s 1.5s forwards;
+}
+
+[data-scroll-root]:not([data-scroll-ready]) [data-scroll="photo"] {
+  clip-path: inset(0% 0% 100% 0%);
+}
+
+[data-scroll-root]:not([data-scroll-ready]) [data-line] {
+  border-top-color: transparent;
+  animation: line-failsafe 0.01s 1.5s forwards;
+}
+
+[data-scroll-motion] [data-line] {
+  position: relative;
+  border-top-color: transparent;
+}
+
+[data-scroll-motion] [data-line]::before {
+  @apply border-t border-line;
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  translate: 0 -100%;
+  scale: var(--p, 0) 1;
+  transform-origin: left;
+  pointer-events: none;
+}
+
+@keyframes line-failsafe {
+  to {
+    border-top-color: var(--color-line);
+  }
+}

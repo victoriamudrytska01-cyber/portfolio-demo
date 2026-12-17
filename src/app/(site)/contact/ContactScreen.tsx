@@ -9,6 +9,7 @@ import { home } from "@/content/home";
 import { useLanguage } from "@/content/useLanguage";
 import { SplitWords } from "@/lib/SplitWords";
 import { useIntro } from "@/lib/useIntro";
+import { useScrollReveal } from "@/lib/useScrollReveal";
 
 /**
  * Сторінка «Контакти»: заголовок (єдиний h1) і рядок ліворуч, форма заявки праворуч (нижче lg під
@@ -22,6 +23,7 @@ export function ContactScreen() {
   const [language] = useLanguage();
   const ref = useRef<HTMLElement>(null);
   useIntro(ref);
+  useScrollReveal(ref);
 
   const t = home[language];
   const c = contact[language];
@@ -29,7 +31,7 @@ export function ContactScreen() {
   const linkedin = { href: linkedinUrl, label: c.linkedin, ariaLabel: c.linkedinLabel };
 
   return (
-    <main ref={ref} data-intro-root>
+    <main ref={ref} data-intro-root data-scroll-root>
       {/* ab-cta-sec: контейнер розмірів (cqw) для орбіт, як у секції about-cta. */}
       <section id="contact" className="ab-cta-sec relative scroll-mt-header overflow-hidden px-4 py-section md:px-gutter">
         <AboutCtaOrbits />

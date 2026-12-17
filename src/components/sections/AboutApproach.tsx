@@ -1,4 +1,5 @@
 import type { AboutContent } from "@/content/about";
+import { SplitWords } from "@/lib/SplitWords";
 import { AboutApproachOrbits } from "./AboutApproachOrbits";
 import { SectionLabel } from "./SectionLabel";
 import "./AboutPage.css";
@@ -13,7 +14,6 @@ import "./AboutPage.css";
  */
 export function AboutApproach({ t }: { t: AboutContent }) {
   const a = t.approach;
-  const delay = (n: number) => ({ "--i": n }) as React.CSSProperties;
   return (
     <section
       id="about-approach"
@@ -25,30 +25,31 @@ export function AboutApproach({ t }: { t: AboutContent }) {
 
         <div className="mt-8 md:mt-stack lg:grid lg:grid-cols-12 lg:gap-x-8">
           <h3
-            data-reveal
-            style={delay(1)}
-            className="ab-reveal ab-approach-title font-serif text-heading font-normal text-ink lg:col-span-8"
+            data-scroll="words"
+            className="ab-approach-title font-serif text-heading font-normal text-ink lg:col-span-8"
           >
-            {a.heading.before}
+            <SplitWords text={a.heading.before} />
             <span className="lg:block">
-              <em className="italic">{a.heading.accent}</em>
-              {a.heading.after}
+              <em className="italic">
+                <SplitWords text={a.heading.accent} />
+              </em>
+              <SplitWords text={a.heading.after} />
             </span>
           </h3>
         </div>
 
-        <div className="mt-8 border-t border-line pt-8 md:mt-stack md:pt-stack lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-8">
-          <div data-reveal style={delay(2)} className="ab-reveal lg:col-span-5">
+        <div data-line className="mt-8 border-t border-line pt-8 md:mt-stack md:pt-stack lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-8">
+          <div data-reveal className="lg:col-span-5">
             <p className="font-sans text-caption uppercase tracking-widest text-ink-muted">{a.driveLabel}</p>
             <p className="mt-4 font-sans text-body text-ink-muted md:text-lead lg:w-7/8">{a.driveText}</p>
             <p className="mt-8 font-serif text-lead text-ink">{a.driveNote}</p>
           </div>
 
-          <div data-reveal style={delay(3)} className="ab-reveal max-lg:mt-8 lg:col-span-6 lg:col-start-7">
-            <p className="font-sans text-caption uppercase tracking-widest text-ink-muted">{a.canLabel}</p>
+          <div className="max-lg:mt-8 lg:col-span-6 lg:col-start-7">
+            <p data-reveal className="font-sans text-caption uppercase tracking-widest text-ink-muted">{a.canLabel}</p>
             <ul className="mt-4">
               {a.items.map((item, index) => (
-                <li key={index} className="flex items-baseline gap-6 border-t border-line py-6">
+                <li key={index} data-reveal data-line className="flex items-baseline gap-6 border-t border-line py-6">
                   <span className="w-8 shrink-0 font-serif text-lead italic text-accent">{item.number}</span>
                   <div>
                     <p className="ab-ap-title font-serif text-lead text-ink">{item.title}</p>

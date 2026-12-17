@@ -16,7 +16,7 @@ export function SectionLabel({ number, label }: SectionLabelProps) {
   return (
     <h2
       data-reveal
-      className="ab-reveal font-sans text-caption font-normal uppercase tracking-widest text-ink-muted"
+      className="font-sans text-caption font-normal uppercase tracking-widest text-ink-muted"
     >
       <span className="font-bold text-ink">{number}</span>
       <span className="px-2">/</span>

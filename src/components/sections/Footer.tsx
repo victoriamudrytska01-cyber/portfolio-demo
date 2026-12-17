@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { Logo } from "@/components/Logo/Logo";
 import { contact, linkedinUrl } from "@/content/contact";
 import { name, type home, type Language } from "@/content/home";
+import { useScrollReveal } from "@/lib/useScrollReveal";
 import "./Footer.css";
 
 type FooterProps = {
@@ -26,41 +27,18 @@ export function Footer({ t }: FooterProps) {
   const f = t.footerSection;
   const li = contact[t.htmlLang === "uk" ? "UA" : "EN"];
 
-  useEffect(() => {
-    const section = ref.current;
-    if (!section) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    section.classList.add("footer--motion");
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { threshold: 0.15 },
-    );
-    section.querySelectorAll("[data-reveal]").forEach((el) => observer.observe(el));
-
-    return () => {
-      section.classList.remove("footer--motion");
-      observer.disconnect();
-    };
-  }, []);
+  useScrollReveal(ref);
 
   return (
     <footer
       id="footer"
       ref={ref}
+      data-scroll-root
       className="footer scroll-mt-header border-t border-line px-4 py-6 md:px-gutter md:py-8"
     >
       <div
         data-reveal
-        className="footer__reveal flex flex-col items-start gap-6 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between"
+        className="flex flex-col items-start gap-6 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between"
       >
         {/* Нижче lg група «розчиняється» (contents), і елементи йдуть однією колонкою за order. */}
         <div className="contents lg:flex lg:items-center lg:gap-4">

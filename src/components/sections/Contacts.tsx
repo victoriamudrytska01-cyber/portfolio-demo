@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef } from "react";
 import type { home, Language } from "@/content/home";
+import { SplitWords } from "@/lib/SplitWords";
 import { ContactForm } from "./ContactForm";
 import { ContactOrbits } from "./ContactOrbits";
 import "./Contacts.css";
@@ -29,21 +30,6 @@ export function Contacts({ t, language }: ContactsProps) {
     if (!section) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    section.classList.add("contacts--motion");
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { threshold: 0.15 },
-    );
-    section.querySelectorAll("[data-reveal]").forEach((el) => observer.observe(el));
-
     // Паралакс орбіт: зсув від -1 до 1 за положенням секції у вікні, CSS переводить його в зсув.
     let frame = 0;
     const update = () => {
@@ -61,15 +47,11 @@ export function Contacts({ t, language }: ContactsProps) {
     window.addEventListener("resize", onScroll);
 
     return () => {
-      section.classList.remove("contacts--motion");
-      observer.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       if (frame) cancelAnimationFrame(frame);
     };
   }, []);
-
-  const delay = (i: number) => ({ "--i": i }) as CSSProperties;
 
   return (
     <section
@@ -79,27 +61,29 @@ export function Contacts({ t, language }: ContactsProps) {
     >
       <p
         data-reveal
-        className="contacts__reveal font-sans text-caption uppercase tracking-widest text-ink-muted"
+        className="font-sans text-caption uppercase tracking-widest text-ink-muted"
       >
         <span className="font-bold text-ink">{c.number}</span>
         <span className="px-2">/</span>
         {c.label}
       </p>
 
-      <div className="contacts__grid mt-8 grid grid-cols-1 gap-8 border-t border-line pt-8 md:mt-stack md:pt-stack lg:grid-cols-2 lg:gap-x-stack">
+      <div data-line className="contacts__grid mt-8 grid grid-cols-1 gap-8 border-t border-line pt-8 md:mt-stack md:pt-stack lg:grid-cols-2 lg:gap-x-stack">
         <div className="flex flex-col">
           <h2
-            data-reveal
-            style={delay(1)}
-            className="contacts__reveal contacts__title font-serif text-heading font-normal text-ink lg:text-display"
+            data-scroll="words"
+            className="contacts__title font-serif text-heading font-normal text-ink lg:text-display"
           >
-            <span className="block">{c.title}</span>
-            <span className="block italic">{c.italic}</span>
+            <span className="block">
+              <SplitWords text={c.title} />
+            </span>
+            <span className="block italic">
+              <SplitWords text={c.italic} />
+            </span>
           </h2>
           <p
             data-reveal
-            style={delay(2)}
-            className="contacts__reveal mt-8 max-w-lead font-sans lg:mt-stack text-body text-ink-muted md:text-lead"
+            className="mt-8 max-w-lead font-sans lg:mt-stack text-body text-ink-muted md:text-lead"
           >
             {c.text}
           </p>
@@ -111,10 +95,10 @@ export function Contacts({ t, language }: ContactsProps) {
             t={t}
             language={language}
             revealIndex={2}
-            className="contacts__reveal relative flex flex-col gap-6"
+            className="relative flex flex-col gap-6"
           />
           {/* Посилання на сторінку /contact: під формою й рядком про час відповіді, по лівому краю форми. */}
-          <p data-reveal style={delay(3)} className="contacts__reveal mt-6">
+          <p data-reveal className="mt-6">
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 font-sans text-body text-ink underline decoration-line decoration-1 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"

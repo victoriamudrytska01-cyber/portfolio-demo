@@ -88,6 +88,7 @@ export function SelectedWork({
     >
       <h2
         id="selected-work-title"
+        data-reveal
         className="font-sans text-caption font-normal uppercase tracking-widest text-ink-muted"
       >
         <span className="font-bold text-ink">{s.number}</span>
@@ -174,7 +175,7 @@ export function SelectedWork({
         })}
       </ol>
 
-      <p className="mt-8 md:mt-stack">
+      <p data-reveal className="mt-8 md:mt-stack">
         <Link
           href="/work/"
           className={`inline-flex items-center gap-2 border border-ink-muted px-8 py-3 font-sans text-body text-ink transition-colors hover:border-accent hover:text-accent md:text-small ${focusRing}`}

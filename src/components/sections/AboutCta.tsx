@@ -1,5 +1,6 @@
 import { Button } from "@/components/Button/Button";
 import type { AboutContent } from "@/content/about";
+import { SplitWords } from "@/lib/SplitWords";
 import { AboutCtaOrbits } from "./AboutCtaOrbits";
 import "./AboutPage.css";
 
@@ -25,17 +26,18 @@ export function AboutCta({ t, label }: AboutCtaProps) {
       <div className="ab-cta-panel relative overflow-hidden border border-line bg-surface p-gutter">
         <div className="relative z-20 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-x-8">
           <h2
-            data-reveal
-            className="ab-reveal ab-cta-title text-balance font-serif text-heading font-normal text-ink lg:col-span-7"
+            data-scroll="words"
+            className="ab-cta-title text-balance font-serif text-heading font-normal text-ink lg:col-span-7"
           >
-            {c.before}
-            <em className="italic text-accent">{c.accent}</em>
-            {c.after}
+            <SplitWords text={c.before} />
+            <em className="italic text-accent">
+              <SplitWords text={c.accent} />
+            </em>
+            <SplitWords text={c.after} />
           </h2>
           <div
             data-reveal
-            style={{ "--i": 1 } as React.CSSProperties}
-            className="ab-reveal ab-cta lg:col-span-5 lg:col-start-8 lg:flex lg:justify-end"
+            className="ab-cta lg:col-span-5 lg:col-start-8 lg:flex lg:justify-end"
           >
             <Button variant="primary" size="lg" withArrow href="/contact">
               {label}
