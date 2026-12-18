@@ -76,6 +76,17 @@ export const about = {
         },
       ],
     },
+    tools: {
+      number: "05",
+      title: "Tools",
+      items: [
+        { number: "01", name: "Figma", text: "Interface design, prototypes and the design system." },
+        { number: "02", name: "Claude", text: "An AI agent for code, copy and design-system checks." },
+        { number: "03", name: "Keystatic", text: "A CMS for the case studies in this portfolio." },
+        { number: "04", name: "Next.js", text: "The framework this portfolio site is built on." },
+        { number: "05", name: "Tailwind", text: "Styling driven by the design tokens." },
+      ],
+    },
     // Заклик: текст цілий, фраза в кінці виділяється курсивом кольору accent.
     cta: {
       before: "If your team is looking for a junior designer, ",
@@ -154,6 +165,17 @@ export const about = {
           word: "Мови",
           text: "Вивчаю англійську та французьку, щоб розширити професійні можливості.",
         },
+      ],
+    },
+    tools: {
+      number: "05",
+      title: "Інструменти",
+      items: [
+        { number: "01", name: "Figma", text: "Дизайн інтерфейсів, прототипи й дизайн-система." },
+        { number: "02", name: "Claude", text: "AI-агент для коду, текстів і перевірки дизайн-системи." },
+        { number: "03", name: "Keystatic", text: "CMS для кейсів у цьому портфоліо." },
+        { number: "04", name: "Next.js", text: "Фреймворк, на якому зроблено сайт-портфоліо." },
+        { number: "05", name: "Tailwind", text: "Стилі на основі токенів дизайн-системи." },
       ],
     },
     cta: {

@@ -5,6 +5,7 @@ import { AboutApproach } from "@/components/sections/AboutApproach";
 import { AboutCta } from "@/components/sections/AboutCta";
 import { AboutFacts } from "@/components/sections/AboutFacts";
 import { AboutIntro } from "@/components/sections/AboutIntro";
+import { AboutTools } from "@/components/sections/AboutTools";
 import { AboutWork } from "@/components/sections/AboutWork";
 import { useScrollReveal } from "@/lib/useScrollReveal";
 import { about } from "@/content/about";
@@ -31,6 +32,7 @@ export function AboutScreen() {
       <AboutWork t={t} />
       <AboutApproach t={t} />
       <AboutFacts t={t} />
+      <AboutTools t={t} />
       <AboutCta t={t} label={home[language].touch} />
     </main>
   );
