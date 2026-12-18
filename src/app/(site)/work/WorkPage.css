@@ -54,7 +54,11 @@
   transform: rotate(calc(var(--a) * -1));
 }
 
-/* Обкладинка в центрі: плавна зміна кейсу, легке збільшення при наведенні (лише коли рух дозволений). */
+/* Обкладинка в центрі: плавна зміна кейсу (проявлення) є завжди, збільшення при наведенні лише коли рух дозволений. */
+.wo-cover img {
+  transition: opacity 0.5s ease-out;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .wo-cover img {
     transition:

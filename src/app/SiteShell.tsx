@@ -23,7 +23,7 @@ const outsideSite = ["/keystatic", "/api", "/storybook"];
  * Плавний перехід між сторінками (crossfade): клік по внутрішньому посиланню перехоплюється, а
  * навігація запускається всередині `document.startViewTransition`; перехід завершується, коли
  * адреса змінилась і нова сторінка вже в DOM. Шапка й футер мають власні імена переходу
- * (`globals.css`) і не анімуються, тож не блимають. Це працює для будь-яких посилань сайту (також
+ * (`globals.css`) і не анімуються, тож не блимають. Crossfade лишається й для `prefers-reduced-motion` (це лише проявлення, без руху). Це працює для будь-яких посилань сайту (також
  * без обгорток у кожній сторінці), не змінює `next.config`, а адмінку `/keystatic` не чіпає.
  */
 export function SiteShell({ children }: { children: ReactNode }) {
@@ -53,8 +53,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
     (href: string) => {
       const target = new URL(href, window.location.href);
       const samePage = trimSlash(target.pathname) === trimSlash(window.location.pathname);
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (samePage || reduce || !document.startViewTransition) {
+      if (samePage || !document.startViewTransition) {
         router.push(href);
         return;
       }

@@ -135,7 +135,7 @@ export function WorkOrbit({ cases, shortNames, label, openCase, clickHint }: Wor
               <div
                 key={c.slug}
                 aria-hidden={i === selected ? undefined : true}
-                className={`col-start-1 row-start-1 flex flex-col items-center gap-4 motion-safe:transition-opacity motion-safe:duration-500 motion-safe:ease-out ${
+                className={`col-start-1 row-start-1 flex flex-col items-center gap-4 transition-opacity duration-500 ease-out ${
                   i === selected ? "visible opacity-100" : "invisible opacity-0"
                 }`}
               >

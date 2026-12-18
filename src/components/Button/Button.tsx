@@ -23,9 +23,9 @@ export type ButtonProps = Omit<ComponentProps<"button">, "disabled"> & {
 
 const base =
   "btn-fx group inline-flex items-center justify-center whitespace-nowrap rounded-control border font-sans transition duration-200 ease-out " +
-  // Стани на Tailwind: наведення й натискання плавні (200 мс); контур фокусу з клавіатури з'являється одразу (без transition для outline), відступ завжди 2 px.
+  // Стани на Tailwind: наведення й натискання плавні (200 мс), підйом і стиснення лише коли рух дозволений (motion-safe); контур фокусу з клавіатури з'являється одразу (без transition для outline), відступ завжди 2 px.
   "outline-0 outline-offset-2 focus-visible:outline-2 " +
-  "not-aria-disabled:hover:-translate-y-px not-aria-disabled:active:translate-y-0 not-aria-disabled:active:scale-95 " +
+  "motion-safe:not-aria-disabled:hover:-translate-y-px motion-safe:not-aria-disabled:active:translate-y-0 motion-safe:not-aria-disabled:active:scale-95 " +
   "aria-disabled:cursor-not-allowed aria-disabled:border-line aria-disabled:bg-canvas aria-disabled:text-ink-muted";
 
 const variants = {

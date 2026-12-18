@@ -326,7 +326,7 @@ body {
 /*
  * Перехід між сторінками (SiteShell, document.startViewTransition): вміст плавно перетікає за
  * 300 мс (crossfade). Шапка й футер мають власні імена переходу й не анімуються: показується лише
- * новий стан, тож вони не блимають. Без руху (prefers-reduced-motion) перехід миттєвий.
+ * новий стан, тож вони не блимають. Для prefers-reduced-motion перехід лишається: це лише проявлення (crossfade), без зсувів.
  */
 #top {
   view-transition-name: site-header;
@@ -354,12 +354,4 @@ body {
 ::view-transition-old(site-header),
 ::view-transition-old(site-footer) {
   display: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
-  }
 }
