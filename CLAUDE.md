@@ -20,7 +20,7 @@
 
 ## Анімації (GSAP)
 
-Для анімацій використовуємо GSAP (пакети `gsap` і `@gsap/react`). Офіційні скіли GSAP лежать у `.claude/skills/` (`gsap-core`, `gsap-react`, `gsap-scrolltrigger`, `gsap-timeline` та інші): перед написанням анімацій читати відповідний.
+Для анімацій використовуємо GSAP (пакети `gsap` і `@gsap/react`). Офіційні скіли GSAP лежать у `.claude/skills/` (`gsap-core`, `gsap-react`, `gsap-scrolltrigger`, `gsap-timeline` та інші): перед написанням анімацій читати відповідний. Правила руху саме цього сайту зібрані в скілі [portfolio-motion](.claude/skills/portfolio-motion/SKILL.md) (де код і `"use client"`, поява при прокрутці, сітка кейсів, мікровзаємодії на Tailwind, перехід між сторінками, `prefers-reduced-motion`, тривалості, слова заголовка, контур фокуса, що не чіпати): читати його разом зі скілом GSAP щоразу, коли додаєш чи міняєш рух.
 
 - Підключення в одному місці: [src/lib/gsap.ts](src/lib/gsap.ts) реєструє `useGSAP` і `ScrollTrigger`. Імпортувати `gsap`, `ScrollTrigger`, `useGSAP` лише звідти, не з пакетів напряму.
 - Код анімації пишемо в клієнтському компоненті екрана чи секції (`"use client"`) через `useGSAP(() => {...}, { scope: ref })`: так GSAP не запускається на сервері й сам прибирає анімації при виході зі сторінки. Цілі шукаємо в межах `scope`, без глобальних селекторів.
