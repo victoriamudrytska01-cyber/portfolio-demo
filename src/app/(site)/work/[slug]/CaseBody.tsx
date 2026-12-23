@@ -378,8 +378,9 @@ function renderBlocks(blocks: Block[], slug: string) {
         const others = block.imgs.filter((img) => !isPhone(img));
         // Змішана композиція: є горизонтальні картинки й понад 4 екрани телефонів: усе одним блоком у
         // колонці картинки (горизонтальні зверху, усі екрани рядами під ними).
-        // Romolini: картинки лише в колонці, однакової ширини, по центру висоти тексту (ColumnImages).
-        const even = slug === "romolini-redesign";
+        // Romolini й RentFlow: картинки лише в колонці, однакової ширини, по центру висоти тексту
+        // (ColumnImages). Блок без картинок лишає декор.
+        const even = (slug === "romolini-redesign" || slug === "rentflow") && block.imgs.length > 0;
         const mixed = !even && phones.length > 4 && others.length > 0;
         // Три і більше екрани без змішаної композиції: ScreensComposition (три великі, решта малим рядом).
         const screens = !even && !mixed && phones.length >= 3;

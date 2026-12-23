@@ -1,29 +1,83 @@
 ---
 name: RentFlow
 subtitle: Rental platform
+subtitleUk: Платформа для оренди
 role: UX/UI Design
+roleUk: UX/UI-дизайн
 year: 2026
 order: 3
 tags:
   - Web app
   - Property management
   - SaaS
+tagsUk:
+  - Веб-застосунок
+  - Управління нерухомістю
+  - SaaS
 shortDescription: >-
   I designed a workspace for rental managers to spot overdue payments, review
   payment history and follow up with tenants.
+shortDescriptionUk: >-
+  Я створила робочий простір для менеджерів з оренди, щоб помічати прострочені
+  платежі, переглядати історію оплат і зв'язуватися з орендарями.
 cover: /images/work/rentflow/cover.webp
 coverAlt: >-
   RentFlow dashboard on desktop showing properties, upcoming payments and
   overdue invoices.
+coverAltUk: >-
+  Дашборд RentFlow на десктопі: об'єкти, найближчі платежі й прострочені
+  рахунки.
 draft: false
 shareImage: /images/work/rentflow/shareImage.jpg
 ---
-RentFlow is a modern property management platform created to simplify rental operations for landlords, property managers and tenants.
+*Learning project, done in a team of three. I was responsible for the property manager: from the persona to the final screens.*
 
-The platform combines property management, contract tracking, payment monitoring and deadline reminders in a single workspace. Its goal is to reduce manual work and improve organization.![entFlow dashboard with summary cards and a Needs attention table](/images/work/rentflow/dashboard-main.webp)
+## Summary
 
-I defined the goals on three levels. For the project: a centralized platform that streamlines daily workflows through automation and reminders. For users: tracking rent payments and due dates, and managing properties and contracts in one place. For the business: higher operational efficiency and fewer missed payments and overdue invoices.![RentFlow payments overview with payment status cards and a table of payments](/images/work/rentflow/payments-main.webp)
+RentFlow is a property management platform that brings properties, contracts, payments and deadline reminders into one workspace. I designed the part for the property manager: a workspace where they can spot overdue rent, see who owes and how much, and update the payment status.
 
-The process started with research: I analyzed rental management workflows, defined target users and their needs, created a persona and a JTBD, and identified key pain points. Then I built the user flow and information architecture, designed wireframes for the core screens and defined navigation logic.![RentFlow events and calendar screen with filters and colour-coded deadlines](/images/work/rentflow/calendar-main.webp)
+![entFlow dashboard with summary cards and a Needs attention table](/images/work/rentflow/dashboard-main.webp)
 
-In the UI stage I designed the desktop interface, error states and UI components.![RentFlow payment details screen with payment status, actions and payment information](/images/work/rentflow/payment-details-main.webp)
+## Task and constraints
+
+A property manager looks after several properties and a dozen contracts. They need to see quickly which payments and deadlines need attention today. Even one overdue payment means finding out which property it is, which tenant to contact and which contract it belongs to. I wanted the manager to go from the overview to a specific payment, see the tenant and the contract, and update the payment status once the money arrives.
+
+We worked as a team of three, and each of us took a separate persona with different functions: the property manager (my part), the tenant and the landlord. For the manager's scenario I had to fit these tasks into six desktop screens. This is a learning project, and we did not test the prototype with real users.
+
+## My role
+
+Each of us was responsible for one persona and designed the screens for that role: I worked on the property manager, one teammate on the tenant and the other on the landlord. I developed the property manager persona, built the manager's user scenario and user flow, prepared the wireframes and designed the final UI of all six manager screens, as well as the sidebar and the top bar with search and notifications.
+
+## Process
+
+The process started with research into rental management workflows. I defined the manager's needs and pain points and created the persona and the job to be done. Then I built the user flow and the wireframes for the core screens, and after that I designed the desktop interface.
+
+![RentFlow payments overview with payment status cards and a table of payments](/images/work/rentflow/payments-main.webp)
+
+![RentFlow events and calendar screen with filters and colour-coded deadlines](/images/work/rentflow/calendar-main.webp)
+
+## Key decisions
+
+### Decision 1: Show overdue payments right on the dashboard
+
+On the dashboard I decided to show overdue payments by property separately. A manager looks after several properties at once, and the total amount of debt alone does not tell which tenants to contact.
+
+I considered keeping only summary numbers on the dashboard and moving the details to the Payments section. I rejected it, because the manager would have to search for the right payment in the list every time. Instead I linked the overview with the payment details, so the manager can open an overdue payment at once and see who owes and how much.
+
+### Decision 2: A separate screen for payment details
+
+When a tenant delays a payment, the manager needs to see the debt amount, the due date and the property together. I considered adding these as extra columns to the payments list. I rejected it, because the table would be harder to scan, especially when the manager checks several properties at once.
+
+So the list keeps the data for a quick look, and a particular payment opens separately, where the manager can go through it before talking to the tenant.
+
+![RentFlow payment details screen with payment status, actions and payment information](/images/work/rentflow/payment-details-main.webp)
+
+## Result
+
+My part of the project is six desktop screens for the property manager, together with the sidebar and the top bar.
+
+We did not test the prototype with real users. To check it, I would ask a property manager to find an overdue payment, say who owes and how much, and then update the payment status as if the money has arrived. I would watch whether they do it without hints, where they hesitate, and whether it is clear that the status has changed.
+
+## What I learned
+
+Working on RentFlow, I learned to design a B2B service around the concrete tasks of a manager: checking payments, finding overdue ones and seeing who owes. The hardest part was that our team had no coordinator, and the work was split unevenly. If I started again, I would suggest agreeing at the start who coordinates the work and who is responsible for what.
