@@ -281,6 +281,13 @@
   }
 }
 
+/* --level (NORDA): три екрани в один ряд і нижче md, щоб третій не переходив у другий ряд. */
+@media (width < 48rem) {
+  .screens-main.screens--level {
+    grid-template-columns: repeat(3, minmax(0, var(--container-phone)));
+  }
+}
+
 /* Решта екранів блока компактним рядом: кожен не ширший за 8rem. */
 .screens-small {
   display: grid;

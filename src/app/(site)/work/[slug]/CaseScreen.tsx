@@ -11,10 +11,15 @@ import { useLanguage } from "@/content/useLanguage";
 import { workCase } from "@/content/work";
 import { SplitWords } from "@/lib/SplitWords";
 import { useIntro } from "@/lib/useIntro";
+import { localize, type UkFields } from "../localize";
 import type { WorkCase } from "../WorkScreen";
 import "../WorkPage.css";
 
 export type CaseData = {
+  /** Заповнені українські поля (показуються при UA). */
+  uk: UkFields;
+  /** Чи є український текст кейсу. */
+  hasUkText: boolean;
   name: string;
   /** Друга лінія назви курсивом; порожня: другої лінії немає. */
   subtitle: string;
@@ -44,10 +49,10 @@ const label = "font-sans text-case-label uppercase tracking-widest text-ink-mute
  * обкладинка до 32rem цілою в тонкій рамці; нижче lg одна колонка (текст, потім обкладинка). Далі текст кейсу
  * (`children`, блоки майже на екран, що чергуються: `CaseBody`), великий блок «Other work» і заклик
  * `AboutCta`. Поява при прокрутці через `useReveal`. Мова з `useLanguage`, тексти з
- * `src/content/work.ts`, сам кейс англійською. Шапка й футер спільні (layout.tsx).
+ * `src/content/work.ts`, кейс при UA з українських полів (порожні: англійські). Шапка й футер спільні (layout.tsx).
  */
 export function CaseScreen({
-  data,
+  data: source,
   index,
   others,
   children,
@@ -61,23 +66,26 @@ export function CaseScreen({
 }) {
   const [language] = useLanguage();
   const t = workCase[language];
+  const data = localize(source, language);
   const ref = useRef<HTMLElement>(null);
-  useScrollReveal(ref);
+  // Є український текст: зі зміною мови блоки нові, тож появу при прокрутці налаштовуємо заново.
+  useScrollReveal(ref, data.hasUkText ? language : undefined);
   useIntro(ref);
 
   // Назва й subtitle понад 3 рядки: зменшуємо назву (`text-case-name-sm`), щоб верх вмістився в перший екран.
   const titleRef = useRef<HTMLHeadingElement>(null);
-  const [compact, setCompact] = useState(false);
+  const [compactFor, setCompactFor] = useState<string | null>(null);
+  const compact = compactFor === data.subtitle;
   useEffect(() => {
     const h = titleRef.current;
     if (!h || compact) return;
     const lineHeight = parseFloat(getComputedStyle(h).lineHeight);
     const lines = Math.round(h.getBoundingClientRect().height / lineHeight);
     // Понад 3 рядки або будь-яка лінія назви переноситься (рядків більше, ніж ліній): зменшуємо.
-    if (lineHeight > 0 && (lines > 3 || lines > h.children.length)) setCompact(true);
+    if (lineHeight > 0 && (lines > 3 || lines > h.children.length)) setCompactFor(data.subtitle);
   }, [compact, data.name, data.subtitle, language]);
   useEffect(() => {
-    const reset = () => setCompact(false);
+    const reset = () => setCompactFor(null);
     window.addEventListener("resize", reset);
     return () => window.removeEventListener("resize", reset);
   }, []);
@@ -200,7 +208,7 @@ export function CaseScreen({
             <SplitWords text={t.otherWork} />
           </h2>
           <ul className="mt-6 border-b border-line">
-            {others.map((c, i) => (
+            {others.map((item) => localize(item, language)).map((c, i) => (
               <li key={c.slug} data-reveal data-line className="border-t border-line">
                 <Link
                   href={`/work/${c.slug}/`}

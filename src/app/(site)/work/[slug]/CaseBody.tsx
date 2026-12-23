@@ -6,6 +6,7 @@ import { SplitWords } from "@/lib/SplitWords";
 import React, { createElement, type ReactNode } from "react";
 import keystaticConfig from "../../../../../keystatic.config";
 import { CaseLabel } from "./CaseLabel";
+import { CaseLanguage } from "./CaseLanguage";
 import { publicImageSize } from "./imageSize";
 
 const { Node: AstNode } = Markdoc.Ast;
@@ -274,13 +275,14 @@ function WireframeGrid({ phones }: { phones: Img[] }) {
  * Група екранів у блоці з трьох і більше: перші три не ширші за 20rem (на 768 px 12rem) і не вищі за
  * 42rem, середній трохи нижче (по 3 в ряд, на 375 px по 2); решта нижче компактним рядом, кожен не
  * ширший за 8rem. `end`: група притиснута до правого краю колонки, тобто до тексту (блок, де екрани ліворуч).
+ * `level`: перші три екрани на одній верхній лінії, на 375 px теж по 3 в ряд.
  */
-function ScreensComposition({ phones, end }: { phones: Img[]; end: boolean }) {
+function ScreensComposition({ phones, end, level }: { phones: Img[]; end: boolean; level: boolean }) {
   const main = phones.slice(0, 3);
   const small = phones.slice(3);
   return (
     <div className="flex flex-col gap-8">
-      <div className={`screens-main items-start ${end ? "screens--end" : ""}`}>
+      <div className={`screens-main items-start ${end ? "screens--end" : ""} ${level ? "screens--level" : ""}`}>
         {main.map((img, i) => (
           <Image
             key={i}
@@ -289,7 +291,7 @@ function ScreensComposition({ phones, end }: { phones: Img[]; end: boolean }) {
             width={img.width}
             height={img.height}
             sizes="208px"
-            className={`h-auto w-full max-h-phone-h rounded-phone object-contain shadow-phone ${i === 1 ? "mt-phone" : ""}`}
+            className={`h-auto w-full max-h-phone-h rounded-phone object-contain shadow-phone ${i === 1 && !level ? "mt-phone" : ""}`}
           />
         ))}
       </div>
@@ -319,7 +321,8 @@ function ScreensComposition({ phones, end }: { phones: Img[]; end: boolean }) {
  * лінією до тексту й декором (кола). Блок 1: картинки ліворуч, блок 2 навпаки і так далі. Решта
  * картинок групи йде під блоком сіткою (3 колонки на 1440, 2 на 768, 1 на 375, плитки однакової
  * ширини). Порожній бік заповнює `Rings`. Нижче lg текст, потім картинки. Серверний компонент у
- * кеші: текст фіксується збіркою.
+ * кеші: текст фіксується збіркою. Є український текст (`contentUk`): віддаються обидві версії, мову
+ * вибирає `CaseLanguage`.
  */
 export async function CaseBody({ slug }: { slug: string }) {
   "use cache";
@@ -328,8 +331,13 @@ export async function CaseBody({ slug }: { slug: string }) {
   const entry = await reader.collections.work.read(slug);
   if (!entry) return null;
   const { node } = await entry.content();
-  const blocks = toBlocks(toItems(node));
+  const en = renderBlocks(toBlocks(toItems(node)), slug);
+  const ukBlocks = toBlocks(toItems((await entry.contentUk()).node));
+  if (ukBlocks.length === 0) return en;
+  return <CaseLanguage en={en} uk={renderBlocks(ukBlocks, slug)} />;
+}
 
+function renderBlocks(blocks: Block[], slug: string) {
   return (
     <div>
       {blocks.map((block, bi) => {
@@ -392,7 +400,7 @@ export async function CaseBody({ slug }: { slug: string }) {
               {/* Перша картинка в колонці картинки; на мобільному порядок: текст, перша, друга. */}
               <div
                 className={`flex w-full flex-col gap-3 lg:row-span-2 lg:row-start-1 ${
-                  mixed ? "lg:self-stretch" : screens ? "lg:self-start" : "lg:self-center"
+                  mixed ? "lg:self-stretch" : screens && slug !== "norda" ? "lg:self-start" : "lg:self-center"
                 } ${imageCol}`}
               >
                 {mixed ? (
@@ -415,7 +423,7 @@ export async function CaseBody({ slug }: { slug: string }) {
                     </div>
                   </div>
                 ) : screens ? (
-                  <ScreensComposition phones={phones} end={imagesLeft} />
+                  <ScreensComposition phones={phones} end={imagesLeft} level={slug === "norda"} />
                 ) : hasPhones ? (
                   <PhoneComposition imgs={mainPhones} sizes="(min-width: 1024px) 40vw, 50vw" />
                 ) : first ? (

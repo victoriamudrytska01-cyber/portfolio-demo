@@ -2,6 +2,7 @@ import { createReader } from "@keystatic/core/reader";
 import { cacheLife } from "next/cache";
 import keystaticConfig from "../../../../keystatic.config";
 import { publicImageSize } from "./[slug]/imageSize";
+import { ukFields } from "./localize";
 import type { WorkCase } from "./WorkScreen";
 
 /**
@@ -28,6 +29,7 @@ export async function getCases(): Promise<WorkCase[]> {
       shortDescription: entry.shortDescription,
       cover: entry.cover as string,
       coverAlt: entry.coverAlt,
+      uk: ukFields(entry),
       coverSize: publicImageSize(entry.cover as string),
     }));
 }

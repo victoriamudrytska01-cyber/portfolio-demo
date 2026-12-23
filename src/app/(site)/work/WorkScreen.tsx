@@ -8,10 +8,13 @@ import { useLanguage } from "@/content/useLanguage";
 import { SplitWords } from "@/lib/SplitWords";
 import { useIntro } from "@/lib/useIntro";
 import { orbitShortNames, workPage } from "@/content/work";
+import { localize, type UkFields } from "./localize";
 import { WorkOrbit } from "./WorkOrbit";
 import "./WorkPage.css";
 
 export type WorkCase = {
+  /** Заповнені українські поля (показуються при UA). */
+  uk: UkFields;
   slug: string;
   name: string;
   role: string;
@@ -35,10 +38,11 @@ const caps = "font-sans text-caption uppercase tracking-widest text-ink-muted";
  * ліворуч і праворуч, від 1024 px; нижче одна колонка). Поява рядків при прокрутці через
  * `useReveal` (один раз; фото й текст в'їжджають із протилежних країв від lg, нижче знизу вгору;
  * при prefers-reduced-motion усе видно одразу). Кейси приходять із сервера без чернеток і за
- * `order`. Тексти й мова з `src/content/work.ts`, самі кейси англійською. Шапка й футер спільні.
+ * `order`. Тексти й мова з `src/content/work.ts`, кейси при UA з українських полів (порожні: англійські). Шапка й футер спільні.
  */
-export function WorkScreen({ cases }: { cases: WorkCase[] }) {
+export function WorkScreen({ cases: source }: { cases: WorkCase[] }) {
   const [language] = useLanguage();
+  const cases = source.map((c) => localize(c, language));
   const t = workPage[language];
   const ref = useRef<HTMLElement>(null);
   useScrollReveal(ref);

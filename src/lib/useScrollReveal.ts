@@ -49,7 +49,7 @@ const imagesReady = (root: HTMLElement) => {
  * там само показує їх через 1,5 с, якщо скрипт не запрацював. Анімуються `opacity`, `transform`,
  * `clip-path` і змінна лінії, тож розкладка не зсувається.
  */
-export function useScrollReveal(root: RefObject<HTMLElement | null>) {
+export function useScrollReveal(root: RefObject<HTMLElement | null>, key?: string) {
   useGSAP(
     () => {
       const el = root.current;
@@ -184,6 +184,7 @@ export function useScrollReveal(root: RefObject<HTMLElement | null>) {
         document.fonts?.ready.then(() => ScrollTrigger.refresh());
       });
     },
-    { scope: root },
+    // `key` змінився (інший набір блоків): попередні анімації скасовуються й налаштовуються заново.
+    { scope: root, dependencies: [key], revertOnUpdate: true },
   );
 }

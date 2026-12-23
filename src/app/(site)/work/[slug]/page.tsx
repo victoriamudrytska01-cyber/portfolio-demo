@@ -6,6 +6,7 @@ import keystaticConfig from "../../../../../keystatic.config";
 import { CaseBody } from "./CaseBody";
 import { CaseScreen, type CaseData } from "./CaseScreen";
 import { getCases } from "../getCases";
+import { ukFields } from "../localize";
 import { publicImageSize } from "./imageSize";
 
 const siteName = "Victoria Mudrytska";
@@ -26,6 +27,8 @@ async function getCase(slug: string): Promise<CaseData | null> {
     shortDescription: entry.shortDescription,
     cover: entry.cover,
     coverAlt: entry.coverAlt,
+    uk: ukFields(entry),
+    hasUkText: (await entry.contentUk()).node.children.length > 0,
     coverSize: publicImageSize(entry.cover),
     shareImage: entry.shareImage,
     shareSize: publicImageSize(entry.shareImage ?? entry.cover),

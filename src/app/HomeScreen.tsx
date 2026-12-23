@@ -6,6 +6,7 @@ import { Contacts } from "@/components/sections/Contacts";
 import { Hero } from "@/components/sections/Hero";
 import { SelectedWork } from "@/components/sections/SelectedWork";
 import { Work } from "@/components/sections/Work";
+import { localize } from "@/app/(site)/work/localize";
 import type { WorkCase } from "@/app/(site)/work/WorkScreen";
 import { home } from "@/content/home";
 import { useLanguage } from "@/content/useLanguage";
@@ -30,7 +31,7 @@ export function HomeScreen({ cases }: { cases: WorkCase[] }) {
   return (
     <main ref={ref} data-intro-root data-scroll-root>
       <Hero t={t} onCta={goTo("#contacts")} />
-      <SelectedWork t={t} cases={cases} />
+      <SelectedWork t={t} cases={cases.map((c) => localize(c, language))} />
       <About t={t} />
       <Work t={t} />
       <Contacts t={t} language={language} />
