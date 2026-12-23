@@ -16,6 +16,12 @@ export const metadata: Metadata = {
 };
 
 /**
+ * Виконується до першого кадру: позначає обрану українську мову (`html[data-lang="UA"]`). Сервер малює
+ * англійський текст, тож за цією позначкою він не показується раніше, ніж заміниться українським.
+ */
+const markLanguage = 'try{if(localStorage.getItem("lang")==="UA")document.documentElement.dataset.lang="UA"}catch(e){}';
+
+/**
  * Сервер завжди малює lang="en" (мова з localStorage серверу невідома, а HomeScreen після
  * гідратації виставляє document.documentElement.lang із вибраної мови). Тому атрибути самого
  * `<html>` (lang, className зі шрифтами) свідомо можуть відрізнятися від серверних під час
@@ -26,6 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={fontVariables} suppressHydrationWarning>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: markLanguage }} />
         <SiteShell>{children}</SiteShell>
       </body>
     </html>

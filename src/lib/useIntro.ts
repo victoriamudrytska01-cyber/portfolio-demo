@@ -39,11 +39,12 @@ export function useIntro(root: RefObject<HTMLElement | null>) {
         const motion = Boolean(context.conditions?.motion);
         // Нижче md текст у блоці `data-intro-quick` (перший екран кейсу) проявляє лише CSS (`globals.css`),
         // щоб він не чекав на скрипт: тут його пропускаємо. Картинки (`media`) лишаються в таймлайні.
-        const narrow = !window.matchMedia("(min-width: 48rem)").matches;
+        // Українською текст чекає на скрипт, як на ширших екранах: інакше було б видно англійський.
+        const quick = !window.matchMedia("(min-width: 48rem)").matches && document.documentElement.dataset.lang !== "UA";
         const all = (kind: string) =>
           gsap.utils
             .toArray<HTMLElement>(`[data-intro="${kind}"]`, el)
-            .filter((n) => kind === "media" || !(narrow && n.closest("[data-intro-quick]")));
+            .filter((n) => kind === "media" || !(quick && n.closest("[data-intro-quick]")));
         const labels = all("label");
         const titles = all("title");
         const texts = all("text");
