@@ -276,6 +276,22 @@ body {
   }
 }
 
+/*
+ * Перший екран кейсу на телефоні: текст видно одразу, ще до запуску скрипта; коротке проявлення від 0.6, тож читається з першого кадру.
+ */
+@media (width < 48rem) {
+  [data-intro-root] [data-intro-quick] [data-intro]:not([data-intro="media"]) {
+    opacity: 1;
+    animation: intro-quick 0.2s ease-out both;
+  }
+}
+
+@keyframes intro-quick {
+  from {
+    opacity: 0.6;
+  }
+}
+
 /* Слово заголовка для появи по словах (SplitWords): окремий блок у рядку, щоб його можна зсувати. */
 [data-intro-word] {
   display: inline-block;

@@ -37,7 +37,13 @@ export function useIntro(root: RefObject<HTMLElement | null>) {
       // Обидві гілки показують однакове проявлення; зсуви, масштаб і розкриття (clip-path) є лише коли рух дозволений.
       mm.add({ motion: "(prefers-reduced-motion: no-preference)", still: "(prefers-reduced-motion: reduce)" }, (context) => {
         const motion = Boolean(context.conditions?.motion);
-        const all = (kind: string) => gsap.utils.toArray<HTMLElement>(`[data-intro="${kind}"]`, el);
+        // Нижче md текст у блоці `data-intro-quick` (перший екран кейсу) проявляє лише CSS (`globals.css`),
+        // щоб він не чекав на скрипт: тут його пропускаємо. Картинки (`media`) лишаються в таймлайні.
+        const narrow = !window.matchMedia("(min-width: 48rem)").matches;
+        const all = (kind: string) =>
+          gsap.utils
+            .toArray<HTMLElement>(`[data-intro="${kind}"]`, el)
+            .filter((n) => kind === "media" || !(narrow && n.closest("[data-intro-quick]")));
         const labels = all("label");
         const titles = all("title");
         const texts = all("text");

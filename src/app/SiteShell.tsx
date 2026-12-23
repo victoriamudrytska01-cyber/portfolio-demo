@@ -115,6 +115,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <Button
               variant="secondary"
               onClick={goTo("#contacts")}
+              data-menu-close
               aria-current={contactActive ? "page" : undefined}
               className={
                 contactActive ? "underline decoration-accent decoration-1 underline-offset-4" : undefined

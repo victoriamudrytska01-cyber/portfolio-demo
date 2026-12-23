@@ -120,7 +120,7 @@ export function CaseScreen({
   return (
     <main ref={ref} data-intro-root data-scroll-root className="overflow-x-clip">
       <article className="px-4 md:px-gutter">
-        <header className="grid grid-cols-1 gap-8 py-8 md:py-stack lg:min-h-fold lg:grid-cols-12 lg:items-stretch lg:gap-x-8 lg:pb-bottom">
+        <header data-intro-quick className="grid grid-cols-1 gap-8 py-8 md:py-stack lg:min-h-fold lg:grid-cols-12 lg:items-stretch lg:gap-x-8 lg:pb-bottom">
           <div className="flex flex-col justify-between gap-8 lg:col-span-5">
             <div className="flex flex-col gap-6 lg:justify-center lg:flex-1">
               <p data-intro="label" className={label}>

@@ -85,6 +85,15 @@ export function Navigation({
     }
   };
 
+  // Кнопка з `data-menu-close` серед додаткових елементів веде в інше місце, тож теж закриває меню
+  // (перемикач мови лишає його відкритим). Фокус на бургер без прокрутки, щоб не перебити перехід.
+  const handleActionsClick = (event: MouseEvent<HTMLDivElement>) => {
+    if ((event.target as HTMLElement).closest("[data-menu-close]")) {
+      setOpen(false);
+      burgerRef.current?.focus({ preventScroll: true });
+    }
+  };
+
   const renderLinks = (panel = false) =>
     items.map((item) => {
       const isActive = item.href === activeHref;
@@ -152,7 +161,9 @@ export function Navigation({
         </ul>
         {/* В одному ряду: ліворуч кнопка, праворуч перемикач мови (порядок обернено відносно широкого екрана). */}
         {actions && (
-          <div className="flex flex-row-reverse items-center justify-between gap-4">{actions}</div>
+          <div className="flex flex-row-reverse items-center justify-between gap-4" onClick={handleActionsClick}>
+            {actions}
+          </div>
         )}
       </div>
     </nav>
