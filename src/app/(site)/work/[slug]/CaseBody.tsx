@@ -14,7 +14,12 @@ const { Node: AstNode } = Markdoc.Ast;
 const config: Config = {
   nodes: {
     paragraph: { ...Markdoc.nodes.paragraph, render: "P" },
-    heading: { ...Markdoc.nodes.heading, render: "Heading" },
+    // Стандартний heading має власний `transform`, що віддає голий h1–h6 повз `render`, тож замінюємо його.
+    heading: {
+      ...Markdoc.nodes.heading,
+      transform: (node, config) =>
+        new Markdoc.Tag("Heading", { level: node.attributes.level }, node.transformChildren(config)),
+    },
     list: { ...Markdoc.nodes.list, render: "List" },
     item: { ...Markdoc.nodes.item, render: "Item" },
     blockquote: { ...Markdoc.nodes.blockquote, render: "Quote" },
@@ -32,7 +37,7 @@ const components = {
   ),
   // H1 і H2 стають заголовками розділів (див. нижче); тут лише глибші рівні всередині розділу.
   Heading: ({ level, children }: { level: number; children?: ReactNode }) =>
-    createElement(`h${Math.min(Math.max(level, 3), 4)}`, { className: "font-serif text-case-value text-ink" }, children),
+    createElement(`h${Math.min(Math.max(level, 3), 4)}`, { className: "font-serif text-case-fact text-ink" }, children),
   List: ({ ordered, children }: { ordered?: boolean; children?: ReactNode }) =>
     createElement(
       ordered ? "ol" : "ul",
@@ -315,6 +320,29 @@ function ScreensComposition({ phones, end, level }: { phones: Img[]; end: boolea
 }
 
 /**
+ * Рівна колонка (кейс Romolini): усі картинки блоку одна під одною на всю ширину колонки, без обмеження
+ * висоти, тож ширина однакова в усіх блоках.
+ */
+function ColumnImages({ imgs }: { imgs: Img[] }) {
+  return (
+    <>
+      {imgs.map((img, i) => (
+        <div key={i} data-scroll="photo" className="border border-line">
+          <Image
+            src={img.src}
+            alt={img.alt}
+            width={img.width}
+            height={img.height}
+            sizes="(min-width: 1024px) 60vw, 100vw"
+            className="h-auto w-full"
+          />
+        </div>
+      ))}
+    </>
+  );
+}
+
+/**
  * Текст кейсу (поле `content`, Markdoc) блоками майже на екран. Блок: з одного боку колонка картинок
  * (до 44rem, всі панелі однієї ширини; перша картинка групи), з іншого текст (друга картинка групи стоїть під текстом, не ширше 34rem)
  * (1.25rem, до 34rem, по центру колонки по вертикалі) з великим контурним номером 01, 02, …, тонкою
@@ -350,16 +378,18 @@ function renderBlocks(blocks: Block[], slug: string) {
         const others = block.imgs.filter((img) => !isPhone(img));
         // Змішана композиція: є горизонтальні картинки й понад 4 екрани телефонів: усе одним блоком у
         // колонці картинки (горизонтальні зверху, усі екрани рядами під ними).
-        const mixed = phones.length > 4 && others.length > 0;
+        // Romolini: картинки лише в колонці, однакової ширини, по центру висоти тексту (ColumnImages).
+        const even = slug === "romolini-redesign";
+        const mixed = !even && phones.length > 4 && others.length > 0;
         // Три і більше екрани без змішаної композиції: ScreensComposition (три великі, решта малим рядом).
-        const screens = !mixed && phones.length >= 3;
+        const screens = !even && !mixed && phones.length >= 3;
         const compact = mixed || screens; // колонка тексту ~40%, екрани компактні
-        const mainPhones = mixed || screens ? [] : phones.slice(0, 4);
-        const restPhones = mixed || screens ? [] : phones.slice(4);
+        const mainPhones = even || mixed || screens ? [] : phones.slice(0, 4);
+        const restPhones = even || mixed || screens ? [] : phones.slice(4);
         const hasPhones = mainPhones.length > 0;
-        const first = hasPhones || compact ? undefined : others[0];
-        const second = mixed ? undefined : hasPhones || screens ? others[0] : others[1];
-        const rest = mixed ? [] : hasPhones || screens ? others.slice(1) : others.slice(2);
+        const first = even || hasPhones || compact ? undefined : others[0];
+        const second = even || mixed ? undefined : hasPhones || screens ? others[0] : others[1];
+        const rest = even || mixed ? [] : hasPhones || screens ? others.slice(1) : others.slice(2);
         const textCol = imagesLeft ? "lg:col-start-2" : "lg:col-start-1";
         const imageCol = imagesLeft ? "lg:col-start-1" : "lg:col-start-2";
         return (
@@ -369,7 +399,7 @@ function renderBlocks(blocks: Block[], slug: string) {
                 compact ? `case-block-w ${imagesLeft ? "case-block-w--img" : ""} ${screens ? "case-block-w--screens" : ""} ${mixed ? "case-block-w--flow" : ""} ` : `case-block ${imagesLeft ? "" : "case-block--flip"}`
               } grid grid-cols-1 gap-8 lg:gap-y-0 ${mixed ? "lg:items-stretch" : screens ? "lg:items-start" : "lg:min-h-fold lg:content-center"}`}
             >
-              <div className={`relative flex flex-col gap-4 lg:row-start-1 ${textCol} ${mixed ? "lg:self-stretch" : screens ? "lg:self-start" : second ? "lg:self-end" : "lg:self-center"}`}>
+              <div className={`relative flex flex-col gap-4 lg:row-start-1 ${textCol} ${mixed ? "lg:self-stretch" : screens ? "lg:self-start" : second ? "lg:self-end" : "lg:self-center"} ${even ? "lg:row-span-2" : ""}`}>
                 <div className="flex items-center justify-between gap-4">
                   <span
                     aria-hidden="true"
@@ -403,7 +433,9 @@ function renderBlocks(blocks: Block[], slug: string) {
                   mixed ? "lg:self-stretch" : screens && slug !== "norda" ? "lg:self-start" : "lg:self-center"
                 } ${imageCol}`}
               >
-                {mixed ? (
+                {even ? (
+                  <ColumnImages imgs={block.imgs} />
+                ) : mixed ? (
                   <div className="lg:relative lg:min-h-0 lg:flex-1">
                     {/* Від lg група (підпис і схема) притиснута вправо, підпис по лівому краю схеми, верх
                         підпису на рівні верху цифри; схема вписується в висоту колонки з текстом. */}
