@@ -1,0 +1,136 @@
+---
+name: This website
+subtitle: Portfolio built with AI
+role: Design, planning and AI-assisted build
+year: 2026
+order: 4
+tags:
+  - Web design
+  - Portfolio
+  - AI workflow
+shortDescription: >-
+  How I built this portfolio with AI: the plan, the real prompts, what worked
+  and where I had to step in.
+cover: /images/work/portfolio-site/cover.webp
+coverAlt: >-
+  A laptop on a light stand showing the first screen of the portfolio site: the
+  headline 'I design mobile apps and websites where the path is easy to follow'
+  and a ribbon-shaped VM monogram on a dark background.
+draft: false
+shareImage: /images/work/portfolio-site/shareImage.jpg
+subtitleUk: Портфоліо, створене з ШІ
+roleUk: Дизайн, планування і збірка за допомогою ШІ
+tagsUk:
+  - Веб-дизайн
+  - Портфоліо
+  - Робота з ШІ
+shortDescriptionUk: >-
+  Як я зробила це портфоліо за допомогою ШІ: план, справжні промпти, що
+  спрацювало і де мені довелося втрутитися.
+coverAltUk: >-
+  Ноутбук на світлій підставці, на екрані перший екран сайту-портфоліо:
+  заголовок «I design mobile apps and websites where the path is easy to follow»
+  і стрічковий монограм VM на темному тлі.
+---
+*A case about this website. I built it with AI tools: I set the tasks, checked every result in the browser and decided what to keep.*
+
+## Summary
+
+This is the portfolio site you are reading. I built it as a junior UX/UI designer without commercial experience, to show three of my projects and explain how I work. The site has English as the main language and Ukrainian as the second. It was made step by step with Claude: from the plan and positioning to code, a CMS for cases, animation and a technical check before showing it.
+
+## Task and constraints
+
+I needed a portfolio that shows a recruiter who I am and what I can do within a minute. The constraints were clear: no commercial projects yet, three learning cases, and I am a designer, not a developer. Each stage of the site was also a step of a course, so the plan had to change along the way.
+
+## My role
+
+I did the whole site on my own, with AI as a tool. I wrote the plan and positioning, set every task, checked each result in the browser at different widths, and decided what stays and what is rejected. I also wrote the texts of the three cases myself.
+
+![The Work page on a desktop screen: the heading 'Four projects. One clear approach.' next to orbits with the project names around the NORDA cover.](/images/work/portfolio-site/work-desktop.webp)
+
+![The About page on a desktop screen: the name Victoria Mudrytska, a short introduction and a portrait photo.](/images/work/portfolio-site/about-desktop.webp)
+
+---
+
+## Tools
+
+- claude.ai: the site plan, questions to it, and preparing prompts.
+- Claude Code: writing and changing the code of the site.
+- Next.js and Tailwind: the site itself.
+- Keystatic and GitHub: the admin where I add and edit cases.
+- GSAP: animation.
+- Vercel: publishing the site.
+
+## Plan, result and what changed
+
+A separate Work page. The plan had none, because three projects fit on the home page. The site has one, because I wanted all projects in one place, so a visitor can see my work at once and open the case that interests them. A homework step also required it.
+
+A new Expertise block on the home page. It was not in the plan. The names NORDA, Romolini and RentFlow do not show what interfaces I work with, so I marked two directions: mobile apps and web interfaces.
+
+Order of the works. NORDA stays first, because it is my strongest project. Then the website redesign, to follow a mobile app with a web project. RentFlow is third: interfaces for the daily work of a property manager.
+
+Code instead of Figma. The plan said to build the site in Figma, with no publishing method chosen. The course went step by step: code with Claude Code, publishing on Vercel, then the admin and animation. So the site moved to code.
+
+![The home page on a phone: the ribbon-shaped VM monogram above the headline, a Get in touch button and the job search status.](/images/work/portfolio-site/home-mobile.webp)
+
+![The Work page on a phone: the project orbits around the NORDA cover above the heading 'Four projects. One clear approach.'](/images/work/portfolio-site/work-mobile.webp)
+
+![The About page on a phone: a portrait photo above the name Victoria Mudrytska and a short introduction.](/images/work/portfolio-site/about-mobile.webp)
+
+![The NORDA case page on a phone: the case title, short description, role, year and topics above the cover.](/images/work/portfolio-site/norda-case-mobile.webp)
+
+---
+
+## Key decisions
+
+### Decision 1: Keep the animation, accept 93 in PageSpeed
+
+After the animations, the PageSpeed score dropped from 99 to 93. I could have simplified or removed part of the animation to get the old score back. I kept it, because the movement of the floating element on the first screen and the smooth appearance of the headings are part of my idea for the portfolio. I considered 93 enough.
+
+### Decision 2: Reduced motion keeps only a soft fade
+
+For people who prefer less motion, I could have switched all animation off. Instead I kept only a soft appearance and a soft change between pages, and removed shifts, scaling, parallax and the movement of the orbits. The site stays alive, but without the movement that can be unpleasant.
+
+![The NORDA case page on a desktop screen: the case title and short description next to a cover with three app screens.](/images/work/portfolio-site/norda-case-desktop.webp)
+
+---
+
+## Prompts: before and after
+
+These are the real prompts I prepared in a claude.ai chat and ran in Claude Code, shortened.
+
+First screen animation: it worked, but the words in the large headings stuck together.
+
+My next prompt (translated from Ukrainian):
+
+> After the first screen animation, the large headings (for example «Three projects. One clear approach.» on /work, and the same on all pages) look broken: the words overlap each other and stick together in a heap.
+>
+> Fix this on all pages. Every word of a heading must stand in its own place, with a normal space between words, as in ordinary text, without overlapping. (…)
+
+What came out: Claude Code removed a class that squeezed each word to 64 px, and the headings became readable at 1440 and 375 px.
+
+A second prompt, the cover on /work (translated from Ukrainian):
+
+> On the /work page, when the case cards appear, the text appears smoothly, but the cover (photo) waits a few seconds and then appears abruptly, instead of opening from top to bottom, as it was before. It looks ugly.
+>
+> Find the cause (possibly a conflict between the cards appearing one by one and the photo reveal, or the photo loads late) and fix it so that the cover opens smoothly from top to bottom at the same time as its card appears, in 500-800 ms, without a delay and without a sharp jump. (…)
+
+What came out: Claude Code joined the separate scroll triggers of the photo and the card, made the page wait for the images and loaded the first two covers at once.
+
+## Where AI did not help
+
+I asked Claude several times to make the project orbits on the Work page bigger, because in my browser they still looked too small. It turned out that Claude checked the change in a window about 1150 px wide, while I looked at the page at 1900. I learned to name the window width in such a request and to check the result at exactly that width.
+
+![The Work page after the fix: the large heading 'Four projects. One clear approach.' with each word in its own place and normal spaces between words.](/images/work/portfolio-site/work-heading-fixed.webp)
+
+![Case cards on the Work page after the fix: the NORDA and Romolini Immobiliare covers shown in full next to their descriptions.](/images/work/portfolio-site/work-cards-fixed.webp)
+
+---
+
+## Result
+
+The site is live. Four cases are published through the admin, and the pages work at 375, 768, 1024 and 1440 px. The mobile PageSpeed score for the home page is 93 (it was 99 before the animations). The layout shift stays at 0, and accessibility, best practices and SEO are 100.
+
+## What I learned
+
+AI speeds up the work, but it does not see the page the way I do. It checked results in its own window, so I had to say which width matters and check the result myself. I learned to set small, one-change tasks and to look at every result before accepting it.

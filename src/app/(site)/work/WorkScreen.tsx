@@ -7,7 +7,7 @@ import { useScrollReveal } from "@/lib/useScrollReveal";
 import { useLanguage } from "@/content/useLanguage";
 import { SplitWords } from "@/lib/SplitWords";
 import { useIntro } from "@/lib/useIntro";
-import { orbitShortNames, workPage } from "@/content/work";
+import { orbitShortNames, projectsTitle, workPage } from "@/content/work";
 import { localize, type UkFields } from "./localize";
 import { WorkOrbit } from "./WorkOrbit";
 import "./WorkPage.css";
@@ -57,7 +57,7 @@ export function WorkScreen({ cases: source }: { cases: WorkCase[] }) {
           <div className="flex max-w-hero-text flex-col gap-8 lg:col-start-1 lg:row-start-1 lg:gap-stack lg:self-center">
             <h1 data-intro="title" className="font-serif text-heading font-normal text-ink lg:text-hero">
               <span className="block">
-                <SplitWords text={t.title} />
+                <SplitWords text={projectsTitle(cases.length, language)} />
               </span>
               <span className="block italic">
                 <SplitWords text={t.italic} />
@@ -82,7 +82,7 @@ export function WorkScreen({ cases: source }: { cases: WorkCase[] }) {
           </div>
 
           {cases.length > 0 ? (
-            <div data-intro="visual" className="lg:col-start-2 lg:row-start-1 lg:self-start">
+            <div data-intro="visual" className="max-md:order-first lg:col-start-2 lg:row-start-1 lg:self-start">
               <WorkOrbit
                 cases={cases}
                 shortNames={Object.fromEntries(

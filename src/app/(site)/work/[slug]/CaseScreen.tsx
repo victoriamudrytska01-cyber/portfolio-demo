@@ -152,14 +152,15 @@ export function CaseScreen({
                 {t.allWork}
               </Link>
             </div>
-            <dl data-intro="action" className="case-facts flex flex-wrap items-start gap-x-6 gap-y-4 border-t border-line pt-6 lg:-mr-8 lg:flex-nowrap">
-              {facts.map((f) => (
-                <div key={f.label} className="flex flex-col justify-start gap-2 lg:whitespace-nowrap">
+            {/* Role першим рядком на всю ширину, під ним Year і Topics двома колонками. */}
+            <dl data-intro="action" className="grid grid-cols-4 items-start gap-x-8 gap-y-6 border-t border-line pt-6 lg:-mr-8">
+              {facts.map((f, i) => (
+                <div key={f.label} className={`flex flex-col justify-start gap-2 ${i === 0 ? "col-span-4" : ""}`}>
                   <dt className={label}>{f.label}</dt>
                   <dd className="font-serif text-case-value text-ink lg:text-case-fact">{f.value}</dd>
                 </div>
               ))}
-              <div className="flex min-w-0 flex-col justify-start gap-2">
+              <div className="col-span-3 flex min-w-0 flex-col justify-start gap-2">
                 <dt className={label}>{t.topicsLabel}</dt>
                 <dd className="font-serif text-case-value text-ink lg:text-case-fact">
                   {data.tags.length > 0 ? (

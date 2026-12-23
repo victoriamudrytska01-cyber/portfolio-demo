@@ -158,16 +158,6 @@
   transform: none;
 }
 
-/* Рядок Role / Year / Topics на сторінці кейсу від lg: три колонки на всю ширину лінії над ними, рівні проміжки (від лівого краю до правого). */
-@media (min-width: 64rem) {
-  .case-facts {
-    display: flex;
-    justify-content: space-between;
-    column-gap: var(--spacing-8);
-    align-items: flex-start;
-  }
-}
-
 /*
  * Блок тексту кейсу від lg: колонка картинок займає всю решту ширини, колонка тексту до 34rem
  * (не більше 45% контейнера), між ними 2rem (від xl 4rem). Блок 1: картинки ліворуч, текст праворуч;

@@ -20,8 +20,16 @@ const config: Config = {
       transform: (node, config) =>
         new Markdoc.Tag("Heading", { level: node.attributes.level }, node.transformChildren(config)),
     },
-    list: { ...Markdoc.nodes.list, render: "List" },
-    item: { ...Markdoc.nodes.item, render: "Item" },
+    // list та item так само мають власний `transform` (голі ul, ol, li), тому замінюємо і його.
+    list: {
+      ...Markdoc.nodes.list,
+      transform: (node, config) =>
+        new Markdoc.Tag("List", { ordered: node.attributes.ordered }, node.transformChildren(config)),
+    },
+    item: {
+      ...Markdoc.nodes.item,
+      transform: (node, config) => new Markdoc.Tag("Item", {}, node.transformChildren(config)),
+    },
     blockquote: { ...Markdoc.nodes.blockquote, render: "Quote" },
     hr: { ...Markdoc.nodes.hr, render: "Hr" },
     strong: { ...Markdoc.nodes.strong, render: "Strong" },
@@ -250,6 +258,25 @@ function PhoneRow({ imgs }: { imgs: Img[] }) {
   );
 }
 
+/** Екрани телефона сіткою по два в ряд на одній лінії, з тими самими кутами й тінню, що в PhoneComposition. */
+function PhoneGrid({ imgs }: { imgs: Img[] }) {
+  return (
+    <div className="grid grid-cols-2 items-start gap-4">
+      {imgs.map((img, i) => (
+        <Image
+          key={i}
+          src={img.src}
+          alt={img.alt}
+          width={img.width}
+          height={img.height}
+          sizes="(min-width: 1024px) 25vw, 50vw"
+          className="h-auto w-full rounded-phone shadow-phone"
+        />
+      ))}
+    </div>
+  );
+}
+
 /** Дрібна мітка над схемою й над сіткою вайфреймів (стиль дрібних міток сайту). */
 const microLabel = "font-sans text-case-label uppercase tracking-widest text-ink-muted";
 
@@ -380,7 +407,11 @@ function renderBlocks(blocks: Block[], slug: string) {
         // колонці картинки (горизонтальні зверху, усі екрани рядами під ними).
         // Romolini й RentFlow: картинки лише в колонці, однакової ширини, по центру висоти тексту
         // (ColumnImages). Блок без картинок лишає декор.
-        const even = (slug === "romolini-redesign" || slug === "rentflow") && block.imgs.length > 0;
+        // Кейс про сайт: два знімки сторінок один над одним у тій самій рівній колонці.
+        const pair = slug === "portfolio-site" && block.imgs.length === 2 && phones.length === 0;
+        // Кейс про сайт: чотири екрани телефона сіткою 2×2 у рівній колонці (PhoneGrid).
+        const quad = slug === "portfolio-site" && phones.length === 4 && others.length === 0;
+        const even = pair || quad || ((slug === "romolini-redesign" || slug === "rentflow") && block.imgs.length > 0);
         const mixed = !even && phones.length > 4 && others.length > 0;
         // Три і більше екрани без змішаної композиції: ScreensComposition (три великі, решта малим рядом).
         const screens = !even && !mixed && phones.length >= 3;
@@ -432,10 +463,10 @@ function renderBlocks(blocks: Block[], slug: string) {
               <div
                 className={`flex w-full flex-col gap-3 lg:row-span-2 lg:row-start-1 ${
                   mixed ? "lg:self-stretch" : screens && slug !== "norda" ? "lg:self-start" : "lg:self-center"
-                } ${imageCol}`}
+                } ${imageCol} ${quad ? "lg:pl-8" : ""}`}
               >
                 {even ? (
-                  <ColumnImages imgs={block.imgs} />
+                  quad ? <PhoneGrid imgs={phones} /> : <ColumnImages imgs={block.imgs} />
                 ) : mixed ? (
                   <div className="lg:relative lg:min-h-0 lg:flex-1">
                     {/* Від lg група (підпис і схема) притиснута вправо, підпис по лівому краю схеми, верх

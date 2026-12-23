@@ -4,7 +4,6 @@ import type { Language } from "./home";
 
 export const workPage = {
   EN: {
-    title: "Three projects.",
     italic: "One clear approach.",
     lead: "Travel planning, property management and real estate.",
     text: "Each case starts with a real problem and ends with a clear interface: research, user flows, wireframes and final screens.",
@@ -22,7 +21,6 @@ export const workPage = {
     empty: "New case studies are coming soon.",
   },
   UA: {
-    title: "Три проєкти.",
     italic: "Один чіткий підхід.",
     lead: "Планування подорожей, керування нерухомістю та real estate.",
     text: "Кожен кейс починається з реальної проблеми й закінчується зрозумілим інтерфейсом: дослідження, user flows, wireframes і фінальні екрани.",
@@ -40,6 +38,24 @@ export const workPage = {
     empty: "Нові кейси зʼявляться незабаром.",
   },
 } satisfies Record<Language, Record<string, string>>;
+
+// Перший рядок заголовка /work: число опублікованих кейсів словом (понад десять цифрами) і «проєкт»
+// у потрібній формі.
+const countWords: Record<Language, string[]> = {
+  EN: ["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"],
+  UA: ["Один", "Два", "Три", "Чотири", "Пʼять", "Шість", "Сім", "Вісім", "Девʼять", "Десять"],
+};
+
+export function projectsTitle(count: number, language: Language): string {
+  if (count === 0) return language === "EN" ? "Projects." : "Проєкти.";
+  const word = countWords[language][count - 1] ?? String(count);
+  const form = new Intl.PluralRules(language === "EN" ? "en" : "uk").select(count);
+  const noun =
+    language === "EN"
+      ? form === "one" ? "project" : "projects"
+      : form === "one" ? "проєкт" : form === "few" ? "проєкти" : "проєктів";
+  return `${word} ${noun}.`;
+}
 
 // Короткі підписи точок на орбіті: slug кейсу → підпис. Для кейсів, яких тут немає, підпис це їхня назва.
 export const orbitShortNames: Record<string, Record<Language, string>> = {
